@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import KitFaq from './KitFaq.astro';
 import { kits, kitPath, SHOP } from '../data/kits.js';
+import { templates, templatePath } from '../data/templates.js';
 import { SITE } from '../data/site.js';
 import { digitalOffer } from '../data/offer.js';
 
@@ -19,6 +20,8 @@ const img = {
   marketing: tr ? kit.img.trMarketing : kit.img.marketing
 };
 const others = kits.filter((k) => k.id !== kit.id);
+// The lead tracker is for the same clinics, so every kit page points to it next to its guide.
+const tracker = templates.find((t) => t.id === 'lead-tracker');
 
 const T = tr
   ? {
@@ -170,7 +173,7 @@ const jsonld = [
         </div>
         <div>
           <h3>{T.guideL}</h3>
-          <ul class="rows" style="margin-top:12px"><li><a href={`/guides/${kit.guide}/`} hreflang="en"><span>{kit.id === 'dental' ? 'Dental treatment plan template: what to include' : kit.id === 'aesthetic' ? 'Dermal filler consent form: what to include' : 'Hair transplant aftercare instructions for clinics'}</span></a></li><li><a href={SHOP} rel="noopener"><span>{tr ? 'Etsy mağazası' : 'Our Etsy shop'}</span></a></li></ul>
+          <ul class="rows" style="margin-top:12px"><li><a href={`/guides/${kit.guide}/`} hreflang="en"><span>{kit.id === 'dental' ? 'Dental treatment plan template: what to include' : kit.id === 'aesthetic' ? 'Dermal filler consent form: what to include' : 'Hair transplant aftercare instructions for clinics'}</span></a></li>{tracker && <li><a href={templatePath(tracker, lang)}><span>{tr ? 'Klinik Lead Takip Tablosu: hasta talepleri için Google Sheets şablonu' : 'Clinic Lead Tracker: a Google Sheets template for patient enquiries'}</span></a></li>}<li><a href={SHOP} rel="noopener"><span>{tr ? 'Etsy mağazası' : 'Our Etsy shop'}</span></a></li></ul>
         </div>
       </div>
     </div>
