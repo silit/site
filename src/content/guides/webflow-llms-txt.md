@@ -2,6 +2,7 @@
 title: "Webflow llms.txt: how to add it, with a template to copy"
 description: "How to add an llms.txt file to a Webflow site: a template to copy, the upload in Site settings, how to check the file is live, and what it can and cannot do."
 date: 2026-11-23
+updated: 2026-11-29
 category: "Webflow"
 tool: "llms-txt-checker"
 readMinutes: 9
@@ -152,6 +153,10 @@ No. The file is published only to a custom domain, so the site needs a Site plan
 ### Where is the LLMs.txt setting in Webflow?
 
 In Site settings, on the SEO tab, in the section called LLMs.txt. It sits near the robots.txt and sitemap settings.
+
+### How do I check that my llms.txt is valid?
+
+Open yourdomain.com/llms.txt in a browser first: you should see your text, not a page of your site. Then run the domain through the free [llms.txt validator](/tools/llms-txt-checker/). It checks each line against the format and says which line breaks which rule. A file fails for only three reasons: there is no file at that address, the file is empty, or its first line is not a title.
 
 ### Do I need an llms-full.txt as well?
 

@@ -29,19 +29,87 @@ const looks = [
   ['How it is served', 'As plain text or Markdown, and small. The file is an index, not the content.']
 ];
 
+// What the validator can report, in the words of its result (api/_lib/llms.js), and how to fix each one.
+// Keep this list in step with checkLlms() when a check is added or reworded.
+const messages = [
+  ['Problem', 'A web page answers at /llms.txt', 'There is no file there yet. Many sites send their home page or a "not found" page for any address. Upload the file so that yourdomain.com/llms.txt opens it.'],
+  ['Problem', 'The file is empty', 'Write at least the title line. A summary and one section of links make it useful.'],
+  ['Problem', 'No title on the first line', 'Make the first line of text a title: one #, a space and the name of the site, like "# Your Business".'],
+  ['Tidy', 'More than one line begins with one #', 'Only the title gets a single #. Turn the others into sections with ##.'],
+  ['Tidy', 'No summary', 'Under the title, add a line that begins with > and says in a sentence or two what the site is.'],
+  ['Tidy', 'No sections, or sections with no links', 'Put your links under ## headings and write each one as "- [Title](https://address): a short note".'],
+  ['Tidy', 'A list line is not written as a link', 'A plain bullet gives a reader nothing to open. Turn it into a Markdown link.'],
+  ['Tidy', 'A link is not a full address', 'Start every link with https:// and your domain. A reader that fetched only this file cannot work out where /pricing is.'],
+  ['Tidy', 'Headings below ##', 'The format defines only the title and the sections. Make each ### heading a section of its own, or a note on a link.'],
+  ['Tidy', 'Served with a type other than text/plain or text/markdown', 'Serve the file as plain text or Markdown. Hosts usually do this by themselves for a file named llms.txt.'],
+  ['Tidy', 'The file is larger than 100 KB', 'The file is an index. Move long text to the pages it links to.'],
+  ['Note', 'A link uses http://', 'Change it to https:// if the page has a secure address.']
+];
+
+// More example files, for other kinds of site. Made-up businesses on example addresses.
+const examples = [
+  {
+    name: 'A clinic',
+    caption: 'A clinic. Plain text between the summary and the first section is allowed, as long as it has no headings.',
+    lines: [
+      '# Larkfield Dental Studio',
+      '> A dental clinic in Leeds for check-ups, implants and clear aligners, open six days a week.',
+      '',
+      'Prices on the treatment pages include VAT and were last updated in November 2026.',
+      '',
+      '## Treatments',
+      '- [Dental implants](https://larkfield.example/implants): what is included, prices and aftercare',
+      '- [Clear aligners](https://larkfield.example/aligners): consultation, price range and timeline',
+      '- [Emergency appointments](https://larkfield.example/emergency): same-day slots and fees',
+      '',
+      '## Visit',
+      '- [Book an appointment](https://larkfield.example/book)',
+      '- [Opening hours and parking](https://larkfield.example/visit)',
+      '',
+      '## Optional',
+      '- [Meet the team](https://larkfield.example/team)'
+    ]
+  },
+  {
+    name: 'A software product',
+    caption: 'A software product. The docs come first, because documentation is where the file is read most.',
+    lines: [
+      '# Pagewise',
+      '> An uptime and page-speed monitor for small websites, with a free plan.',
+      '',
+      '## Docs',
+      '- [Quick start](https://pagewise.example/docs/start): add a site and get the first report',
+      '- [API reference](https://pagewise.example/docs/api): endpoints, limits and keys',
+      '- [Alerts](https://pagewise.example/docs/alerts): email and webhook alerts',
+      '',
+      '## Product',
+      '- [Pricing](https://pagewise.example/pricing)',
+      '- [Changelog](https://pagewise.example/changelog)',
+      '',
+      '## Optional',
+      '- [Blog](https://pagewise.example/blog)'
+    ]
+  }
+];
+
 const faq = [
   ['What is llms.txt?', 'A plain text file at the root of a website, written in Markdown, that gives AI systems a short description of the site and a list of the pages worth reading. It was proposed in 2024 and is a convention, not a standard that any engine is bound to follow.'],
+  ['How do I validate my llms.txt file?', 'Type your domain in the box at the top of this page. The validator fetches yourdomain.com/llms.txt the way a crawler does, checks it line by line against the format and tells you which line breaks which rule. It reads robots.txt too, because a valid file does not help if AI crawlers are shut out.'],
+  ['What makes an llms.txt file invalid?', 'Three things: no file at /llms.txt (often a web page answers there instead), an empty file, or a first line that is not a title beginning with one #. A missing summary, relative links or the wrong content type still leave a file a reader can use, so the validator marks those "Tidy" rather than "Problem".'],
   ['Where does the llms.txt file go?', 'At the root of the site, so it opens at yourbusiness.com/llms.txt. The current version of the proposal also allows a file at a deeper path that covers the pages under it. This checker reads the one at the root.'],
   ['Is llms.txt the same as robots.txt?', 'No. robots.txt tells crawlers what they may fetch, and the major crawlers obey it. llms.txt is a reading list: it permits and forbids nothing. A site can have a perfect llms.txt and still shut every AI crawler out in robots.txt.'],
   ['Do ChatGPT, Google or Claude use llms.txt?', 'So far none of the major AI companies has said its answers rely on it. Google says its Search ignores the file: having one neither helps nor harms a site there. The file is read most where it started: documentation sites, by coding assistants that a developer points at the docs.'],
   ['What is llms-full.txt?', 'A second file that some documentation tools publish, holding the full text of the docs in one place. It is not part of the llms.txt proposal. The checker tells you whether one is there and does not grade it.'],
-  ['Should I add an llms.txt to my site?', 'It takes a few minutes and does no harm, so there is little reason not to. Do not expect it to change what AI engines say about you. Crawler access and pages whose text is in the page code decide far more.']
+  ['Should I add an llms.txt to my site?', 'It takes a few minutes and does no harm, so there is little reason not to. Do not expect it to change what AI engines say about you. Crawler access and pages whose text is in the page code decide far more.'],
+  ['Is there an llms.txt generator?', 'Some site builders, SEO plugins and documentation tools write the file for you. A generated file can list every page on the site, which defeats the point of a short reading list. Writing one by hand takes about fifteen minutes: start from one of the examples on this page or the template in our Webflow guide, then check it here.'],
+  ['Can I check the file before it is live?', 'The validator reads the file from your live domain, so publish it first. Until then, compare your draft with the rules above: a title line, a summary, sections that begin with ##, and links with full addresses.']
 ];
 
 const jsonld = [
   {
     '@type': 'WebApplication',
     name: 'llms.txt Checker',
+    alternateName: ['llms.txt validator', 'llms txt checker'],
     url,
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Any',
@@ -147,6 +215,44 @@ const jsonld = [
         {looks.map(([h, p]) => <li><div><b>{h}</b><span>{p}</span></div></li>)}
       </ol>
       <p class="note looks-note">It does not open the links in the file or judge what you chose to list. It also tells you whether an llms-full.txt is there.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>llms.txt validator: what each message means</h2>
+        <p>The messages the validator gives, and how to fix each one. Only a "Problem" makes the file invalid. A "Tidy" point still leaves a file a reader can use.</p>
+      </div>
+      <div class="dtable-wrap">
+        <table class="dtable msgs">
+          <caption class="sr">Messages of the llms.txt validator and how to fix each one</caption>
+          <thead><tr><th scope="col">Message</th><th scope="col">Level</th><th scope="col">How to fix it</th></tr></thead>
+          <tbody>
+            {messages.map(([level, msg, fix]) => <tr><th scope="row">{msg}</th><td class:list={['lvl', level.toLowerCase()]}>{level}</td><td>{fix}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sheet-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>llms.txt examples</h2>
+        <p>Most files fit on one screen. Here are two more, for a clinic and for a software product with documentation. Copy the one closest to your site, put in your own pages, then run it through the validator above.</p>
+      </div>
+      <div class="examples">
+        {examples.map((ex) => (
+          <figure class="filecard">
+            <p class="file-tab">llms.txt</p>
+            <div class="file-sheet">
+              {ex.lines.map((line) => line ? <div class="file-line"><code>{line}</code></div> : <div class="file-gap" aria-hidden="true"></div>)}
+            </div>
+            <figcaption>{ex.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
@@ -400,6 +506,16 @@ const jsonld = [
   .looks-note, .src-note { margin-top: 18px; }
   @media (max-width: 860px) { .looks { grid-template-columns: 1fr; grid-template-rows: none; grid-auto-flow: row; } .looks li:nth-child(4) { border-top: 0; } }
   .facts-col .block { display: block; margin-top: 4px; font-weight: 500; }
+
+  /* the validator's messages, and the extra example files */
+  .msgs th, .msgs td { overflow-wrap: anywhere; }
+  .msgs .lvl { white-space: nowrap; font-size: 14.5px; font-weight: 700; }
+  .msgs .lvl.problem { color: #B1362B; }
+  .msgs .lvl.tidy { color: #8A5A00; }
+  .msgs .lvl.note { color: var(--muted); }
+  .examples { display: grid; grid-template-columns: 1fr 1fr; gap: 32px 40px; align-items: start; }
+  .file-gap { height: 12px; }
+  @media (max-width: 860px) { .examples { grid-template-columns: 1fr; } }
   .band :global(.check) { margin-top: 26px; }
 </style>
 
