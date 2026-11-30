@@ -75,7 +75,7 @@ import { TOOLS } from '../data/report.js';
           <p class="muted">Canva, Sheets and Excel templates for beauty pros, Airbnb hosts and cleaning businesses, a lead tracker for clinics, and Webflow and Framer sites.</p>
           <ul class="rows">
             {SHOP_LINES.filter((l) => l.id !== 'booking').map((l) => <li><a href={l.href}><span>{l.name}<span class="meta"> &nbsp;{l.count}</span></span><span class="p">{money(l.from)}+</span></a></li>)}
-            {templates.map((t) => <li><a href={templatePath(t, 'en')}><span>{t.name.en}<span class="meta"> &nbsp;{t.tagline.en}</span></span>{t.price ? <span class="p">${t.price}</span> : <span class="tag soon">{t.statusShort ? t.statusShort.en : 'Soon'}</span>}</a></li>)}
+            {templates.map((t) => <li><a href={templatePath(t, 'en')}><span>{t.name.en}<span class="meta"> &nbsp;{t.tagline.en}</span></span>{t.price || t.framer ? <span class="p">${t.price || t.framer.price}</span> : <span class="tag soon">{t.statusShort ? t.statusShort.en : 'Soon'}</span>}</a></li>)}
           </ul>
         </article>
         <article class="shelf-ai">

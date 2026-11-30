@@ -117,6 +117,7 @@ const jsonld = [
                       <a class="btn" href={templatePath(t, lang)}>{T.view}</a>
                       <a class="link" href={t.preview} rel="noopener">{T.preview}</a>
                     </div>
+                    {t.framer && <p class="fw-note"><a class="link" href={t.framer.url} rel="noopener">{tr ? `Framer sürümü şimdi satışta, $${t.framer.price}` : `Framer version on sale now, $${t.framer.price}`}</a></p>}
                   </div>
                 )}
               </div>
@@ -160,6 +161,7 @@ const jsonld = [
   .tplrow .buy { margin-top: 26px; }
   .tplrow .soon-block { margin-top: 26px; }
   .tplrow .soon-block .buy { margin-top: 16px; }
+  .tplrow .fw-note { margin-top: 14px; }
   @media (max-width: 860px) { .tplrow { grid-template-columns: 1fr; } .tplrow.flip > :first-child { order: 0; } }
   .next { padding: 28px; border: 2px dashed #B8C6D6; border-radius: 22px; max-width: 720px; }
   .next h2 { font-size: clamp(22px, 2.2vw, 26px); }
