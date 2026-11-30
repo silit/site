@@ -30,6 +30,14 @@ export const ENGINES = [
 // `form` ('llms' when the tool has its own form and does not start an AI visibility check).
 export const TOOLS = [
   {
+    id: 'ai-visibility-checker',
+    href: '/tools/ai-visibility-checker/',
+    og: '/images/og/ai-visibility-checker.jpg',
+    name: 'AI visibility checker',
+    line: 'See whether AI assistants name your business when customers ask for one like it, who they name instead and the pages they read.',
+    facts: ['ChatGPT, Gemini, AI Overviews', 'About a minute', 'No sign-up']
+  },
+  {
     id: 'llm-visibility-checker',
     href: '/tools/llm-visibility-checker/',
     og: '/images/og/llm-visibility-checker.jpg',
