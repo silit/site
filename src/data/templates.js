@@ -1,4 +1,4 @@
-// Template catalogue: spreadsheet templates and Webflow templates, English and Turkish side by side.
+// Template catalogue: spreadsheet, Webflow and Framer templates, English and Turkish side by side.
 // Adding a template: add a record here with its `kind`, put its images in public/images/templates/<id>/
 // and its 1200x630 share image in public/images/og/, then add its EN/TR pair to PAIRS in src/data/site.js.
 // The EN and TR pages, the hub, the home shelf and the footer all read from this file.
@@ -13,6 +13,7 @@ const pic = (src, w, h, en, tr) => ({ src, w, h, alt: { en, tr } });
 // Where a template is sold. Etsy by default; a template sold somewhere else sets `store: { url, text }`.
 const ETSY_TEXT = { en: { on: 'on Etsy', buy: 'Buy on Etsy' }, tr: { on: "Etsy'de", buy: "Etsy'de satın al" } };
 export const WEBFLOW_TEXT = { en: { on: 'on Webflow', buy: 'Get it on Webflow' }, tr: { on: "Webflow'da", buy: "Webflow'dan alın" } };
+export const FRAMER_TEXT = { en: { on: 'on Framer', buy: 'Get it on Framer' }, tr: { on: "Framer'da", buy: "Framer'dan alın" } };
 export const buyUrl = (t) => (t.store ? t.store.url : t.etsy);
 export const storeText = (t, lang) => (t.store ? t.store.text : ETSY_TEXT)[lang];
 export const isOnSale = (t) => Boolean(t.price && buyUrl(t));
@@ -36,12 +37,22 @@ export const KINDS = [
       en: 'Complete Webflow sites built with native Webflow tools: Curavia for clinics that treat patients from abroad, Sessa for coaches and advisors.',
       tr: "Webflow'un kendi araçlarıyla kurulmuş eksiksiz siteler: yurt dışından hasta ağırlayan klinikler için Curavia, koçlar ve danışmanlar için Sessa."
     }
+  },
+  {
+    id: 'framer',
+    anchor: 'framer',
+    name: { en: 'Framer templates', tr: 'Framer şablonları' },
+    line: {
+      en: 'Complete Framer sites with a filled CMS, copied into your workspace with one remix link: Floorline for estate agencies and agents.',
+      tr: "CMS'i dolu, tek bir remix bağlantısıyla çalışma alanınıza kopyalanan eksiksiz Framer siteleri: emlak ofisleri ve danışmanları için Floorline."
+    }
   }
 ];
 
 const LT = '/images/templates/lead-tracker';
 const CV = '/images/templates/curavia';
 const SS = '/images/templates/sessa';
+const FL = '/images/templates/floorline';
 
 export const templates = [
   {
@@ -571,6 +582,165 @@ export const templates = [
     related: {
       en: [['Open the live preview', 'https://sessa.webflow.io'], ['Curavia: Webflow template for clinics', '/templates/curavia/'], ['All Webflow apps', '/webflow-apps/']],
       tr: [['Canlı önizlemeyi açın', 'https://sessa.webflow.io'], ['Curavia: klinikler için Webflow şablonu', '/tr/sablonlar/curavia/'], ['Webflow uygulamaları (EN)', '/webflow-apps/', 'en']]
+    }
+  },
+  {
+    id: 'floorline',
+    kind: 'framer',
+    slug: { en: 'floorline', tr: 'floorline' },
+    name: { en: 'Floorline', tr: 'Floorline' },
+    tagline: { en: 'Framer template', tr: 'Framer şablonu' },
+    audience: {
+      en: 'Framer template for estate agencies and agents',
+      tr: 'Emlak ofisleri ve danışmanları için Framer şablonu'
+    },
+    seoTitle: {
+      en: 'Floorline: Framer Real Estate Template for Agencies and Agents',
+      tr: 'Floorline: Emlak Ofisleri ve Danışmanları için Framer Şablonu'
+    },
+    seoDesc: {
+      en: 'Framer real estate template for estate agencies and agents: live listing filters, a full page for every home with a measured floor plan, a mortgage calculator, a price estimate and four linked CMS collections.',
+      tr: 'Emlak ofisleri ve danışmanları için Framer şablonu: canlı ilan filtreleri, ölçülü kat planıyla her eve ayrı bir sayfa, kredi hesaplayıcı, fiyat tahmini ve birbirine bağlı dört CMS koleksiyonu.'
+    },
+    lead: {
+      en: 'A calm, precise Framer template for estate agencies and independent agents. Every listing comes with real numbers: price, size, rooms, a key facts table and a measured floor plan, so buyers can compare homes like for like. Start from the agency home, the single agent home or the new development home.',
+      tr: 'Emlak ofisleri ve bağımsız emlak danışmanları için sakin ve net bir Framer şablonu. Her ilan gerçek rakamlarla gelir: fiyat, büyüklük, oda sayısı, temel bilgiler tablosu ve ölçülü kat planı; alıcılar evleri aynı ölçütlerle karşılaştırabilir. Emlak ofisi, tek danışman ya da yeni proje ana sayfasıyla başlayın.'
+    },
+    facts: {
+      en: ['3 homes and 15 inner pages', '4 linked CMS collections', '2 code components', 'Desktop, tablet and phone'],
+      tr: ['3 ana sayfa ve 15 iç sayfa', 'Birbirine bağlı 4 CMS koleksiyonu', '2 kod bileşeni', 'Masaüstü, tablet ve telefon']
+    },
+    highlights: {
+      en: ['Agency, single agent and new development homes', 'Live filters for status, type, neighborhood and price', 'A measured SVG floor plan for every home', 'Mortgage calculator and price estimate components'],
+      tr: ['Emlak ofisi, tek danışman ve yeni proje ana sayfaları', 'Durum, tür, semt ve fiyat için canlı filtreler', 'Her ev için ölçülü SVG kat planı', 'Kredi hesaplayıcı ve fiyat tahmini bileşenleri']
+    },
+    price: 69,
+    // Sold on the Framer Marketplace; its Buy button opens the Polar checkout, which delivers the remix link.
+    store: { url: 'https://www.framer.com/marketplace/templates/floorline/', text: FRAMER_TEXT },
+    jump: { en: 'See what is inside', tr: 'İçinde neler var' },
+    previewNote: {
+      en: 'The agency, agents, homes, photos, prices and floor plans in the preview are sample content.',
+      tr: 'Önizlemedeki ofis, danışmanlar, evler, fotoğraflar, fiyatlar ve kat planları örnek içeriktir.'
+    },
+    og: '/images/og/floorline.jpg',
+    img: {
+      hero: pic(`${FL}/homes.webp`, 760, 500, 'The three Floorline homes: an agency home, a single agent home and a new development home with an availability table', 'Üç Floorline ana sayfası: emlak ofisi, tek danışman ve uygunluk tablolu yeni proje'),
+      card: pic(`${FL}/homes-card.webp`, 760, 420, 'The Floorline agency home on desktop and a listing page on a phone', 'Masaüstünde Floorline emlak ofisi ana sayfası, telefonda bir ilan sayfası')
+    },
+    overview: {
+      h: { en: 'Built around how people choose a home', tr: 'İnsanların ev seçme biçimine göre kurulu' },
+      p: {
+        en: 'Buyers compare price, size, rooms and the neighborhood, then ask to see the home. Floorline puts those numbers on every listing, keeps the agent one tap away and turns a visit into a viewing request.',
+        tr: 'Alıcılar fiyatı, büyüklüğü, oda sayısını ve semti karşılaştırır, sonra evi görmek ister. Floorline bu rakamları her ilana koyar, danışmanı bir dokunuş uzakta tutar ve ziyareti randevu talebine çevirir.'
+      },
+      items: {
+        en: [
+          ['Three homes, one system', 'An agency home, a single agent home and a new development home, all built from the same components, text styles and color styles.'],
+          ['Live listing filters', 'Status, type of home, neighborhood and top price filter the listings together. The options come from the CMS, so a new home shows up in the right filter on its own.'],
+          ['A page for every home', 'A photo gallery with a lightbox, the key facts, what we like about the home, a floor plan, the agent card and a viewing request form, all filled from the CMS.'],
+          ['Measured floor plans', 'Twelve crisp SVG floor plans with room sizes, doors, a scale bar and a north arrow.'],
+          ['Mortgage calculator', 'A code component that works out the monthly payment, with colors, fonts and numbers you can change in Framer.'],
+          ['Price estimate', 'A second code component gives sellers a quick range by neighborhood, type, size and condition, then points them to a valuation.'],
+          ['New development home', 'An availability table with each apartment, its floor, bedrooms, size, price and status, plus floor plans for each layout.'],
+          ['Four linked CMS collections', 'Homes, neighborhoods, agents and journal posts. Every home links to its agent and its neighborhood.'],
+          ['Pages that do the selling', 'Sell, Mortgage, Neighborhoods, Agents, Journal, About and Contact, plus privacy, licenses and 404 pages.'],
+          ['Ready for every screen', 'Every page has desktop, tablet and phone layouts, and its own SEO title and description.']
+        ],
+        tr: [
+          ['Üç ana sayfa, tek sistem', 'Emlak ofisi, tek danışman ve yeni proje ana sayfaları; hepsi aynı bileşenler, metin stilleri ve renk stilleriyle kurulu.'],
+          ['Canlı ilan filtreleri', "Durum, ev türü, semt ve üst fiyat ilanları birlikte filtreler. Seçenekler CMS'ten gelir; yeni bir ev doğru filtrede kendiliğinden görünür."],
+          ['Her eve bir sayfa', "Lightbox'lı fotoğraf galerisi, temel bilgiler, evin öne çıkan yanları, kat planı, danışman kartı ve randevu talep formu; hepsi CMS'ten dolar."],
+          ['Ölçülü kat planları', 'Oda ölçüleri, kapılar, ölçek çubuğu ve kuzey okuyla on iki net SVG kat planı.'],
+          ['Kredi hesaplayıcı', "Aylık ödemeyi hesaplayan bir kod bileşeni; renklerini, fontlarını ve rakamlarını Framer'da değiştirebilirsiniz."],
+          ['Fiyat tahmini', 'İkinci kod bileşeni satıcılara semt, tür, büyüklük ve duruma göre hızlı bir fiyat aralığı verir, sonra değerleme randevusuna yönlendirir.'],
+          ['Yeni proje ana sayfası', 'Her dairenin katını, oda sayısını, büyüklüğünü, fiyatını ve durumunu gösteren uygunluk tablosu ve her plan tipi için kat planları.'],
+          ['Bağlantılı dört CMS koleksiyonu', 'Evler, semtler, danışmanlar ve yazılar. Her ev kendi danışmanına ve semtine bağlanır.'],
+          ['Satışı yapan sayfalar', 'Sell, Mortgage, Neighborhoods, Agents, Journal, About ve Contact; ayrıca gizlilik, lisans ve 404 sayfaları.'],
+          ['Her ekrana hazır', 'Her sayfanın masaüstü, tablet ve telefon düzeni ile kendi SEO başlığı ve açıklaması var.']
+        ]
+      }
+    },
+    sections: [
+      {
+        img: pic(`${FL}/filters.webp`, 760, 475, 'Floorline listings page with filters for status, type of home, neighborhood and top price', 'Durum, ev türü, semt ve üst fiyat filtreleriyle Floorline ilanlar sayfası'),
+        h: { en: 'Filters that work together', tr: 'Birlikte çalışan filtreler' },
+        p: {
+          en: 'The listings page filters by status, type of home, neighborhood and top price at the same time. Every card shows the price, the size on a measured line and the rooms.',
+          tr: 'İlanlar sayfası durum, ev türü, semt ve üst fiyata göre aynı anda filtreler. Her kartta fiyat, ölçü çizgisi üzerinde büyüklük ve oda sayısı yazar.'
+        },
+        list: {
+          en: ['For sale, under offer, to rent and sold', 'Type of home and neighborhood from the CMS', 'A top price you type in', 'Clear filters in one click'],
+          tr: ['Satılık, teklif aşamasında, kiralık ve satıldı', "CMS'ten gelen ev türü ve semt", 'Elle yazılan üst fiyat', 'Tek tıkla filtreleri temizleme']
+        }
+      },
+      {
+        img: pic(`${FL}/listing-page.webp`, 760, 475, 'A Floorline listing page with the price, photo gallery, agent card and viewing request form', 'Fiyat, fotoğraf galerisi, danışman kartı ve randevu talep formuyla bir Floorline ilan sayfası'),
+        h: { en: 'A full page for every home', tr: 'Her eve tam bir sayfa' },
+        p: {
+          en: 'Each home opens with its price and a gallery with a lightbox. Next to it, the agent card and a viewing request form that asks for a preferred time. Below come the key facts, what we like about the home, its floor plan and the mortgage calculator.',
+          tr: "Her ev fiyatı ve lightbox'lı bir galeriyle açılır. Yanında danışman kartı ve tercih edilen saati soran randevu talep formu durur. Altında temel bilgiler, evin öne çıkan yanları, kat planı ve kredi hesaplayıcı gelir."
+        }
+      },
+      {
+        img: pic(`${FL}/tools.webp`, 760, 475, 'Floorline mortgage calculator, price estimate and three measured floor plans', 'Floorline kredi hesaplayıcı, fiyat tahmini ve üç ölçülü kat planı'),
+        h: { en: 'Tools buyers and sellers use', tr: 'Alıcıların ve satıcıların kullandığı araçlar' },
+        p: {
+          en: 'Two code components come with the template: a mortgage calculator for buyers and a price estimate for sellers. Change their colors, fonts and numbers in Framer. Every home also has a measured floor plan drawn as SVG.',
+          tr: "Şablonla iki kod bileşeni gelir: alıcılar için kredi hesaplayıcı, satıcılar için fiyat tahmini. Renklerini, fontlarını ve rakamlarını Framer'da değiştirin. Her evin SVG olarak çizilmiş ölçülü bir kat planı da var."
+        }
+      },
+      {
+        dark: true,
+        img: pic(`${FL}/cms.webp`, 760, 475, 'Floorline CMS content on the site: neighborhoods, agents, journal posts and homes', 'Sitedeki Floorline CMS içeriği: semtler, danışmanlar, yazılar ve evler'),
+        h: { en: 'Four CMS collections, filled and linked', tr: 'Dolu ve birbirine bağlı dört CMS koleksiyonu' },
+        p: {
+          en: 'Floorline comes with 12 homes, 6 neighborhoods, 4 agents and 4 journal posts. Each home links to its agent and its neighborhood, so replacing the sample content is a matter of editing CMS items.',
+          tr: "Floorline 12 ev, 6 semt, 4 danışman ve 4 yazıyla gelir. Her ev kendi danışmanına ve semtine bağlıdır; örnek içeriği değiştirmek CMS kayıtlarını düzenlemekten ibarettir."
+        }
+      }
+    ],
+    included: [
+      {
+        h: { en: 'What is in the template', tr: 'Şablonda neler var' },
+        items: {
+          en: ['3 homes: agency, single agent and new development', '15 inner pages: Properties, Property, Sell, Mortgage, Neighborhoods, Neighborhood, Agents, Agent, Journal, Article, About, Contact, Privacy, Licenses and 404', '4 CMS collections with sample content: homes, neighborhoods, agents and journal posts', '2 code components: a mortgage calculator and a price estimate', '12 measured floor plans as SVG'],
+          tr: ['3 ana sayfa: emlak ofisi, tek danışman ve yeni proje', '15 iç sayfa: Properties, Property, Sell, Mortgage, Neighborhoods, Neighborhood, Agents, Agent, Journal, Article, About, Contact, Privacy, Licenses ve 404', 'Örnek içerikle dolu 4 CMS koleksiyonu: evler, semtler, danışmanlar ve yazılar', '2 kod bileşeni: kredi hesaplayıcı ve fiyat tahmini', 'SVG olarak 12 ölçülü kat planı']
+        }
+      },
+      {
+        h: { en: 'Built to hand over', tr: 'Teslime hazır' },
+        items: {
+          en: ['Text styles and color styles across the site', 'Desktop, tablet and phone layouts for every page', 'An SEO title and description on every page', 'Contact and viewing forms ready for your email or webhook', 'Delivered as a remix link right after checkout'],
+          tr: ['Site genelinde metin ve renk stilleri', 'Her sayfa için masaüstü, tablet ve telefon düzeni', 'Her sayfada SEO başlığı ve açıklaması', 'E-posta ya da webhook adresinizi bekleyen iletişim ve randevu formları', 'Ödemeden hemen sonra remix bağlantısıyla teslim']
+        }
+      }
+    ],
+    faq: {
+      en: [
+        ['How do I get Floorline?', 'Buy it on the Framer Marketplace. Checkout runs on Polar, and right after payment you get a remix link that copies Floorline into your Framer workspace.'],
+        ['Who is it for?', 'Estate agencies, independent agents and new development sales teams, and the designers who build their sites.'],
+        ['Do I need a paid Framer plan?', "You can remix and edit Floorline on a free Framer account. Publishing it on your own domain needs a paid Framer site plan; Framer's pricing page lists what each plan includes."],
+        ['How do I set up the forms?', 'Add your own email or webhook destination to the contact and viewing forms in Framer, then replace the sample listings, photos and contact details.'],
+        ['Can I change the calculator numbers?', 'Yes. The mortgage calculator and the price estimate are code components whose colors, fonts and numbers you change in Framer, with no code to write.'],
+        ['Is the content in the preview real?', 'No. The agency, agents, homes, photos, prices and floor plans are sample content for you to replace with your own.'],
+        ['Can I use it for more than one site?', 'The license covers one website. For a second client site, buy a second copy.'],
+        ['What if it does not suit my project?', 'Write to info@silitlabs.com within 7 days of buying for a refund.']
+      ],
+      tr: [
+        ["Floorline'ı nasıl alırım?", "Framer Marketplace'ten satın alın. Ödeme Polar üzerinden yapılır; ödemeden hemen sonra Floorline'ı Framer çalışma alanınıza kopyalayan bir remix bağlantısı gelir."],
+        ['Kimler için?', 'Emlak ofisleri, bağımsız emlak danışmanları, yeni proje satış ekipleri ve onların sitelerini kuran tasarımcılar için.'],
+        ['Ücretli Framer planı gerekir mi?', "Floorline'ı ücretsiz bir Framer hesabında kopyalayıp düzenleyebilirsiniz. Kendi alan adınızda yayınlamak için ücretli bir Framer site planı gerekir; planların neleri kapsadığı Framer'ın fiyat sayfasında yazar."],
+        ['Şablonun dili ne?', "Şablonun dili İngilizce; tüm metinleri Framer'da Türkçeye ya da başka bir dile çevirebilirsiniz."],
+        ['Formları nasıl kurarım?', "Framer'da iletişim ve randevu formlarına kendi e-posta ya da webhook adresinizi ekleyin, ardından örnek ilanları, fotoğrafları ve iletişim bilgilerini değiştirin."],
+        ['Hesaplayıcıdaki rakamları değiştirebilir miyim?', "Evet. Kredi hesaplayıcı ve fiyat tahmini, renkleri, fontları ve rakamları Framer'da değiştirilen kod bileşenleridir; kod yazmanız gerekmez."],
+        ['Önizlemedeki içerik gerçek mi?', 'Hayır. Ofis, danışmanlar, evler, fotoğraflar, fiyatlar ve kat planları kendi içeriğinizle değiştireceğiniz örnek içeriktir.'],
+        ['Birden fazla sitede kullanabilir miyim?', 'Lisans tek bir web sitesini kapsar. İkinci bir müşteri sitesi için ikinci bir kopya alın.'],
+        ['Projeme uymazsa ne olur?', 'Satın aldıktan sonraki 7 gün içinde iade için info@silitlabs.com adresine yazın.']
+      ]
+    },
+    related: {
+      en: [['Open the live preview', 'https://floorline.framer.website'], ['Does ChatGPT recommend your agency? Free visibility checker', '/tools/chatgpt-visibility-checker/'], ['Sessa: Webflow template for coaches', '/templates/sessa/']],
+      tr: [['Canlı önizlemeyi açın', 'https://floorline.framer.website'], ['Sessa: koçlar ve danışmanlar için Webflow şablonu', '/tr/sablonlar/sessa/'], ['ChatGPT ofisinizi öneriyor mu? Ücretsiz kontrol (EN)', '/tools/chatgpt-visibility-checker/', 'en']]
     }
   }
 ];
