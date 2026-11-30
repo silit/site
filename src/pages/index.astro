@@ -20,7 +20,7 @@ import { TOOLS } from '../data/report.js';
 ---
 <Base
   title="Silit Labs: ready-made templates and tools for small businesses"
-  description="Booking site templates and Instagram kits for beauty pros, Airbnb welcome books, cleaning business forms, clinic patient kits, Webflow templates and Webflow apps."
+  description="Booking site templates and Instagram kits for beauty pros, Airbnb welcome books, cleaning business forms, clinic patient kits, Webflow and Framer templates and Webflow apps."
   intro={true}
   jsonld={jsonld}
 >
@@ -72,7 +72,7 @@ import { TOOLS } from '../data/report.js';
         <article class="shelf-tpl">
           <div class="shelf-top"><span class="tag">New</span><a class="shelf-link" href="/templates/">All templates</a></div>
           <h3><a href="/templates/">Templates</a></h3>
-          <p class="muted">Canva, Sheets and Excel templates for beauty pros, Airbnb hosts and cleaning businesses, a lead tracker for clinics and Webflow sites.</p>
+          <p class="muted">Canva, Sheets and Excel templates for beauty pros, Airbnb hosts and cleaning businesses, a lead tracker for clinics, and Webflow and Framer sites.</p>
           <ul class="rows">
             {SHOP_LINES.filter((l) => l.id !== 'booking').map((l) => <li><a href={l.href}><span>{l.name}<span class="meta"> &nbsp;{l.count}</span></span><span class="p">{money(l.from)}+</span></a></li>)}
             {templates.map((t) => <li><a href={templatePath(t, 'en')}><span>{t.name.en}<span class="meta"> &nbsp;{t.tagline.en}</span></span>{t.price ? <span class="p">${t.price}</span> : <span class="tag soon">{t.statusShort ? t.statusShort.en : 'Soon'}</span>}</a></li>)}

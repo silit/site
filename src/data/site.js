@@ -47,7 +47,8 @@ export const PAIRS = [
   ['/templates/', '/tr/sablonlar/'],
   ['/templates/clinic-lead-tracker/', '/tr/sablonlar/klinik-lead-takip-tablosu/'],
   ['/templates/curavia/', '/tr/sablonlar/curavia/'],
-  ['/templates/sessa/', '/tr/sablonlar/sessa/']
+  ['/templates/sessa/', '/tr/sablonlar/sessa/'],
+  ['/templates/floorline/', '/tr/sablonlar/floorline/']
 ];
 
 export const alternateOf = (path) => {
