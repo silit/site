@@ -422,7 +422,7 @@ export const templates = [
       ]
     },
     related: {
-      en: [['Open the live preview', 'https://curavia-56d980.webflow.io'], ['AI SEO Deck: see whether AI recommends your clinic', '/webflow-apps/ai-seo-deck/'], ['All Webflow apps', '/webflow-apps/']],
+      en: [['Open the live preview', 'https://curavia-56d980.webflow.io'], ['AI SEO Deck: see whether AI recommends your clinic', '/webflow-apps/ai-seo-deck/'], ['All Webflow apps', '/webflow-apps/'], ['Framer vs Webflow: what we learned building on both', '/guides/framer-vs-webflow/']],
       tr: [['Canlı önizlemeyi açın', 'https://curavia-56d980.webflow.io'], ['AI SEO Deck: yapay zeka kliniğinizi öneriyor mu? (EN)', '/webflow-apps/ai-seo-deck/', 'en'], ['Klinik kitleri', '/tr/klinik-kitleri/']]
     }
   },
@@ -584,7 +584,7 @@ export const templates = [
       ]
     },
     related: {
-      en: [['Open the live preview', 'https://sessa.webflow.io'], ['Curavia: Webflow template for clinics', '/templates/curavia/'], ['All Webflow apps', '/webflow-apps/']],
+      en: [['Open the live preview', 'https://sessa.webflow.io'], ['Curavia: Webflow template for clinics', '/templates/curavia/'], ['All Webflow apps', '/webflow-apps/'], ['Framer vs Webflow: what we learned building on both', '/guides/framer-vs-webflow/']],
       tr: [['Canlı önizlemeyi açın', 'https://sessa.webflow.io'], ['Curavia: klinikler için Webflow şablonu', '/tr/sablonlar/curavia/'], ['Webflow uygulamaları (EN)', '/webflow-apps/', 'en']]
     }
   },
@@ -723,7 +723,7 @@ export const templates = [
       en: [
         ['How do I get Floorline?', 'Buy it on the Framer Marketplace. Checkout runs on Polar, and right after payment you get a remix link that copies Floorline into your Framer workspace.'],
         ['Who is it for?', 'Estate agencies, independent agents and new development sales teams, and the designers who build their sites.'],
-        ['Do I need a paid Framer plan?', "You can remix and edit Floorline on a free Framer account. Publishing it on your own domain needs a paid Framer site plan; Framer's pricing page lists what each plan includes."],
+        ['Do I need a paid Framer plan?', "You can remix and edit Floorline on a free Framer account. To publish it on your own domain you need a paid site plan, and because Floorline uses four CMS collections, that is Framer's Pro plan (Basic allows two)."],
         ['How do I set up the forms?', 'Add your own email or webhook destination to the contact and viewing forms in Framer, then replace the sample listings, photos and contact details.'],
         ['Can I change the calculator numbers?', 'Yes. The mortgage calculator and the price estimate are code components whose colors, fonts and numbers you change in Framer, with no code to write.'],
         ['Is the content in the preview real?', 'No. The agency, agents, homes, photos, prices and floor plans are sample content for you to replace with your own.'],
@@ -733,7 +733,7 @@ export const templates = [
       tr: [
         ["Floorline'ı nasıl alırım?", "Framer Marketplace'ten satın alın. Ödeme Polar üzerinden yapılır; ödemeden hemen sonra Floorline'ı Framer çalışma alanınıza kopyalayan bir remix bağlantısı gelir."],
         ['Kimler için?', 'Emlak ofisleri, bağımsız emlak danışmanları, yeni proje satış ekipleri ve onların sitelerini kuran tasarımcılar için.'],
-        ['Ücretli Framer planı gerekir mi?', "Floorline'ı ücretsiz bir Framer hesabında kopyalayıp düzenleyebilirsiniz. Kendi alan adınızda yayınlamak için ücretli bir Framer site planı gerekir; planların neleri kapsadığı Framer'ın fiyat sayfasında yazar."],
+        ['Ücretli Framer planı gerekir mi?', "Floorline'ı ücretsiz bir Framer hesabında kopyalayıp düzenleyebilirsiniz. Kendi alan adınızda yayınlamak için ücretli bir site planı gerekir; Floorline dört CMS koleksiyonu kullandığı için bu Framer'ın Pro planıdır (Basic iki koleksiyona izin verir)."],
         ['Şablonun dili ne?', "Şablonun dili İngilizce; tüm metinleri Framer'da Türkçeye ya da başka bir dile çevirebilirsiniz."],
         ['Formları nasıl kurarım?', "Framer'da iletişim ve randevu formlarına kendi e-posta ya da webhook adresinizi ekleyin, ardından örnek ilanları, fotoğrafları ve iletişim bilgilerini değiştirin."],
         ['Hesaplayıcıdaki rakamları değiştirebilir miyim?', "Evet. Kredi hesaplayıcı ve fiyat tahmini, renkleri, fontları ve rakamları Framer'da değiştirilen kod bileşenleridir; kod yazmanız gerekmez."],
@@ -743,8 +743,8 @@ export const templates = [
       ]
     },
     related: {
-      en: [['Open the live preview', 'https://floorline.framer.website'], ['Does ChatGPT recommend your agency? Free visibility checker', '/tools/chatgpt-visibility-checker/'], ['Sessa: Webflow template for coaches', '/templates/sessa/']],
-      tr: [['Canlı önizlemeyi açın', 'https://floorline.framer.website'], ['Sessa: koçlar ve danışmanlar için Webflow şablonu', '/tr/sablonlar/sessa/'], ['ChatGPT ofisinizi öneriyor mu? Ücretsiz kontrol (EN)', '/tools/chatgpt-visibility-checker/', 'en']]
+      en: [['Open the live preview', 'https://floorline.framer.website'], ['Does ChatGPT recommend your agency? Free visibility checker', '/tools/chatgpt-visibility-checker/'], ['Sessa: Webflow template for coaches', '/templates/sessa/'], ['Framer vs Webflow: what we learned building on both', '/guides/framer-vs-webflow/']],
+      tr: [['Canlı önizlemeyi açın', 'https://floorline.framer.website'], ['Sessa: koçlar ve danışmanlar için Webflow şablonu', '/tr/sablonlar/sessa/'], ['ChatGPT ofisinizi öneriyor mu? Ücretsiz kontrol (EN)', '/tools/chatgpt-visibility-checker/', 'en'], ['Framer mı Webflow mu? (EN)', '/guides/framer-vs-webflow/', 'en']]
     }
   }
 ];

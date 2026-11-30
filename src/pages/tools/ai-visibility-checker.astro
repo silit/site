@@ -1,0 +1,192 @@
+---
+import Base from '../../layouts/Base.astro';
+import CheckForm from '../../components/CheckForm.astro';
+import AnswerDemo from '../../components/AnswerDemo.astro';
+import ReportOffer from '../../components/ReportOffer.astro';
+import OtherTools from '../../components/OtherTools.astro';
+import { SITE } from '../../data/site.js';
+import { REPORT } from '../../data/report.js';
+
+const url = `${SITE.url}/tools/ai-visibility-checker/`;
+
+// The four measures most AI visibility tools roll into one score. The page shows the evidence for each instead.
+const measures = [
+  ['Mention rate', 'How many answers name you, out of the answers that could have. Named in 2 of 3 answers is 67%.'],
+  ['Position', 'Where your name comes in the list. First of three is worth more than third, because many people stop at the first name.'],
+  ['Citation', 'Whether the answer links to your own pages as a source, or only to listings and review sites.'],
+  ['Share of voice', 'Your mentions next to your rivals\' mentions for the same searches. It shows who AI recommends in your place.']
+];
+
+// Free check, full report and a paid tracker, side by side.
+const ways = [
+  ['Free check (this page)', 'One search your customers make, put to ChatGPT, Gemini and Google AI Overviews. Every name marked, the pages each answer read, and your home page as an AI crawler sees it.', 'Free', 'Your first reading'],
+  ['AI Visibility Report', `The ${REPORT.searchesWord} searches your customers make most, on six AI engines, about ${REPORT.answers} answers, with a fix kit and a re-check after ${REPORT.recheckDays} days.`, `${REPORT.price} once`, 'Deciding what to fix'],
+  ['A tracker', 'The same prompts on a schedule, charted month by month.', 'From about $29 a month', 'Measuring the effect of changes']
+];
+
+// The work that raises AI visibility, in the order it usually pays off. Each links to the page that covers it.
+const raise = [
+  ['Let the crawlers in', 'A robots.txt rule or a page that only shows its text after scripts run can hide you from every engine at once. Check the rules first.', '/tools/llms-txt-checker/', 'Check your crawler rules'],
+  ['Be on the pages AI reads', 'Answers are built from a handful of pages: listings, review sites, guides. If you are not on them, you are rarely in the answer.', '/guides/how-to-get-cited-by-chatgpt/', 'How AI picks its sources'],
+  ['Answer the question on your own site', 'A page that answers what customers ask, in plain words, with prices and places, gives the engines a source to quote.', '/guides/ai-search-optimization/', 'A step-by-step plan'],
+  ['Keep your facts the same everywhere', 'Name, address, services and prices that match across your site and your listings make you easier to name with confidence.', '/guides/llm-visibility/', 'What decides LLM visibility'],
+  ['Check again after a few weeks', 'Engines read pages again on their own schedule. Give a change a few weeks, then check the same search again.', '/guides/ai-visibility-tracker/', 'How to track AI visibility']
+];
+
+const faq = [
+  ['What is an AI visibility checker?', 'A tool that asks AI assistants what your customers would ask and shows whether your business is named in the answers. This one finds the searches your customers make, puts the most searched one to ChatGPT, Gemini and Google AI Overviews, and marks every name in each answer.'],
+  ['Is the AI visibility checker free?', `Yes. No account, no email and nothing to install, and you can check up to ${REPORT.checksPerDay} websites a day. The full report is optional and costs ${REPORT.price}, paid once.`],
+  ['Which AI assistants does it check?', 'The free check asks ChatGPT, Gemini and Google AI Overviews. The full report adds Google AI Mode, Claude and Grok, and asks each chat model twice per search.'],
+  ['What is a good AI visibility score?', 'There is no fixed scale, so compare yourself with your rivals for the same searches. Being named in most answers, near the top, with your own pages among the sources, is a strong position. Named in none means the engines have not found you on the pages they read.'],
+  ['Why does AI name my rivals and not me?', 'Usually because they appear on the pages the engines read for that search, such as listings, review sites and guides, and you do not. The check shows those pages, so you can see where your rivals were found.'],
+  ['Is AI visibility the same as my Google ranking?', 'No. You can rank on Google and still be left out of AI answers, because an AI answer names businesses from a few pages it read, not from a list of ten links. Google AI Overviews sits in between, which is why the check includes it.'],
+  ['How often should I check my AI visibility?', 'After a change that could move the answer: a new listing, a rewritten page, a crawler rule fixed. Then give it a few weeks before checking the same search again.']
+];
+
+const jsonld = [
+  {
+    '@type': 'WebApplication',
+    name: 'AI Visibility Checker',
+    url,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Any',
+    description: 'A free AI visibility check for any website: what ChatGPT, Gemini and Google AI Overviews answer for the searches a business\'s customers make, who they name and the pages they read.',
+    publisher: { '@id': `${SITE.url}/#org` },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Free tools', item: `${SITE.url}/tools/` },
+      { '@type': 'ListItem', position: 3, name: 'AI visibility checker', item: url }
+    ]
+  }
+];
+---
+<Base
+  title="AI visibility checker: is your business in AI answers?"
+  description="A free AI visibility check for any website: what ChatGPT, Gemini and Google AI Overviews answer when your customers search, who they name and the pages they read."
+  image="/images/og/ai-visibility-checker.jpg"
+  jsonld={jsonld}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/tools/">Free tools</a></li><li aria-current="page">AI visibility checker</li></ol>
+      <div class="grid">
+        <div>
+          <h1>AI visibility checker</h1>
+          <p class="lead">AI visibility is how often AI assistants name your business when customers ask for one like it. Type your website: we find the searches your customers make, put one to ChatGPT, Gemini and Google AI Overviews, and mark every name in the answers.</p>
+          <CheckForm id="check-top" tool="ai-visibility-checker" />
+          <ul class="facts"><li>Free</li><li>About a minute</li><li>No sign-up, no email</li></ul>
+        </div>
+        <AnswerDemo open="chatgpt" id="sample" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section sheet-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>An AI visibility score, with the evidence</h2>
+        <p>Most AI visibility tools give you one number. It is built from four measures, and each one points to a different fix. The check shows the answers behind them.</p>
+      </div>
+      <div class="measures">
+        {measures.map(([h, p]) => <div><h3>{h}</h3><p class="muted">{p}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Free check, full report or a tracker</h2>
+        <p>All three ask AI assistants about you. They suit different moments.</p>
+      </div>
+      <div class="dtable-wrap">
+        <table class="dtable ways">
+          <caption class="sr">The free AI visibility check, the full report and a paid tracker compared</caption>
+          <thead><tr><th scope="col">Option</th><th scope="col">What you get</th><th scope="col">Price</th><th scope="col">Best for</th></tr></thead>
+          <tbody>
+            {ways.map(([name, gets, price, when]) => <tr><th scope="row">{name}</th><td data-label="What you get">{gets}</td><td data-label="Price">{price}</td><td data-label="Best for">{when}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="note ways-note">Tracker prices from our comparisons of <a class="link" href="/guides/profound-alternatives/">Profound alternatives</a> and <a class="link" href="/guides/otterly-ai-pricing/">Otterly.AI pricing</a>. On a Webflow site, <a class="link" href="/webflow-apps/ai-seo-deck/">AI SEO Deck</a> checks every week.</p>
+    </div>
+  </section>
+
+  <section class="section sheet-bg">
+    <div class="wrap split start">
+      <div>
+        <h2>How to raise your AI visibility</h2>
+        <p class="lede">The check tells you where you stand. This is the work that moves it, in the order it usually pays off.</p>
+      </div>
+      <ol class="steps">
+        {raise.map(([b, t, href, label]) => <li><div><b>{b}</b><span>{t} <a class="link" href={href}>{label}</a></span></div></li>)}
+      </ol>
+    </div>
+  </section>
+
+  <ReportOffer
+    heading="When one search is not the whole story"
+    intro="The free check is one search on three AI assistants. Your customers search in more ways than one, and an answer can change between two tries, so the full report asks about five searches on six engines."
+    engines="AI engines"
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions</h2></div>
+      <div class="faq">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight sheet-bg">
+    <div class="wrap">
+      <div class="section-head"><h2>Read next</h2></div>
+      <ul class="rows guide-rows">
+        <li><a href="/guides/ai-visibility-tracker/"><span>AI visibility tracker: what to measure and how to read it</span><span class="meta">Guide</span></a></li>
+        <li><a href="/guides/check-if-chatgpt-recommends-your-business/"><span>How to check if ChatGPT recommends your business</span><span class="meta">8 min</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <OtherTools current="ai-visibility-checker" />
+
+  <section class="band dark">
+    <div class="wrap">
+      <h2>See whether AI names your business</h2>
+      <CheckForm id="check-last" tool="ai-visibility-checker" dark />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .page-hero .grid { align-items: start; }
+  .page-hero h1 { margin-top: 6px; }
+  .measures { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 36px; }
+  .measures > div { border-top: 2px solid var(--ink); padding-top: 18px; min-width: 0; }
+  .measures p { margin-top: 8px; }
+  @media (max-width: 1000px) { .measures { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 560px) { .measures { grid-template-columns: 1fr; gap: 26px; } }
+  .ways th[scope='row'] { white-space: nowrap; }
+  .ways-note { margin-top: 18px; }
+  .steps li > div { display: grid; gap: 4px; }
+  .band .check { margin-top: 26px; }
+  /* on a phone each option becomes a block: its name, then the facts with their labels */
+  @media (max-width: 720px) {
+    .ways thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .ways, .ways tbody, .ways tr, .ways th, .ways td { display: block; }
+    .ways tr { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .ways tbody tr:first-child { border-top: 2px solid var(--ink); }
+    .ways tbody th, .ways td { border: 0; padding: 0; white-space: normal; }
+    .ways td { margin-top: 10px; }
+    .ways td::before { content: attr(data-label); display: block; font-size: 13.5px; font-weight: 700; color: var(--muted); }
+  }
+</style>
