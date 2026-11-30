@@ -255,6 +255,8 @@ export const templates = [
     statusShort: { en: 'Coming soon', tr: 'Yakında' },
     // When Webflow lists Curavia, add `price: 99` and set store.url to the Marketplace page: every page switches to the buy button.
     store: { url: '', text: WEBFLOW_TEXT },
+    // The separate Framer build, on sale now: shown next to the Webflow status until Webflow lists Curavia.
+    framer: { price: 69, url: 'https://www.framer.com/marketplace/templates/curavia/', preview: 'https://curavia.framer.website' },
     previewNote: {
       en: 'Clinic names, doctors, photos, prices, ratings and patient stories in the preview are sample content.',
       tr: 'Önizlemedeki klinik adı, hekimler, fotoğraflar, fiyatlar, puanlar ve hasta hikayeleri örnek içeriktir.'
@@ -459,6 +461,8 @@ export const templates = [
     statusShort: { en: 'Coming soon', tr: 'Yakında' },
     // When Webflow lists Sessa, add `price` and set store.url to the Marketplace page: every page switches to the buy button.
     store: { url: '', text: WEBFLOW_TEXT },
+    // The separate Framer build, on sale now: shown next to the Webflow status until Webflow lists Sessa.
+    framer: { price: 79, url: 'https://www.framer.com/marketplace/templates/sessa/', preview: 'https://sessa.framer.website' },
     previewNote: {
       en: 'Names, photos, programs, prices and reviews in the preview are sample content.',
       tr: 'Önizlemedeki isimler, fotoğraflar, programlar, fiyatlar ve yorumlar örnek içeriktir.'
