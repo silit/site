@@ -4,6 +4,7 @@ description: "What to record for every patient enquiry, how to work out cost per
 date: 2026-11-04
 category: "Clinic marketing"
 product: "lead-tracker"
+related: ["dental-treatment-plan-template", "dermal-filler-consent-form", "hair-transplant-aftercare-instructions", "check-if-chatgpt-recommends-your-business"]
 readMinutes: 7
 ---
 

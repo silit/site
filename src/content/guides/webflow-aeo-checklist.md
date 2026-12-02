@@ -1,10 +1,12 @@
 ---
 title: "Webflow AEO checklist: get your site ready for AI search"
-description: "A practical checklist for answer engine optimization on Webflow: crawler access, titles and descriptions, FAQ answers and schema, llms.txt, and how to check whether ChatGPT and Google AI Overviews name you."
+seoTitle: "Webflow AEO and SEO checklist for AI search"
+description: "A Webflow AEO and SEO checklist: crawler access, indexing, titles and descriptions, answers and FAQ schema, llms.txt, and checking whether AI names you."
 date: 2026-11-16
-updated: 2026-11-23
+updated: 2026-12-02
 category: "Webflow"
 product: "ai-seo-deck"
+related: ["webflow-llms-txt", "ai-search-optimization", "ai-visibility-tracker", "framer-vs-webflow"]
 readMinutes: 8
 ---
 
@@ -80,4 +82,4 @@ AEO without measurement is guesswork. Pick the keywords that matter, turn each o
 
 For Google's own AI features there is one count you get for free. Search Console's [Generative AI performance report](https://support.google.com/webmasters/answer/16984139) shows how often links to your pages were shown in AI Overviews and AI Mode, by page and country. It has no searches or clicks in it, and it says nothing about ChatGPT, Gemini or Claude. Our free [AI Overview checker](/tools/ai-overview-checker/) shows the Overview itself for one search.
 
-For everything else, you can do this by hand with a sheet, or let a tracker do it. AI SEO Deck runs these checks for Webflow sites, shows the rivals and sources behind every answer, and writes the fixes from steps 3 to 5 from your own pages, ready to apply to Webflow as unpublished changes. It is free for one site.
+For everything else, you can do this by hand with a sheet, or let a tracker do it. AI SEO Deck runs these checks for Webflow sites, shows the rivals and sources behind every answer, and writes the fixes for steps 3 and 4 from your own pages: a new title and description, and answers to the questions customers ask. Nothing reaches Webflow until you press Apply: the title and description arrive as an unpublished change, and the answers as CMS draft items. It is free for one site, and our guide on [how to track AI visibility](/guides/ai-visibility-tracker/) covers the other trackers.

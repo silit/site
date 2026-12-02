@@ -1,10 +1,12 @@
 ---
-title: "ChatGPT brand mentions: how to find them, track them and earn more"
-description: "What counts as a brand mention in ChatGPT, why your analytics cannot see one, how to find and track yours, and what gets a business named more often."
+title: "ChatGPT brand mentions: how to find, track and earn them"
+description: "How to track brand mentions in ChatGPT: what counts as one, why analytics cannot see it, how to check and record yours, and what gets a business named more."
 date: 2026-11-23
+updated: 2026-12-02
 category: "AI search"
 tool: "chatgpt-visibility-checker"
-readMinutes: 7
+related: ["check-if-chatgpt-recommends-your-business", "how-to-get-cited-by-chatgpt", "ai-visibility-tracker", "llm-visibility"]
+readMinutes: 8
 ---
 
 A brand mention in ChatGPT is your name inside an answer. A customer asks which accountant, hotel or invoicing app to choose, ChatGPT writes a few lines, and your business is in them or it is not.
@@ -81,3 +83,21 @@ Third-party pages mostly earn you mentions. Your own pages mostly earn you citat
 Once a month is enough for most businesses, on the same questions each time. Check again a few weeks after you change something that should matter, such as a new listing or a rewritten page. The pages ChatGPT reads have to be crawled again before an answer can change, so a check the next morning tells you nothing.
 
 One answer is a snapshot. The direction over three or four checks is what tells you whether the work is paying off.
+
+## Questions
+
+### How do I track brand mentions in ChatGPT?
+
+Ask the same five customer questions once a month, without your brand name, in a temporary chat with search on, twice each. Record whether you are named, your place, who else is named and the sources. A tracker does the same on a schedule; our guide to [AI visibility trackers](/guides/ai-visibility-tracker/) compares them.
+
+### Can I see ChatGPT mentions in Google Analytics?
+
+No. Analytics sees only the clicks: visits from ChatGPT's answers carry `utm_source=chatgpt.com`. A mention that leads to a later search or a typed address shows up as branded search or direct traffic.
+
+### Is there a free ChatGPT mentions tracker?
+
+Not one that repeats your questions every day for free. The free [ChatGPT visibility checker](/tools/chatgpt-visibility-checker/) does one round for one of your customers' searches, and a monthly sheet does the rest by hand.
+
+### Why do brand mentions in ChatGPT matter?
+
+Because many people who read an answer do not click anything. They remember the names in it and look them up later. A business that is not named is not on that shortlist, however well its site ranks.

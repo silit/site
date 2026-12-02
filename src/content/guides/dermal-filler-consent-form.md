@@ -4,6 +4,7 @@ description: "A section by section guide to a dermal filler consent form: screen
 date: 2026-11-02
 category: "Clinic documents"
 product: "aesthetic"
+related: ["hair-transplant-aftercare-instructions", "dental-treatment-plan-template", "clinic-lead-tracking-cost-per-lead"]
 readMinutes: 7
 ---
 

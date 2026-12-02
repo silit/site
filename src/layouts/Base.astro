@@ -59,7 +59,7 @@ const cookieSettings = isTr ? 'Çerez ayarları' : 'Cookie settings';
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{fullTitle}</title>
   <meta name="description" content={description} />
-  <link rel="canonical" href={canonical} />
+  {!noindex && <link rel="canonical" href={canonical} />}
   {noindex && <meta name="robots" content="noindex" />}
   {alt && <link rel="alternate" hreflang="en" href={new URL(alt.en, SITE.url).href} />}
   {alt && <link rel="alternate" hreflang="tr" href={new URL(alt.tr, SITE.url).href} />}

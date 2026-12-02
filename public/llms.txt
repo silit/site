@@ -4,26 +4,33 @@
 
 ## Free tools
 
+- [AI visibility checker](https://silitlabs.com/tools/ai-visibility-checker/): whether AI assistants name a business when its customers ask for one like it, who they name instead and the pages they read
 - [LLM visibility checker](https://silitlabs.com/tools/llm-visibility-checker/): what ChatGPT, Gemini and Google AI Overviews answer when a website's customers search
 - [ChatGPT visibility checker](https://silitlabs.com/tools/chatgpt-visibility-checker/): who ChatGPT names, the searches it ran and the pages it read
 - [Gemini visibility checker](https://silitlabs.com/tools/gemini-visibility-checker/): what Gemini answers, the searches it ran and the pages it drew on
 - [AI Overview checker](https://silitlabs.com/tools/ai-overview-checker/): whether Google shows an AI Overview for a search, whether it names the business, and the pages it was built from
 - [AEO checker](https://silitlabs.com/tools/aeo-checker/): what answer engines say, and what on the site keeps it out of the answer
 - [llms.txt checker](https://silitlabs.com/tools/llms-txt-checker/): an llms.txt file against the format, and the robots.txt rules for AI crawlers
+- [llms.txt generator](https://silitlabs.com/tools/llms-txt-generator/): writes an llms.txt from a site's name, summary and pages, checked against the format in the browser
 - [AI search audit](https://silitlabs.com/tools/ai-search-audit/): the five questions an audit of AI search answers, with a free first pass for any website
 
 ## Products
 
 - [AI Visibility Report](https://silitlabs.com/ai-visibility-report): a one-time report for any website on five searches and six AI engines, with a fix kit
-- [Webflow apps](https://silitlabs.com/webflow-apps/): Flowdeck for site monitoring and AI SEO Deck for AI search visibility
+- [AI SEO Deck](https://silitlabs.com/webflow-apps/ai-seo-deck/): a Webflow app that checks whether six AI engines name a brand for its keywords and writes titles, descriptions and CMS drafts, applied when the user presses Apply
+- [Flowdeck](https://silitlabs.com/webflow-apps/flowdeck/): a Webflow app that monitors every site an agency manages: uptime, SSL, forms, CMS limits and SEO basics
+- [BiyoFoto](https://biyofoto.silitlabs.com/): a Turkish tool that turns a phone photo into a biometric passport, ID card, driving licence or visa photo in the browser (the photo never leaves the device), with the digital file and a 10x15 cm print sheet
 - [Clinic kits](https://silitlabs.com/clinic-kits/): patient document kits for dental, aesthetic and hair transplant clinics
 - [Booking site templates](https://silitlabs.com/booking-site-templates/): 27 booking site designs for Square and Acuity, with Instagram posts and stories
-- [Templates](https://silitlabs.com/templates/): templates for beauty pros, Airbnb hosts and cleaning businesses, a clinic lead tracker and Webflow sites
+- [Templates](https://silitlabs.com/templates/): templates for beauty pros, Airbnb hosts and cleaning businesses, a clinic lead tracker, and Webflow and Framer sites
 
 ## Guides
 
 - [Guides](https://silitlabs.com/guides/): practical write-ups on AI search visibility, Webflow sites and clinic documents
+- [AI visibility tracker](https://silitlabs.com/guides/ai-visibility-tracker/): how to track a business in Google AI Mode, AI Overviews and ChatGPT, and which trackers cover which engines
+- [AI search optimization](https://silitlabs.com/guides/ai-search-optimization/): a step-by-step plan for a small business
 - [LLM visibility](https://silitlabs.com/guides/llm-visibility/): what it is, how to measure it and how to raise it
+- [How to rank in Google AI Mode](https://silitlabs.com/guides/how-to-rank-in-ai-mode/): how AI Mode builds its answer and what a page needs to be in it
 - [GEO audit, step by step](https://silitlabs.com/guides/geo-audit/): how to audit a business's place in AI answers by hand
 - [llms.txt on Webflow](https://silitlabs.com/guides/webflow-llms-txt/): how to add the file to a Webflow site, with a template
 

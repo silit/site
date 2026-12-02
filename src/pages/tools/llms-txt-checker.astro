@@ -101,7 +101,7 @@ const faq = [
   ['Do ChatGPT, Google or Claude use llms.txt?', 'So far none of the major AI companies has said its answers rely on it. Google says its Search ignores the file: having one neither helps nor harms a site there. The file is read most where it started: documentation sites, by coding assistants that a developer points at the docs.'],
   ['What is llms-full.txt?', 'A second file that some documentation tools publish, holding the full text of the docs in one place. It is not part of the llms.txt proposal. The checker tells you whether one is there and does not grade it.'],
   ['Should I add an llms.txt to my site?', 'It takes a few minutes and does no harm, so there is little reason not to. Do not expect it to change what AI engines say about you. Crawler access and pages whose text is in the page code decide far more.'],
-  ['Is there an llms.txt generator?', 'Some site builders, SEO plugins and documentation tools write the file for you. A generated file can list every page on the site, which defeats the point of a short reading list. Writing one by hand takes about fifteen minutes: start from one of the examples on this page or the template in our Webflow guide, then check it here.'],
+  ['Is there an llms.txt generator?', 'Yes: our free llms.txt generator writes the file from your site\'s name, summary and the pages you choose, and checks it against the same rules as this page while you type. Some site builders, SEO plugins and documentation tools also write the file for you, but a file that lists every page on the site defeats the point of a short reading list. By hand it takes about fifteen minutes: start from one of the examples on this page or the template in our Webflow guide, then check it here.'],
   ['Can I check the file before it is live?', 'The validator reads the file from your live domain, so publish it first. Until then, compare your draft with the rules above: a title line, a summary, sections that begin with ##, and links with full addresses.']
 ];
 
@@ -132,8 +132,8 @@ const jsonld = [
 ];
 ---
 <Base
-  title="llms.txt checker: validate the file, free"
-  description="Check any website's llms.txt against the format, and see the robots.txt rules that decide whether AI crawlers can read the site at all. Free, no sign-up."
+  title="llms.txt checker and validator: test any site's file, free"
+  description="Free llms.txt validator: type a website and check its llms.txt line by line against the format, with the robots.txt rules for AI crawlers. No sign-up."
   image="/images/og/llms-txt-checker.jpg"
   jsonld={jsonld}
 >
@@ -142,7 +142,7 @@ const jsonld = [
       <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/tools/">Free tools</a></li><li aria-current="page">llms.txt checker</li></ol>
       <div class="grid">
         <div>
-          <h1>llms.txt checker</h1>
+          <h1>llms.txt checker and validator</h1>
           <p class="lead">Type a website. We read its llms.txt, check it against the format line by line, and look at the file that decides more today: the robots.txt rules for AI crawlers.</p>
           <form class="llms-form" data-llms novalidate>
             <label for="llms-site">Website</label>
@@ -301,6 +301,7 @@ const jsonld = [
     <div class="wrap">
       <div class="section-head"><h2>Read next</h2></div>
       <ul class="rows guide-rows">
+        <li><a href="/tools/llms-txt-generator/"><span>llms.txt generator: write the file in a form, checked as you type</span><span class="meta">Tool</span></a></li>
         <li><a href="/guides/webflow-llms-txt/"><span>Webflow llms.txt: how to add it, with a template to copy</span><span class="meta">9 min</span></a></li>
         <li><a href="/guides/webflow-aeo-checklist/"><span>Webflow AEO checklist: get your site ready for AI search</span><span class="meta">8 min</span></a></li>
       </ul>

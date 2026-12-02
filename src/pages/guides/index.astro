@@ -5,27 +5,55 @@ import { SITE } from '../../data/site.js';
 
 const guides = (await getCollection('guides')).sort((a, b) => b.data.date - a.data.date);
 const groups = [...new Set(guides.map((g) => g.data.category))].map((c) => ({ name: c, items: guides.filter((g) => g.data.category === c) }));
-const jsonld = [{
-  '@type': 'BreadcrumbList',
-  itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
-    { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE.url}/guides/` }
-  ]
-}];
+// Each group has an anchor that the category in a guide's crumbs links to.
+const anchor = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+// Where to start: the guides people find most in search, and the free tool that goes with them.
+const START = ['ai-visibility-tracker', 'ai-search-optimization', 'how-to-rank-in-ai-mode', 'llm-visibility', 'chatgpt-brand-mentions', 'geo-tools'];
+const start = START.map((id) => guides.find((g) => g.id === id)).filter(Boolean);
+const jsonld = [
+  {
+    '@type': 'CollectionPage',
+    name: 'Guides',
+    url: `${SITE.url}/guides/`,
+    publisher: { '@id': `${SITE.url}/#org` },
+    mainEntity: { '@type': 'ItemList', itemListElement: guides.map((g, n) => ({ '@type': 'ListItem', position: n + 1, url: `${SITE.url}/guides/${g.id}/`, name: g.data.title })) }
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE.url}/guides/` }
+    ]
+  }
+];
 ---
-<Base title="Guides for clinics and Webflow studios" description="Practical guides from Silit Labs: dental treatment plans, consent forms, aftercare instructions, tracking clinic leads and running Webflow sites for clients." jsonld={jsonld}>
+<Base title="Guides: AI search visibility, Webflow and clinic documents" description="Guides from Silit Labs: track and raise your visibility in ChatGPT and Google's AI answers, Webflow and llms.txt how-tos, and patient documents for clinics." jsonld={jsonld}>
   <section class="page-hero">
     <div class="wrap">
       <ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Guides</li></ol>
       <span class="kicker">Guides</span>
       <h1>Practical guides</h1>
-      <p class="lead">Write-ups from the work behind our products: what goes into patient documents, how to track patient enquiries, how to look after client sites, and how AI search treats a website.</p>
+      <p class="lead">Write-ups from the work behind our products: how AI search treats a website and how to track it, how to look after Webflow sites, what goes into patient documents and how to track patient enquiries.</p>
+      <ul class="jump">{groups.map((grp) => <li><a class="btn quiet sm" href={`#${anchor(grp.name)}`}>{grp.name}</a></li>)}</ul>
     </div>
   </section>
+  {start.length > 0 && (
+    <section class="section tight sheet-bg">
+      <div class="wrap">
+        <div class="group">
+          <h2>Start here</h2>
+          <ul class="rows">
+            {start.map((g) => <li><a href={`/guides/${g.id}/`}><span>{g.data.title}<span class="meta block">{g.data.description}</span></span><span class="meta">{g.data.readMinutes} min</span></a></li>)}
+            <li><a href="/tools/llms-txt-checker/"><span>llms.txt checker and validator<span class="meta block">Check a site's llms.txt line by line against the format, with the robots.txt rules for AI crawlers. Free.</span></span><span class="meta">Tool</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  )}
   <section class="section tight">
     <div class="wrap">
       {groups.map((grp) => (
-        <div class="group">
+        <div class="group" id={anchor(grp.name)}>
           <h2>{grp.name}</h2>
           <ul class="rows">
             {grp.items.map((g) => <li><a href={`/guides/${g.id}/`}><span>{g.data.title}<span class="meta block">{g.data.description}</span></span><span class="meta">{g.data.readMinutes} min</span></a></li>)}
@@ -36,9 +64,12 @@ const jsonld = [{
   </section>
 </Base>
 <style>
+  .jump { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+  .group { scroll-margin-top: 90px; }
   .group + .group { margin-top: 56px; }
   .group h2 { font-size: clamp(24px, 2.4vw, 30px); margin-bottom: 16px; }
   .rows a { align-items: flex-start; }
   .rows a > span:first-child { font-size: 19px; }
   .block { display: block; margin-top: 4px; font-weight: 500; }
+  .rows .meta:not(.block) { white-space: nowrap; }
 </style>

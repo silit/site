@@ -43,8 +43,8 @@ export const KINDS = [
     anchor: 'framer',
     name: { en: 'Framer templates', tr: 'Framer şablonları' },
     line: {
-      en: 'Complete Framer sites with a filled CMS, copied into your workspace with one remix link: Floorline for estate agencies and agents.',
-      tr: "CMS'i dolu, tek bir remix bağlantısıyla çalışma alanınıza kopyalanan eksiksiz Framer siteleri: emlak ofisleri ve danışmanları için Floorline."
+      en: 'Complete Framer sites with a filled CMS, copied into your workspace with one remix link: Floorline for estate agencies and agents. Curavia and Sessa are on sale for Framer too, linked from their pages above.',
+      tr: "CMS'i dolu, tek bir remix bağlantısıyla çalışma alanınıza kopyalanan eksiksiz Framer siteleri: emlak ofisleri ve danışmanları için Floorline. Curavia ve Sessa'nın Framer sürümleri de satışta; bağlantıları yukarıdaki sayfalarında."
     }
   }
 ];

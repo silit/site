@@ -2,11 +2,16 @@
 // Templates hub, in English or Turkish. Templates are grouped by kind (see KINDS in data/templates.js),
 // so a new spreadsheet or Webflow template appears here as soon as it is added to the data file.
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { KINDS, templates, templatePath, buyUrl, storeText, isOnSale } from '../data/templates.js';
 import { SITE } from '../data/site.js';
 import { SHOP_LINES, money } from '../data/shop.js';
 
 const { lang = 'en' } = Astro.props;
+// Guides that go with the templates (in English).
+const GUIDE_IDS = ['framer-vs-webflow', 'clinic-lead-tracking-cost-per-lead'];
+const allGuides = await getCollection('guides');
+const guides = GUIDE_IDS.map((id) => allGuides.find((g) => g.id === id)).filter(Boolean);
 const tr = lang === 'tr';
 const path = tr ? '/tr/sablonlar/' : '/templates/';
 const groups = KINDS.map((k) => ({ ...k, items: templates.filter((t) => t.kind === k.id) })).filter((g) => g.items.length);
@@ -22,7 +27,8 @@ const T = tr
       view: 'Şablonu inceleyin', preview: 'Canlı önizleme',
       nextH: 'Sırada ne var',nextP: "Curavia ve Sessa yakında Webflow Marketplace'te. Üzerinde çalıştığımız diğer işler",
       nextLink: 'lab sayfasında (EN)',
-      bandH: 'Kliniğinizin her ay yeniden kurduğu bir tablo ya da sayfa mı var? Bize yazın.'
+      bandH: 'Kliniğinizin her ay yeniden kurduğu bir tablo ya da sayfa mı var? Bize yazın.',
+      guidesH: 'Rehberler (EN)'
     }
   : {
       title: 'Templates: Booking Sites, Canva Kits, Spreadsheets and Webflow',
@@ -34,7 +40,8 @@ const T = tr
       view: 'View the template', preview: 'Live preview',
       nextH: 'Next on the bench', nextP: 'Curavia and Sessa are on their way to the Webflow Marketplace. See what else we are working on in',
       nextLink: 'the lab',
-      bandH: 'Is there a template your business keeps rebuilding by hand? Tell us.'
+      bandH: 'Is there a template your business keeps rebuilding by hand? Tell us.',
+      guidesH: 'Guides'
     };
 
 const jsonld = [
@@ -88,6 +95,7 @@ const jsonld = [
             </li>
           ))}
         </ul>
+        <p class="small muted also">Planning a wedding? Odette, our wedding stationery suite for Canva, from invitations to seating charts and signs, is in our <a class="link" href={SITE.etsyLink} rel="noopener">Etsy shop</a>.</p>
       </div>
     </section>
   )}
@@ -135,6 +143,14 @@ const jsonld = [
         <p class="muted">{T.nextP} <a class="link" href="/lab/" hreflang={tr ? 'en' : undefined}>{T.nextLink}</a>.</p>
         {T.langNote && <p class="small muted">{T.langNote}</p>}
       </div>
+      {guides.length > 0 && (
+        <div class="tguides">
+          <h2>{T.guidesH}</h2>
+          <ul class="rows">
+            {guides.map((g) => <li><a href={`/guides/${g.id}/`} hreflang={tr ? 'en' : undefined}><span>{g.data.title}<span class="meta block">{g.data.description}</span></span><span class="meta">{g.data.readMinutes} min</span></a></li>)}
+          </ul>
+        </div>
+      )}
     </div>
   </section>
 
@@ -166,4 +182,11 @@ const jsonld = [
   .next { padding: 28px; border: 2px dashed #B8C6D6; border-radius: 22px; max-width: 720px; }
   .next h2 { font-size: clamp(22px, 2.2vw, 26px); }
   .next p { margin-top: 8px; }
+  .also { margin-top: 28px; }
+  .tguides { margin-top: 48px; }
+  .tguides h2 { font-size: clamp(22px, 2.2vw, 26px); margin-bottom: 14px; }
+  .tguides a { align-items: flex-start; }
+  .tguides a > span:first-child { font-size: 18px; }
+  .tguides .block { display: block; margin-top: 4px; font-weight: 500; }
+  .tguides .meta:not(.block) { white-space: nowrap; }
 </style>

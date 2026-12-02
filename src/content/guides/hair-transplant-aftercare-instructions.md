@@ -4,6 +4,7 @@ description: "What to put in written hair transplant aftercare instructions: a d
 date: 2026-11-02
 category: "Clinic documents"
 product: "hair"
+related: ["dermal-filler-consent-form", "dental-treatment-plan-template", "clinic-lead-tracking-cost-per-lead"]
 readMinutes: 6
 ---
 
