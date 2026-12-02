@@ -1,9 +1,12 @@
 ---
 title: "LLM visibility: what it is, how to measure it and how to raise it"
+seoTitle: "LLM visibility: what it is, how to measure and raise it"
 description: "LLM visibility is how often AI models such as ChatGPT and Gemini name your business. What decides it, the numbers worth tracking and the work that raises it."
 date: 2026-11-23
+updated: 2026-12-02
 category: "AI search"
 tool: "llm-visibility-checker"
+related: ["ai-visibility-tracker", "ai-search-optimization", "geo-tools", "chatgpt-brand-mentions"]
 readMinutes: 8
 ---
 
@@ -115,3 +118,11 @@ No. It helps, because models that search the web tend to read pages that rank. B
 ### Can I see LLM visibility in my analytics?
 
 Only the small part that ends in a click. A visit from chatgpt.com or gemini.google.com shows up as a referral. A mention that the reader remembers and searches for later shows up as a branded search or a direct visit, with nothing to say where it began.
+
+### What is an LLM visibility score?
+
+A number from 0 to 100 that a tool works out with its own formula from the answers it collected. Compare a tool's score with itself over time, not with another tool's. The number underneath it, the share of answers that name you, is the one to watch.
+
+### How can I see which competitors appear in LLM answers?
+
+Ask the questions your customers ask, without your name, and write down every business named in each answer and how often. The names at the top of that count are your real rivals in AI answers, and they are often not your Google competitors. Our [GEO audit guide](/guides/geo-audit/) shows the sheet, and our guide to [AI visibility trackers](/guides/ai-visibility-tracker/) covers the tools that count it for you.

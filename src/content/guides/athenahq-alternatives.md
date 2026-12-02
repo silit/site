@@ -4,6 +4,7 @@ description: "AthenaHQ's free plan and $295 Starter plan explained in AI respons
 date: 2026-11-26
 category: "AI search"
 tool: "ai-search-audit"
+related: ["profound-alternatives", "peec-ai-alternatives", "otterly-ai-pricing", "geo-tools"]
 readMinutes: 7
 ---
 

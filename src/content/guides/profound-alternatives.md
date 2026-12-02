@@ -2,10 +2,11 @@
 title: "Profound alternatives: 6 AI visibility tools, with prices"
 description: "Profound now sells only custom Enterprise plans. Six alternatives with prices from each pricing page: a one-time report, trackers from $29 a month and more."
 date: 2026-11-23
-updated: 2026-11-26
+updated: 2026-12-02
 category: "AI search"
 tool: "ai-search-audit"
-readMinutes: 7
+related: ["peec-ai-alternatives", "athenahq-alternatives", "otterly-ai-pricing", "ai-visibility-tracker"]
+readMinutes: 8
 ---
 
 Until September 2026 a small team could sign up for Profound, the AI visibility tracker, on a self-serve plan. Its [pricing page](https://www.tryprofound.com/pricing) now says the Starter and Growth plans for brands were retired that month, and shows a single plan, Enterprise, at a custom price behind a demo call.
@@ -114,6 +115,10 @@ For a first look, yes. AthenaHQ has a free plan with 300 credits. Our free check
 ### What is the cheapest Profound alternative?
 
 At $29, either a one-time report or a month of Otterly.AI Lite. Which is cheaper depends on whether you need the look once or the number every day.
+
+### Profound or the Semrush AI Visibility Toolkit?
+
+They are built for different buyers. Profound sells only an Enterprise plan, at a price you get after a demo call, and tracks up to ten answer engines daily. Semrush's toolkit is $99 a month for 25 prompts checked daily, next to Semrush's keyword data, with no free trial. If you already work in Semrush and track a short list of prompts, the toolkit is the simpler start. Our guide to [AI visibility trackers](/guides/ai-visibility-tracker/) shows which engines each one covers.
 
 ### Do I need a tracker to improve my AI visibility?
 

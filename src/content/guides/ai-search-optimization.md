@@ -1,15 +1,17 @@
 ---
 title: "AI search optimization: a step-by-step plan for a small business"
-description: "What AI search optimization is, how each AI engine finds a business, and the work in the order that pays off: the first week, the first month and the next two."
+description: "What AI search optimization is, how ChatGPT, Gemini and Google's AI find a business, and the work for a small or local business in the order that pays off."
 date: 2026-11-25
+updated: 2026-12-02
 category: "AI search"
 tool: "ai-search-audit"
+related: ["geo-audit", "how-to-get-cited-by-chatgpt", "how-to-rank-in-ai-mode", "ai-visibility-tracker"]
 readMinutes: 9
 ---
 
 AI search optimization is the work of getting your business into the answers of AI engines: ChatGPT, Gemini, Claude, Grok, and Google's AI Overviews and AI Mode. When a customer asks one of them for what you sell, you want two things from the answer. Your name in the text, and a link to your website among its sources.
 
-You will also see it called GEO (generative engine optimization), AEO (answer engine optimization) or LLM SEO. They are the same work under different names. This guide is the plan: how each engine finds a business, what to do first, and how to tell whether it is working. Each step links to a longer guide when you want the detail.
+You will also see it called GEO (generative engine optimization), AEO (answer engine optimization), LLM SEO or AI SEO, and spelled optimisation in British English. They are the same work under different names. This guide is the plan: how each engine finds a business, what to do first, and how to tell whether it is working. Each step links to a longer guide when you want the detail.
 
 ## How AI engines find a business
 
@@ -84,7 +86,7 @@ Now make your own site the source for the facts an answer needs.
 
 ## Measure it once a month
 
-Ask the same five searches again, on the same engines, and fill in the sheet. Three numbers tell you where you are:
+Ask the same five searches again, on the same engines, and fill in the sheet. Our guide on [how to track AI visibility](/guides/ai-visibility-tracker/) covers each engine and the trackers that do this for you. Three numbers tell you where you are:
 
 - **Named:** answers that name you, out of all answers.
 - **Cited:** answers that link to your site.

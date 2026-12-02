@@ -1,10 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import KitFaq from './KitFaq.astro';
-import { kits, kitPath, SHOP, SETUP_PRICE_TRY } from '../data/kits.js';
+import { getCollection } from 'astro:content';
+import { kits, kitPath, SHOP, SETUP_PRICE_TRY, KIT_FAQ } from '../data/kits.js';
 import { SITE } from '../data/site.js';
 
 const { lang = 'en' } = Astro.props;
+// The guides written for clinics (in English), listed under the kits.
+const CLINIC_GUIDES = ['dental-treatment-plan-template', 'dermal-filler-consent-form', 'hair-transplant-aftercare-instructions', 'clinic-lead-tracking-cost-per-lead'];
+const allGuides = await getCollection('guides');
+const clinicGuides = CLINIC_GUIDES.map((id) => allGuides.find((g) => g.id === id)).filter(Boolean);
 const tr = lang === 'tr';
 const path = tr ? '/tr/klinik-kitleri/' : '/clinic-kits/';
 const T = tr
@@ -20,7 +25,8 @@ const T = tr
       canvaH: 'Canva kullanıyorsanız orada da hazır', canvaP: 'Tam kitlerde her sayfanın Canva şablonu var: basılı dokümanlar, sosyal medya postları, telefon ekranları ve kartlar, TR ve EN. Ücretsiz Canva hesabı yeterli.',
       packsH: 'Paketler ve tek şablonlar', packsP: 'Tam kit yerine sadece ihtiyacınız olan kısmı alın.',
       setupH: 'Kitinizi biz hazırlayalım', setupP: 'Logonuz, renkleriniz, tedavi ve fiyat listeniz işlenmiş dokümanlar; TR ve EN, baskıya hazır PDF olarak 3 iş gününde elinizde.', setupCta: 'Kurulum hizmetini inceleyin',
-      faqH: 'Sık sorulanlar', note: "Etsy, Türkiye'den yapılan alışverişte fiyatı TL olarak gösterir. Türkiye'ye özel ödeme seçeneği yakında."
+      faqH: 'Sık sorulanlar', note: "Etsy, Türkiye'den yapılan alışverişte fiyatı TL olarak gösterir. Türkiye'ye özel ödeme seçeneği yakında.",
+      guidesH: 'Klinikler için rehberler (EN)', guidesP: 'Tedavi planı, onam formu, bakım talimatları ve hasta talebi takibi üzerine rehberler.'
     }
   : {
       title: 'Clinic Patient Document Kits: Dental, Aesthetic, Hair',
@@ -34,7 +40,8 @@ const T = tr
       canvaH: 'Prefer Canva? Every page is there too', canvaP: 'The full kits include a Canva template for every page: print documents, social posts, phone screens and cards, in English and Turkish. A free Canva account is enough.',
       packsH: 'Packs and single templates', packsP: 'Only need part of a kit? Each one is also sold in smaller packs.',
       setupH: 'Want us to set it up for you?', setupP: 'Send us your logo, colours, treatments and prices, and we send back the branded kit as print-ready PDFs.', setupCta: 'Write to us',
-      faqH: 'Good to know', note: ''
+      faqH: 'Good to know', note: '',
+      guidesH: 'Guides for clinics', guidesP: 'What goes into a treatment plan, a consent form and aftercare instructions, and how to track patient enquiries and cost per lead.'
     };
 
 const jsonld = [
@@ -51,6 +58,10 @@ const jsonld = [
       { '@type': 'ListItem', position: 1, name: T.home, item: new URL(tr ? '/tr/' : '/', SITE.url).href },
       { '@type': 'ListItem', position: 2, name: T.crumb, item: new URL(path, SITE.url).href }
     ]
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: KIT_FAQ[lang].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
   }
 ];
 ---
@@ -147,6 +158,17 @@ const jsonld = [
       <KitFaq lang={lang} />
     </div>
   </section>
+
+  {clinicGuides.length > 0 && (
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head"><h2>{T.guidesH}</h2><p>{T.guidesP}</p></div>
+        <ul class="rows guides">
+          {clinicGuides.map((g) => <li><a href={`/guides/${g.id}/`} hreflang={tr ? 'en' : undefined}><span>{g.data.title}<span class="meta block">{g.data.description}</span></span><span class="meta">{g.data.readMinutes} min</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -168,4 +190,8 @@ const jsonld = [
   .setup { display: flex; justify-content: space-between; align-items: center; gap: 32px; flex-wrap: wrap; padding: clamp(28px, 4vw, 48px); border-radius: 26px; border: 2px solid var(--ink); }
   .setup > div:first-child { max-width: 640px; }
   .setup-cta { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 20px; }
+  .guides a { align-items: flex-start; }
+  .guides a > span:first-child { font-size: 18px; }
+  .guides .block { display: block; margin-top: 4px; font-weight: 500; }
+  .guides .meta:not(.block) { white-space: nowrap; }
 </style>

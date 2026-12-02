@@ -4,6 +4,7 @@ description: "Where ChatGPT finds the pages it cites, what 2026 research says ab
 date: 2026-11-25
 category: "AI search"
 tool: "chatgpt-visibility-checker"
+related: ["chatgpt-brand-mentions", "ai-search-optimization", "how-to-rank-in-ai-mode", "check-if-chatgpt-recommends-your-business"]
 readMinutes: 7
 ---
 

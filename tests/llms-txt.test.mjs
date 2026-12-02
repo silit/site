@@ -6,6 +6,7 @@ import { normalizeSite, checkLlms, checkFull, checkRobots, robotsRule, BOTS } fr
 import { getText, privateIp } from '../api/_lib/fetch-safe.js';
 import handler, { inspect } from '../api/llms-txt.js';
 import { readFileSync } from 'node:fs';
+import { buildLlms, siteBase, fullUrl } from '../src/lib/llms-build.js';
 
 const ok = (text, contentType = 'text/plain; charset=utf-8', extra = {}) => Object.assign({ ok: true, status: 200, url: 'https://example.com/llms.txt', contentType, text }, extra);
 const miss = (status = 404) => ({ ok: false, status, url: 'https://example.com/llms.txt', contentType: 'text/html', text: '<html>not found</html>' });
@@ -258,4 +259,44 @@ test('the llms.txt template in the Webflow guide is valid as it stands', () => {
   assert.equal(r.state, 'valid', JSON.stringify(r.items));
   assert.equal(r.sections, 3);
   assert.equal(r.links, 7);
+});
+
+// The llms.txt generator (src/lib/llms-build.js) has to write files that our own checker calls valid.
+test('the llms.txt generator writes a file the checker calls valid', () => {
+  const text = buildLlms({
+    name: 'Larkfield Dental Studio',
+    site: 'larkfield.example',
+    summary: 'A dental clinic in Leeds for check-ups,\nimplants and clear aligners.',
+    details: 'Prices include VAT.\n\nOpen six days a week.',
+    sections: [
+      { name: 'Treatments', links: [{ title: 'Dental implants', url: '/implants', note: 'prices and aftercare' }, { title: '', url: 'https://larkfield.example/aligners' }, { title: 'No address', url: '  ' }] },
+      { name: 'Optional', links: [{ title: 'Meet the team', url: 'team' }] },
+      { name: 'Left out', links: [{ title: 'Nothing to link' }] }
+    ]
+  });
+  const r = checkLlms(ok(text));
+  assert.equal(r.state, 'valid', JSON.stringify(r.items));
+  assert.equal(r.title, 'Larkfield Dental Studio');
+  assert.equal(r.sections, 2);
+  assert.equal(r.links, 3);
+  assert.ok(text.startsWith('# Larkfield Dental Studio\n\n> A dental clinic in Leeds for check-ups, implants and clear aligners.\n'));
+  assert.ok(text.includes('\nPrices include VAT.\n\nOpen six days a week.\n'));
+  assert.ok(text.includes('- [Dental implants](https://larkfield.example/implants): prices and aftercare\n'));
+  assert.ok(text.includes('- [larkfield.example/aligners](https://larkfield.example/aligners)\n'));
+  assert.ok(text.includes('- [Meet the team](https://larkfield.example/team)\n'));
+  assert.ok(!text.includes('Left out') && !text.includes('No address'));
+  assert.ok(text.endsWith('\n') && !text.endsWith('\n\n'));
+});
+
+test('the llms.txt generator keeps typed Markdown from breaking a line', () => {
+  const text = buildLlms({ name: '## Shop [new]', site: 'https://shop.example/about', summary: '> Books', sections: [{ name: '# Main', links: [{ title: 'Price [list]', url: '/a (b)' }, { title: 'About', url: 'about.html' }, { title: 'Partner', url: 'www.partner.example/x' }] }] });
+  assert.equal(checkLlms(ok(text)).state, 'valid', text);
+  assert.ok(text.startsWith('# Shop [new]\n\n> Books\n\n## Main\n'));
+  assert.ok(text.includes('- [Price list](https://shop.example/a%28b%29)'));
+  assert.ok(text.includes('- [About](https://shop.example/about.html)'));
+  assert.ok(text.includes('- [Partner](https://www.partner.example/x)'));
+  assert.equal(siteBase('not an address'), '');
+  assert.equal(siteBase('Shop.Example/'), 'https://shop.example');
+  assert.equal(fullUrl('/pricing'), '/pricing');
+  assert.equal(buildLlms({}), '');
 });

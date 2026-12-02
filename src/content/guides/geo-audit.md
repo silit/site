@@ -2,8 +2,10 @@
 title: "GEO audit: how to run one yourself, step by step"
 description: "A GEO audit you can run in an afternoon: choose the searches, ask the AI engines, count who gets named, read their sources, check your site and list the fixes."
 date: 2026-11-23
+updated: 2026-12-02
 category: "AI search"
 tool: "ai-search-audit"
+related: ["ai-search-optimization", "ai-visibility-tracker", "check-if-chatgpt-recommends-your-business", "geo-tools"]
 readMinutes: 9
 ---
 
@@ -138,3 +140,17 @@ If you want the count every week from then on, that is no longer an audit. It is
 Our [sample audit](/ai-visibility-report/sample) shows every step above for a made-up hotel in Lisbon: the five searches, 49 answers on six engines, who is named instead, the pages the answers came from, what the engines say about the hotel by name, the crawler view and nine fixes in order.
 
 It was not made by hand. The [AI search audit](/tools/ai-search-audit/) runs steps 1 to 3 for one search on three engines, free, in about a minute, so you can read your own answers before you spend an afternoon. The full audit does all eight steps for $29, once.
+
+## Questions
+
+### Is there a free GEO audit tool?
+
+For the first steps, yes. Our [AI search audit](/tools/ai-search-audit/) runs steps 1 to 3 for one search on ChatGPT, Gemini and Google AI Overviews, free, and the [AEO checker](/tools/aeo-checker/) reads your home page as a crawler does for step 6. Semrush, Ahrefs and HubSpot have free checks too, listed in our guide to [GEO tools](/guides/geo-tools/). No free tool does all eight steps.
+
+### How is a GEO audit different from an SEO audit?
+
+An SEO audit checks how your pages rank in a list of links. A GEO audit starts from the answers: whether AI engines name your business, who they name instead and which pages those names come from, many of them not yours. The site checks in step 6 overlap with SEO; the rest does not.
+
+### How long does a GEO audit take?
+
+About an afternoon by hand for five searches on six engines, which is around 50 answers. Acting on what it finds takes longer, mostly the work on other people's pages from step 4.

@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import KitFaq from './KitFaq.astro';
-import { kits, kitPath, SHOP } from '../data/kits.js';
+import { kits, kitPath, SHOP, KIT_FAQ } from '../data/kits.js';
 import { templates, templatePath } from '../data/templates.js';
 import { SITE } from '../data/site.js';
 import { digitalOffer } from '../data/offer.js';
@@ -55,6 +55,9 @@ const T = tr
       faqH: 'Good to know', otherH: 'Other kits', guideL: 'Related guide'
     };
 
+// The kit's own questions, then the ones every kit answers: shown in the FAQ and given as FAQPage data.
+const kitFaq = kit.faq ? kit.faq[lang] : [];
+const faqAll = [...kitFaq, ...KIT_FAQ[lang]];
 const jsonld = [
   {
     '@type': 'Product',
@@ -72,6 +75,10 @@ const jsonld = [
       { '@type': 'ListItem', position: 2, name: T.hub, item: new URL(hub, SITE.url).href },
       { '@type': 'ListItem', position: 3, name: kit.name[lang], item: new URL(path, SITE.url).href }
     ]
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqAll.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
   }
 ];
 ---
@@ -165,7 +172,7 @@ const jsonld = [
   <section class="section">
     <div class="wrap">
       <div class="section-head"><h2>{T.faqH}</h2></div>
-      <KitFaq lang={lang} />
+      <KitFaq lang={lang} extra={kitFaq} />
       <div class="related">
         <div>
           <h3>{T.otherH}</h3>

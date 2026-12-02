@@ -4,6 +4,7 @@ description: "The sections every dental treatment plan needs, the mistakes that 
 date: 2026-11-02
 category: "Clinic documents"
 product: "dental"
+related: ["dermal-filler-consent-form", "hair-transplant-aftercare-instructions", "clinic-lead-tracking-cost-per-lead"]
 readMinutes: 6
 ---
 

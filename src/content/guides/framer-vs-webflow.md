@@ -5,6 +5,7 @@ date: 2026-11-30
 category: "Webflow"
 product: "curavia"
 tool: "ai-visibility-checker"
+related: ["webflow-aeo-checklist", "webflow-llms-txt", "ai-search-optimization"]
 readMinutes: 9
 ---
 

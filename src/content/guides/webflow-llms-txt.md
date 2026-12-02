@@ -2,9 +2,10 @@
 title: "Webflow llms.txt: how to add it, with a template to copy"
 description: "How to add an llms.txt file to a Webflow site: a template to copy, the upload in Site settings, how to check the file is live, and what it can and cannot do."
 date: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-02
 category: "Webflow"
 tool: "llms-txt-checker"
+related: ["webflow-aeo-checklist", "how-to-get-cited-by-chatgpt", "ai-search-optimization", "framer-vs-webflow"]
 readMinutes: 9
 ---
 
@@ -118,7 +119,7 @@ This is optional. The root of the domain is where anything that reads llms.txt a
 - **It does not publish Markdown copies of your pages.** The proposal also suggests a `.md` version of each page. Webflow's help article says it supports the llms.txt file only. For Enterprise sites, Webflow added a separate setting in April 2026 that [converts pages to Markdown](https://webflow.com/updates/markdown-for-agents) when an AI agent asks for them.
 - **It does not offer the API to every plan.** Reading and changing llms.txt through Webflow's API is for Enterprise workspaces. Everyone else uses the upload.
 
-Our Webflow app, [AI SEO Deck](/webflow-apps/ai-seo-deck/), drafts an llms.txt from your published pages after it has read the site. Read the draft through and edit it before you upload it: you know better than any tool which pages matter.
+If you would rather fill in a form than edit a text file, our free [llms.txt generator](/tools/llms-txt-generator/) writes the file from your site's name, summary and pages, and checks it against the format before you download it. Read the result through before you upload it: you know better than any tool which pages matter.
 
 ## Does llms.txt help?
 
