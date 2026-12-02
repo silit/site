@@ -10,10 +10,39 @@ import LlmsStart from '../../components/LlmsStart.astro';
 
 export async function getStaticPaths() {
   const guides = await getCollection('guides');
-  return guides.map((g) => ({ params: { slug: g.id }, props: { g } }));
+  return guides.map((g) => ({ params: { slug: g.id }, props: { g, all: guides } }));
 }
-const { g } = Astro.props;
+const { g, all } = Astro.props;
 const { Content } = await render(g);
+// "Read next": the guides named in `related`, or else the newest ones of the same category. A name that is not a
+// guide stops the build, so a renamed file cannot leave a dead link behind.
+const byId = new Map(all.map((x) => [x.id, x]));
+const named = (g.data.related || []).map((id) => {
+  const x = byId.get(id);
+  if (!x) throw new Error(`guides/${g.id}.md: related guide "${id}" does not exist`);
+  return x;
+});
+const next = (named.length ? named : all.filter((x) => x.id !== g.id && x.data.category === g.data.category).sort((a, b) => b.data.date - a.data.date)).slice(0, 4);
+// The category in the crumbs links to its group on /guides/ (the same anchor the index page gives it).
+const anchor = (c) => c.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+// A guide that ends with a "## Questions" section of "### Question?" headings shows those questions on the page,
+// so they are also given as FAQPage data: the question as written, the answer as plain text.
+const plain = (s) => s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1').replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1').replace(/\s+/g, ' ').trim();
+function faqFrom(body = '') {
+  const lines = body.split('\n');
+  const start = lines.findIndex((l) => /^##\s+Questions\s*$/.test(l));
+  if (start < 0) return [];
+  const out = [];
+  let cur = null;
+  for (const line of lines.slice(start + 1)) {
+    if (/^##\s/.test(line)) break;
+    const h = line.match(/^###\s+(.+?)\s*$/);
+    if (h) { cur = { q: plain(h[1]), a: [] }; out.push(cur); continue; }
+    if (cur && line.trim()) cur.a.push(line.trim().replace(/^[-*]\s+/, ''));
+  }
+  return out.filter((x) => x.q.endsWith('?') && x.a.length).map((x) => ({ q: x.q, a: plain(x.a.join(' ')) }));
+}
+const faq = faqFrom(g.body);
 // The product a guide links to can be a clinic kit, a template or a Webflow app.
 const kit = kits.find((k) => k.id === g.data.product);
 const tpl = templates.find((t) => t.id === g.data.product);
@@ -50,13 +79,17 @@ const jsonld = [
       { '@type': 'ListItem', position: 2, name: 'Guides', item: `${SITE.url}/guides/` },
       { '@type': 'ListItem', position: 3, name: g.data.title, item: url }
     ]
-  }
+  },
+  ...(faq.length ? [{
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  }] : [])
 ];
 ---
-<Base title={g.data.title} description={g.data.description} image={share} jsonld={jsonld} type="article">
+<Base title={g.data.seoTitle || g.data.title} description={g.data.description} image={share} jsonld={jsonld} type="article">
   <section class="page-hero">
     <div class="wrap">
-      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li aria-current="page">{g.data.category}</li></ol>
+      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/guides/">Guides</a></li><li><a href={`/guides/#${anchor(g.data.category)}`}>{g.data.category}</a></li></ol>
       <div class="article">
         <h1 class="guide-h1">{g.data.title}</h1>
         <p class="lead">{g.data.description}</p>
@@ -82,6 +115,15 @@ const jsonld = [
             {tool.form === 'llms' ? <LlmsStart id="llms-guide" dark /> : <CheckForm id="check-guide" tool={tool.id} dark />}
             <p class="small tool-more"><a href={tool.href}>{tool.form === 'llms' ? 'What the checker looks at' : 'How the check works'}</a></p>
           </aside>
+        )}
+        {next.length > 0 && (
+          <nav class="read-next" aria-labelledby="read-next">
+            <h2 id="read-next">Read next</h2>
+            <ul class="rows">
+              {next.map((x) => <li><a href={`/guides/${x.id}/`}><span>{x.data.title}<span class="meta block">{x.data.description}</span></span><span class="meta">{x.data.readMinutes} min</span></a></li>)}
+            </ul>
+            <p class="small"><a href="/guides/">All guides</a> &nbsp; <a href="/tools/">Free tools</a></p>
+          </nav>
         )}
       </article>
     </div>
@@ -116,4 +158,14 @@ const jsonld = [
   .callout .check { margin-top: 20px; }
   .callout .tool-more { margin-top: 16px; }
   .callout .tool-more a { color: var(--coral-2); }
+  .read-next { margin-top: 56px; }
+  .read-next h2 { margin: 0 0 16px; font-size: clamp(24px, 2.4vw, 30px); }
+  .read-next .rows { padding-left: 0; margin-top: 0; }
+  .read-next .rows li + li { margin-top: 0; }
+  .read-next .rows a { align-items: flex-start; color: var(--ink); }
+  .read-next .rows a:hover { color: var(--blue); }
+  .read-next .rows a > span:first-child { font-size: 18px; }
+  .read-next .block { display: block; margin-top: 4px; font-weight: 500; }
+  .read-next .meta:not(.block) { white-space: nowrap; }
+  .read-next p { margin-top: 16px; }
 </style>

@@ -79,7 +79,7 @@ export const categories = [
     id: 'templates',
     href: '/templates/',
     name: 'Templates',
-    line: 'Templates for beauty pros, Airbnb hosts and cleaning businesses, a clinic lead tracker and Webflow sites.',
+    line: 'Templates for beauty pros, Airbnb hosts and cleaning businesses, a clinic lead tracker, and Webflow and Framer sites.',
     status: 'live'
   },
   {
@@ -103,10 +103,10 @@ export const apps = [
   {
     id: 'ai-seo-deck',
     name: 'AI SEO Deck',
-    lead: 'See whether ChatGPT, Google AI Overviews, AI Mode, Gemini, Claude and Grok recommend you for the keywords you track, then fix your Webflow pages in one click. Free for one site.',
+    lead: 'See whether ChatGPT, Google AI Overviews, AI Mode, Gemini, Claude and Grok recommend you for the keywords you track, then get a new title, description and answers for your Webflow pages, applied only when you press Apply. Free for one site.',
     href: '/webflow-apps/ai-seo-deck/',
-    img: '/images/ai-seo-deck/overview.webp',
-    og: '/images/og/ai-seo-deck.jpg',
+    img: '/images/ai-seo-deck/overview-2026-12.webp',
+    og: '/images/og/ai-seo-deck-2026-12.jpg',
     cta: 'See AI SEO Deck'
   },
   {

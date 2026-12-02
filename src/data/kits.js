@@ -75,7 +75,15 @@ export const kits = [
       { en: 'Treatment plan with smile map', tr: 'Gülüş haritalı tedavi planı', price: 6, url: etsy('4607522614') },
       { en: 'Dental aftercare instructions', tr: 'Bakım talimatları', price: 6, url: etsy('4607523348') }
     ],
-    guide: 'dental-treatment-plan-template'
+    guide: 'dental-treatment-plan-template',
+    faq: {
+      en: [
+        ['Which dental consent forms are in the kit?', 'Eight, A to H, one for each kind of treatment: general dental treatment, dental implants, zirconium crowns and bridges, emax laminate veneers, root canal treatment, teeth whitening, sedation and anaesthesia, and photos, video and marketing. Each one sets out the risks, the alternatives and the aftercare, with signature fields, and comes as a Word file too.']
+      ],
+      tr: [
+        ['Diş hekimliği onam formlarından hangileri var?', 'A ile H arası sekiz form, her tedavi türü için bir tane: genel diş tedavisi, diş implantı, zirkonyum kron ve köprü, emax laminate veneer, kanal tedavisi, diş beyazlatma, sedasyon ve anestezi, fotoğraf, video ve pazarlama. Her form riskleri, alternatifleri ve bakımı anlatır, imza alanlarıyla gelir ve Word dosyası olarak da pakettedir.']
+      ]
+    }
   },
   {
     id: 'aesthetic',
@@ -85,7 +93,7 @@ export const kits = [
     audience: { en: 'For aesthetic clinics, med spas and injectors', tr: 'Medikal estetik klinikleri ve uygulayıcılar için' },
     seoTitle: {
       en: 'Aesthetic Clinic and Med Spa Kit: Consent Forms and Face Chart',
-      tr: 'Estetik Klinik Kiti: Onam Formları ve Yüz Haritası'
+      tr: 'Estetik Klinik Kiti: Botoks ve Dolgu Onam Formları'
     },
     seoDesc: {
       en: 'Editable med spa and aesthetic clinic documents: 12 consent forms, client intake form, injector face chart with product and lot log, aftercare guide and 10 social posts. English and Turkish.',
@@ -142,7 +150,15 @@ export const kits = [
       { en: '12 aesthetic consent forms', tr: '12 estetik onam formu', price: 6, url: etsy('4608087129') },
       { en: 'Injector face chart and treatment plan', tr: 'Yüz haritası ve uygulama planı', price: 6, url: etsy('4608107624') }
     ],
-    guide: 'dermal-filler-consent-form'
+    guide: 'dermal-filler-consent-form',
+    faq: {
+      en: [
+        ['Which aesthetic consent forms are in the kit?', 'Twelve, A to L, one for each treatment: anti-wrinkle injections, dermal fillers, skin boosters and mesotherapy, microneedling, chemical peel, PRP, laser and IPL, photos and marketing, biostimulators, PDO thread lift, polynucleotides and fat-dissolving injections. Each one sets out the risks, the alternatives and the aftercare, with signature fields, and comes as a Word file too.']
+      ],
+      tr: [
+        ['Botoks ve dolgu onam formu da var mı?', 'Evet. Kitteki A ile L arası 12 onam formu şunlar: botoks, dolgu, cilt gençleştirme ve mezoterapi, dermapen, kimyasal peeling, PRP, lazer ve IPL, fotoğraf ve pazarlama, biyostimülatör, PDO ip askı, polinükleotid ve yağ eritme. Her form riskleri, alternatifleri ve bakımı anlatır, imza alanlarıyla gelir ve Word dosyası olarak da pakettedir.']
+      ]
+    }
   },
   {
     id: 'hair',
@@ -151,11 +167,11 @@ export const kits = [
     short: { en: 'Hair transplant', tr: 'Saç ekimi' },
     audience: { en: 'For hair transplant clinics', tr: 'Saç ekimi klinikleri için' },
     seoTitle: {
-      en: 'Hair Transplant Clinic Kit: Consent Forms, Graft Map and Aftercare',
+      en: 'Hair Transplant Consent Forms, Graft Map and Aftercare Kit',
       tr: 'Saç Ekimi Klinik Kiti: Onam Formları, Greft Haritası ve Bakım'
     },
     seoDesc: {
-      en: 'Editable hair transplant clinic documents: 6 consent forms including FUE and DHI, medical form with Norwood stage, graft map treatment plan, aftercare guide with washing routine and 10 social posts.',
+      en: 'Hair transplant consent form templates for FUE and DHI, sedation, beard and eyebrow and PRP, in Word, with a graft map plan, aftercare guide and social posts.',
       tr: 'Saç ekimi klinikleri için düzenlenebilir hasta dokümanları: FUE ve DHI dahil 6 onam formu, Norwood evreli sağlık formu, greft haritalı tedavi planı, yıkama rutinli bakım rehberi ve 10 sosyal medya postu.'
     },
     lead: {
@@ -209,9 +225,39 @@ export const kits = [
       { en: '6 hair transplant consent forms', tr: '6 saç ekimi onam formu', price: 6, url: etsy('4608090517') },
       { en: 'Graft map plan and surgery record', tr: 'Greft haritalı plan ve operasyon kaydı', price: 6, url: etsy('4608110882') }
     ],
-    guide: 'hair-transplant-aftercare-instructions'
+    guide: 'hair-transplant-aftercare-instructions',
+    faq: {
+      en: [
+        ['What does a hair transplant consent form cover in this kit?', 'There are six forms, A to F, one for each procedure: FUE and DHI hair transplant surgery, local anaesthesia and sedation, beard and eyebrow transplant, PRP, hair loss medication, and photos and marketing. Each one sets out the risks, the alternatives and the aftercare, with signature fields.'],
+        ['Is the hair transplant consent form a Word file?', 'Yes. The medical form, the payment policy and the 6 consent forms come as Word files, and every page also comes as a PDF in English and Turkish.']
+      ],
+      tr: [
+        ['Saç ekimi onam formunda neler var?', 'A ile F arası altı form, her işlem için bir tane: FUE ve DHI saç ekimi, lokal anestezi ve sedasyon, sakal ve kaş ekimi, PRP, saç dökülmesi ilaçları, fotoğraf ve pazarlama. Her form riskleri, alternatifleri ve bakımı anlatır ve imza alanlarıyla gelir.'],
+        ['Onam formları Word dosyası olarak mı geliyor?', 'Evet. Sağlık formu, ödeme politikası ve 6 onam formu Word dosyası olarak gelir; tüm sayfalar ayrıca TR ve EN PDF olarak pakettedir.']
+      ]
+    }
   }
 ];
+
+// Questions every kit page and the kits hub answer. A kit's own questions (`faq` in its record) come first.
+export const KIT_FAQ = {
+  tr: [
+    ['Dosyalara nasıl ulaşırım?', "Ödemeden hemen sonra indirme hazırdır. Etsy'de Satın alınanlar bölümünden dosyayı indirin; Etsy bağlantıyı e-postayla da gönderir. Zip dosyasını açmadan önce bilgisayara kaydedin."],
+    ['Özel bir program ya da abonelik gerekiyor mu?', 'Hayır. Kit Builder tek bir HTML dosyasıdır; bilgisayarda Chrome ya da Edge ile açılır, internetsiz çalışır ve hesap gerektirmez. Word dosyaları Microsoft Word ya da Google Docs ile açılır. Tam kitlerdeki Canva şablonları ücretsiz Canva hesabıyla çalışır.'],
+    ['Logomu, renklerimi ve yazıları değiştirebilir miyim?', 'Evet. Klinik adınızı, logonuzu ve marka renginizi bir kez girin, tüm sayfalar güncellenir. Tüm yazılar düzenlenebilir; tedavileri, fiyatları ve politikaları kliniğinize göre uyarlayabilirsiniz.'],
+    ['Onam formları olduğu gibi kullanılabilir mi?', "Formlar yayınlanmış klinik kaynaklara dayanan profesyonel şablonlardır, hukuki ya da tıbbi tavsiye değildir. Kullanmadan önce sorumlu hekiminize ve bir hukuk danışmanına kontrol ettirin, KVKK'ya göre uyarlayın."],
+    ['Bir kiti birden fazla klinikte kullanabilir miyim?', 'Bir lisans, tüm şubeleriyle tek bir klinik markasını kapsar. Birden fazla marka ya da ajans kullanımı için bize yazın.'],
+    ['Kurulumu sizin yapmanız mümkün mü?', 'Evet. Kliniğinize özel kurulum hizmetimizde logonuz, renkleriniz, tedavi ve fiyat listeniz işlenmiş dokümanları 3 iş gününde teslim ediyoruz.']
+  ],
+  en: [
+    ['How do I get my files?', 'Your download is ready right after payment. On Etsy, open Purchases and reviews and click Download files; Etsy also emails you the link. Save the zip on a computer and unzip it before opening.'],
+    ['Do I need special software or a subscription?', 'No. The kit builder is one HTML file that opens in Chrome or Edge on a computer, works offline and needs no account. Word files open in Microsoft Word or Google Docs. The full kits also include Canva templates that work with a free Canva account.'],
+    ['Can I add my logo, colours and texts?', 'Yes. Enter your clinic name, logo and brand colour once and every page updates. Every text can be edited, so treatments, prices and policies can match your clinic.'],
+    ['Are the consent forms ready to use as they are?', 'They are professional templates based on published clinical guidance, not legal or medical advice. Have them reviewed by your responsible clinician and a legal advisor in your country before use.'],
+    ['Can I use one kit for several clinics?', 'One licence covers one clinic brand with all its locations. For several brands or agency use, write to us.'],
+    ['Can you set the kit up for us?', 'Yes. Write to info@silitlabs.com with your logo and treatment list and we will brand the kit for you. In Turkey this is our setup service.']
+  ]
+};
 
 export const kitPath = (kit, lang) => lang === 'tr' ? `/tr/klinik-kitleri/${kit.slug.tr}/` : `/clinic-kits/${kit.slug.en}/`;
 export const SETUP_PRICE_TRY = '₺3.990';

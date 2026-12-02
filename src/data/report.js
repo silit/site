@@ -87,6 +87,16 @@ export const TOOLS = [
     form: 'llms'
   },
   {
+    id: 'llms-txt-generator',
+    href: '/tools/llms-txt-generator/',
+    og: '/images/og/llms-txt-generator.jpg',
+    name: 'llms.txt generator',
+    line: 'Write an llms.txt from your site\'s name, summary and pages, checked against the format as you type, then copy or download it.',
+    facts: ['Checked as you type', 'Nothing leaves your browser', 'No sign-up'],
+    cta: 'Open the generator',
+    form: 'llms'
+  },
+  {
     id: 'ai-search-audit',
     href: '/tools/ai-search-audit/',
     og: '/images/og/ai-search-audit.jpg',

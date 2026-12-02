@@ -1,7 +1,12 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { SITE } from '../../data/site.js';
 import { REPORT, TOOLS } from '../../data/report.js';
+// The guides that go with the tools: how to read what they show and what to do about it.
+const GUIDES = ['ai-visibility-tracker', 'how-to-rank-in-ai-mode', 'chatgpt-brand-mentions', 'llm-visibility', 'geo-tools', 'webflow-llms-txt'];
+const all = await getCollection('guides');
+const guides = GUIDES.map((id) => all.find((g) => g.id === id)).filter(Boolean);
 
 const jsonld = [
   {
@@ -53,10 +58,21 @@ const jsonld = [
       <div class="section-head"><h2>When a free check is not enough</h2></div>
       <ul class="rows more">
         <li><a href={REPORT.href}><span><b>AI Visibility Report</b><span class="block muted">The five searches your customers make most, on six AI models, with a fix kit. For any website.</span></span><span class="p">{REPORT.price} once</span></a></li>
-        <li><a href="/webflow-apps/ai-seo-deck/"><span><b>AI SEO Deck</b><span class="block muted">A weekly check of your keywords on the same six models, with fixes applied to your Webflow site.</span></span><span class="p">Free for one site</span></a></li>
+        <li><a href="/webflow-apps/ai-seo-deck/"><span><b>AI SEO Deck</b><span class="block muted">Your keywords checked on the same six models, every week on the paid plans, with fixes you apply to your Webflow site.</span></span><span class="p">Free for one site</span></a></li>
       </ul>
     </div>
   </section>
+
+  {guides.length > 0 && (
+    <section class="section sheet-bg">
+      <div class="wrap">
+        <div class="section-head"><h2>Guides to go with the tools</h2><p>How to read what the checks show, track it over time and change it.</p></div>
+        <ul class="rows more">
+          {guides.map((g) => <li><a href={`/guides/${g.id}/`}><span><b>{g.data.title}</b><span class="block muted">{g.data.description}</span></span><span class="meta">{g.data.readMinutes} min</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -72,6 +88,6 @@ const jsonld = [
   .more a { align-items: flex-start; }
   .more b { font-size: 19px; }
   .more .block { display: block; margin-top: 4px; font-weight: 500; max-width: 40em; }
-  .more .p { white-space: nowrap; }
+  .more .p, .more .meta { white-space: nowrap; }
   @media (max-width: 560px) { .more a { flex-direction: column; gap: 8px; } }
 </style>

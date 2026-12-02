@@ -1,8 +1,13 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { getCollection } from 'astro:content';
 import { SITE } from '../../data/site.js';
 import { templates, templatePath } from '../../data/templates.js';
 const curavia = templates.find((t) => t.id === 'curavia');
+// Guides for people who run Webflow sites, and the ones about tracking AI visibility that the apps measure.
+const GUIDES = ['ai-visibility-tracker', 'webflow-aeo-checklist', 'webflow-llms-txt', 'framer-vs-webflow'];
+const all = await getCollection('guides');
+const guides = GUIDES.map((id) => all.find((g) => g.id === id)).filter(Boolean);
 const jsonld = [{
   '@type': 'BreadcrumbList',
   itemListElement: [
@@ -38,13 +43,13 @@ const jsonld = [{
             <a class="btn quiet" href={SITE.aiseodeck} rel="noopener">Start free</a>
           </div>
         </div>
-        <img class="app-shot" src="/images/ai-seo-deck/overview.webp" width="1280" height="846" alt="AI SEO Deck overview with the AI visibility score and the keywords to fix next" />
+        <img class="app-shot" src="/images/ai-seo-deck/overview-2026-12.webp" width="1280" height="846" alt="AI SEO Deck overview with the AI visibility score and the keywords to fix next" />
       </article>
       <article class="app dark">
         <div class="app-copy">
           <div class="app-head"><img src="/images/flowdeck/logo.svg" width="56" height="56" alt="" /><span class="tag">Live</span></div>
           <h2><a href="/webflow-apps/flowdeck/">Flowdeck</a></h2>
-          <p class="lead">One screen for every Webflow site you manage. Uptime every 5 minutes, SSL expiry, unpublished changes, quiet forms, CMS limits and SEO gaps, plus a weekly summary and client reports you send as a link.</p>
+          <p class="lead">One screen for every Webflow site you manage. Uptime every 5 minutes, SSL expiry, unpublished changes, quiet forms, CMS limits and SEO gaps, plus a weekly summary and client reports you send as a link. Approved for the Webflow Marketplace in November 2026.</p>
           <div class="actions">
             <a class="btn" href="/webflow-apps/flowdeck/">See Flowdeck</a>
             <a class="btn quiet" href={SITE.flowdeck} rel="noopener">Start free</a>
@@ -61,6 +66,7 @@ const jsonld = [{
         <div class="tpl-cta">
           <a class="btn" href={templatePath(curavia, 'en')}>See Curavia</a>
           <a class="link" href={curavia.preview} rel="noopener">Live preview</a>
+          {curavia.framer && <a class="link" href={curavia.framer.url} rel="noopener">Framer version on sale now, ${curavia.framer.price}</a>}
         </div>
       </article>
       <div class="next">
@@ -69,6 +75,17 @@ const jsonld = [{
       </div>
     </div>
   </section>
+
+  {guides.length > 0 && (
+    <section class="section sheet-bg">
+      <div class="wrap">
+        <div class="section-head"><h2>Guides</h2><p>Getting a Webflow site ready for AI search, adding llms.txt, choosing between Webflow and Framer, and tracking whether AI names you.</p></div>
+        <ul class="rows guide-list">
+          {guides.map((g) => <li><a href={`/guides/${g.id}/`}><span>{g.data.title}<span class="meta block">{g.data.description}</span></span><span class="meta">{g.data.readMinutes} min</span></a></li>)}
+        </ul>
+      </div>
+    </section>
+  )}
 </Base>
 
 <style>
@@ -89,4 +106,8 @@ const jsonld = [{
   .tpl-cta { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   .next { margin-top: 40px; padding: 28px; border: 2px dashed #B8C6D6; border-radius: 22px; max-width: 640px; }
   .next p { margin-top: 8px; }
+  .guide-list a { align-items: flex-start; }
+  .guide-list a > span:first-child { font-size: 18px; }
+  .guide-list .block { display: block; margin-top: 4px; font-weight: 500; }
+  .guide-list .meta:not(.block) { white-space: nowrap; }
 </style>

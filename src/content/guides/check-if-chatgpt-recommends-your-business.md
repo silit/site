@@ -2,9 +2,10 @@
 title: "How to check if ChatGPT recommends your business"
 description: "A repeatable way to see whether ChatGPT, Google AI Overviews and other AI engines name your business for the questions your customers ask, and what to do when they name a rival instead."
 date: 2026-11-16
-updated: 2026-11-23
-category: "Webflow"
+updated: 2026-12-02
+category: "AI search"
 product: "ai-seo-deck"
+related: ["chatgpt-brand-mentions", "ai-visibility-tracker", "geo-audit", "how-to-get-cited-by-chatgpt"]
 readMinutes: 8
 ---
 
@@ -76,6 +77,6 @@ Asking the engines is the first half of an audit. The other half is the pages be
 
 Five keywords, two questions each, on six engines is sixty answers a week. That is manageable once, and tiring by week three. A tracker does the same steps for you: it asks every question on every engine, records whether you are named and linked, keeps the rivals and sources, and shows the trend.
 
-That is what we built AI SEO Deck to do for Webflow sites. It asks ChatGPT, Gemini, Claude and Grok two customer questions per keyword, checks Google AI Overviews and AI Mode for the search itself, and turns the gaps into fixes you can apply to your Webflow pages. The free plan covers one site and three keywords, so you can compare it with your own sheet.
+That is what we built AI SEO Deck to do for Webflow sites. It asks ChatGPT, Gemini, Claude and Grok two customer questions per keyword, checks Google AI Overviews and AI Mode for the search itself, and turns the gaps into fixes for your Webflow pages, which reach Webflow only when you press Apply. The free plan covers one site and three keywords, checked monthly on ChatGPT, Google AI Overviews and Gemini, so you can compare it with your own sheet. Our guide to [AI visibility trackers](/guides/ai-visibility-tracker/) compares it with the others.
 
 Not on Webflow? The [AI Visibility Report](/ai-visibility-report) does the same check once, for any website. Type your address and the free check finds the searches your customers make, with how often each is made on Google, and shows what ChatGPT, Google AI Overviews and Gemini answer for one of them, word for word. The full report covers five searches on six engines, asks every chat engine twice and comes with the fixes. You can read a [sample report](/ai-visibility-report/sample) first.

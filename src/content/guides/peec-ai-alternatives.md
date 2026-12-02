@@ -4,6 +4,7 @@ description: "What Peec AI's $95 plan buys, and six alternatives with prices: a 
 date: 2026-11-25
 category: "AI search"
 tool: "ai-search-audit"
+related: ["profound-alternatives", "otterly-ai-pricing", "athenahq-alternatives", "ai-visibility-tracker"]
 readMinutes: 7
 ---
 

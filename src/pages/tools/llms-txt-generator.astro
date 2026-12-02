@@ -1,0 +1,421 @@
+---
+// The llms.txt generator: a form that writes an llms.txt in the browser and checks it with the same rules as the
+// llms.txt checker. The file is built by src/lib/llms-build.js and checked by checkLlms in api/_lib/llms.js; neither
+// uses the network, so nothing the visitor types leaves the page.
+import Base from '../../layouts/Base.astro';
+import CheckForm from '../../components/CheckForm.astro';
+import OtherTools from '../../components/OtherTools.astro';
+import { getCollection } from 'astro:content';
+import { SITE } from '../../data/site.js';
+
+const url = `${SITE.url}/tools/llms-txt-generator/`;
+
+// What each field becomes in the file, with an example line.
+const parts = [
+  ['Name of the site', 'The title, the only line the format requires', '# Larkfield Dental Studio'],
+  ['Summary', 'A line under the title that starts with >', '> A dental clinic in Leeds for check-ups, implants and clear aligners.'],
+  ['More about the site', 'Plain text before the first section, with no headings', 'Prices include VAT and were last updated in November 2026.'],
+  ['Section name', 'A heading that starts with ##', '## Treatments'],
+  ['Each page', 'A link line, with a note after the colon', '- [Dental implants](https://larkfield.example/implants): prices and aftercare'],
+  ['A section called Optional', 'Links a reader may skip when it needs a short version', '## Optional']
+];
+
+const tips = [
+  ['The pages a stranger needs first', 'What you offer, prices, how to book or buy, opening hours or delivery, and the documentation if you have it. Five to twenty links is plenty for most sites.'],
+  ['A short note for each link', 'Say what the reader finds on the page, in the words a customer would use.'],
+  ['Full addresses', 'A reader that fetched only this file has nothing to resolve /pricing against, so the generator writes https:// and your domain in front of every path.'],
+  ['No private pages', 'Leave out staging pages, thank-you pages and anything behind a login. Everything in the file is an invitation to read it.'],
+  ['Optional for the rest', 'About, team and blog pages can go under Optional, so a reader in a hurry can skip them.']
+];
+
+const faq = [
+  ['Is this llms.txt generator free?', 'Yes, with no sign-up and no limit. It runs in your browser.'],
+  ['Does it read my website?', 'No. It builds the file only from what you type, and nothing you type is sent anywhere. To check a file that is already live, use the llms.txt checker.'],
+  ['Why does it write full addresses?', 'The format expects links a reader can open from the file alone. A path such as /pricing means nothing without the domain, so the generator puts https:// and the domain of the address you gave in front of it.'],
+  ['Should I list every page of my site?', 'No. The file is a short reading list: the pages a newcomer needs to understand what you offer. A list of every page defeats that purpose.'],
+  ['Where does the file go?', 'At the root of your domain, so it opens at yourdomain.com/llms.txt. On Webflow, upload it under Site settings, SEO, LLMs.txt; it is published to your custom domain, not to the webflow.io address.'],
+  ['Does it make an llms-full.txt too?', 'No. An llms-full.txt holds the full text of a documentation site in one file. It is a habit of some documentation tools, not part of the llms.txt proposal.'],
+  ['Will an llms.txt file get me into ChatGPT or Google answers?', 'Not by itself. So far no major AI company has said its answers rely on the file, and Google says its Search ignores it. It takes minutes and does no harm, but crawler access and pages whose text is in the page code decide far more.']
+];
+
+const READ = ['webflow-llms-txt', 'webflow-aeo-checklist', 'ai-search-optimization'];
+const all = await getCollection('guides');
+const reads = READ.map((id) => all.find((g) => g.id === id)).filter(Boolean);
+
+const jsonld = [
+  {
+    '@type': 'WebApplication',
+    name: 'llms.txt Generator',
+    alternateName: ['llms.txt generator', 'llms txt generator'],
+    url,
+    applicationCategory: 'DeveloperApplication',
+    operatingSystem: 'Any',
+    description: 'A free llms.txt generator: type a site\'s name, summary and pages, and get an llms.txt file that follows the format, checked line by line in the browser.',
+    publisher: { '@id': `${SITE.url}/#org` },
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Free tools', item: `${SITE.url}/tools/` },
+      { '@type': 'ListItem', position: 3, name: 'llms.txt generator', item: url }
+    ]
+  }
+];
+---
+<Base
+  title="llms.txt generator: write a valid file for your site, free"
+  description="Free llms.txt generator: type your site's name, summary and pages, and get an llms.txt that follows the format, checked as you type. No sign-up."
+  image="/images/og/llms-txt-generator.jpg"
+  jsonld={jsonld}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/tools/">Free tools</a></li><li aria-current="page">llms.txt generator</li></ol>
+      <h1>llms.txt generator</h1>
+      <p class="lead">Type what your site is and the pages worth reading. The file writes itself as you go, our <a class="link" href="/tools/llms-txt-checker/">llms.txt checker</a> reads it line by line, and you copy or download it when it is ready.</p>
+      <ul class="facts"><li>Free</li><li>Checked as you type</li><li>Nothing leaves your browser</li></ul>
+    </div>
+  </section>
+
+  <section class="section tight sheet-bg" id="generator">
+    <div class="wrap gen">
+      <form class="gen-form" data-gen novalidate>
+        <fieldset>
+          <legend>About the site</legend>
+          <div class="field">
+            <label for="g-name">Name of the site</label>
+            <input id="g-name" name="name" type="text" autocomplete="organization" placeholder="Larkfield Dental Studio" />
+          </div>
+          <div class="field">
+            <label for="g-site">Website address</label>
+            <input id="g-site" name="site" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="yourbusiness.com" aria-describedby="g-site-hint" />
+            <p class="hint" id="g-site-hint">Turns a path such as /pricing into a full address.</p>
+          </div>
+          <div class="field">
+            <label for="g-summary">Summary</label>
+            <textarea id="g-summary" name="summary" rows="2" placeholder="A dental clinic in Leeds for check-ups, implants and clear aligners, open six days a week." aria-describedby="g-summary-hint"></textarea>
+            <p class="hint" id="g-summary-hint">One or two sentences: what the site is, for whom and where.</p>
+          </div>
+          <div class="field">
+            <label for="g-details">More about the site <span class="opt">optional</span></label>
+            <textarea id="g-details" name="details" rows="2" placeholder="Prices on the treatment pages include VAT." aria-describedby="g-details-hint"></textarea>
+            <p class="hint" id="g-details-hint">Plain text, no headings. A blank line starts a new paragraph.</p>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Sections and pages</legend>
+          <p class="hint">A page address can be a path such as /pricing or a full address. A page with no address is left out.</p>
+          <div class="sections" data-sections></div>
+          <button class="btn quiet sm" type="button" data-add-section>Add a section</button>
+        </fieldset>
+        <noscript><p class="note">The generator needs JavaScript. Without it, start from one of the example files on the <a class="link" href="/tools/llms-txt-checker/">llms.txt checker</a> page.</p></noscript>
+      </form>
+
+      <div class="gen-out">
+        <div class="out-head">
+          <p class="file-tab">llms.txt</p>
+          <p class="verdict" data-verdict aria-live="polite"></p>
+        </div>
+        <div class="file-sheet">
+          <p class="out-empty" data-empty>Type the name of your site to start. The file appears here.</p>
+          <pre data-out hidden></pre>
+        </div>
+        <div class="out-actions">
+          <button class="btn" type="button" data-copy disabled>Copy</button>
+          <button class="btn quiet" type="button" data-download disabled>Download llms.txt</button>
+        </div>
+        <ul class="out-items" data-items></ul>
+      </div>
+    </div>
+  </section>
+
+  <template id="tpl-section">
+    <div class="sec" data-section>
+      <div class="sec-head">
+        <label class="sec-name"><span>Section name</span><input type="text" data-sname placeholder="Main pages" /></label>
+        <button class="small-btn" type="button" data-remove-section>Remove section</button>
+      </div>
+      <div class="lk-cols" aria-hidden="true"><span>Page title</span><span>Address</span><span>Note</span><span></span></div>
+      <ol class="links" data-links></ol>
+      <button class="small-btn add" type="button" data-add-link>Add a page</button>
+    </div>
+  </template>
+  <template id="tpl-link">
+    <li class="lk" data-link>
+      <label><span class="sr">Page title</span><input type="text" data-ltitle placeholder="Title" /></label>
+      <label><span class="sr">Address</span><input type="text" data-lurl inputmode="url" autocapitalize="none" spellcheck="false" placeholder="/page or full address" /></label>
+      <label><span class="sr">Note, optional</span><input type="text" data-lnote placeholder="What the reader finds" /></label>
+      <button class="small-btn" type="button" data-remove-link aria-label="Remove this page">Remove</button>
+    </li>
+  </template>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>How the generator writes the file</h2>
+        <p>The format, proposed at <a class="link" href="https://llmstxt.org/" rel="noopener">llmstxt.org</a>, is Markdown with a few fixed parts. Each field above becomes one of them.</p>
+      </div>
+      <div class="dtable-wrap">
+        <table class="dtable parts">
+          <caption class="sr">What each field of the generator becomes in the llms.txt file</caption>
+          <thead><tr><th scope="col">What you type</th><th scope="col">What it becomes</th><th scope="col">Example line</th></tr></thead>
+          <tbody>
+            {parts.map(([f, w, ex]) => <tr><th scope="row">{f}</th><td>{w}</td><td><code>{ex}</code></td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section sheet-bg">
+    <div class="wrap split start">
+      <div>
+        <h2>What to list, and what to leave out</h2>
+        <p class="lede">The file is a reading list for AI systems, not a sitemap. Short and specific beats complete.</p>
+      </div>
+      <ul class="rows">
+        {tips.map(([h, p]) => <li><span class="row"><span><b>{h}</b><span class="block muted">{p}</span></span></span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head"><h2>After you download it</h2></div>
+      <ol class="after">
+        <li><b>Keep the name llms.txt.</b> It is plain text in UTF-8, as the download already is.</li>
+        <li><b>Upload it to the root of your site,</b> so it opens at yourdomain.com/llms.txt. On Webflow that is Site settings, SEO, LLMs.txt, and our <a class="link" href="/guides/webflow-llms-txt/">Webflow llms.txt guide</a> shows each step.</li>
+        <li><b>Open the address in a browser,</b> then run your domain through the <a class="link" href="/tools/llms-txt-checker/">llms.txt checker</a>. It reads the live file and the robots.txt rules for AI crawlers.</li>
+        <li><b>Write it again</b> when a page it lists moves, or a new page belongs on the list.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section sheet-bg">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions</h2></div>
+      <div class="faq">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap">
+      <div class="section-head"><h2>Read next</h2></div>
+      <ul class="rows read">
+        <li><a href="/tools/llms-txt-checker/"><span>llms.txt checker and validator<span class="meta block">Check a live llms.txt line by line, with the robots.txt rules for AI crawlers.</span></span><span class="meta">Tool</span></a></li>
+        {reads.map((g) => <li><a href={`/guides/${g.id}/`}><span>{g.data.title}<span class="meta block">{g.data.description}</span></span><span class="meta">{g.data.readMinutes} min</span></a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <OtherTools current="llms-txt-generator" />
+
+  <section class="band dark">
+    <div class="wrap">
+      <h2>See whether AI engines name you</h2>
+      <CheckForm id="check-last" tool="llms-txt-generator" dark />
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { buildLlms, siteBase } from '../../lib/llms-build.js';
+  import { checkLlms } from '../../../api/_lib/llms.js';
+
+  // checkLlms counts bytes with Node's Buffer; in the browser TextEncoder gives the same number.
+  if (typeof globalThis.Buffer === 'undefined') globalThis.Buffer = { byteLength: (s) => new TextEncoder().encode(String(s)).length };
+
+  const form = document.querySelector('form[data-gen]');
+  const sections = form.querySelector('[data-sections]');
+  const tplSection = document.getElementById('tpl-section');
+  const tplLink = document.getElementById('tpl-link');
+  const out = document.querySelector('[data-out]');
+  const empty = document.querySelector('[data-empty]');
+  const verdict = document.querySelector('[data-verdict]');
+  const items = document.querySelector('[data-items]');
+  const copyBtn = document.querySelector('[data-copy]');
+  const dlBtn = document.querySelector('[data-download]');
+  const LEVEL = { ok: 'Good', warn: 'Tidy', bad: 'Problem', info: 'Note' };
+  const VERDICT = { valid: ['good', 'Valid'], notes: ['fair', 'Valid, with things to tidy'], invalid: ['poor', 'Not valid yet'] };
+  let state = '';
+
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+
+  function addLink(sec, focus) {
+    const li = tplLink.content.firstElementChild.cloneNode(true);
+    sec.querySelector('[data-links]').append(li);
+    if (focus) li.querySelector('input').focus();
+    return li;
+  }
+  function addSection(name, count, focus) {
+    const sec = tplSection.content.firstElementChild.cloneNode(true);
+    sec.querySelector('[data-sname]').value = name || '';
+    // A new section goes before a last section called Optional, which the format means as the part to skip.
+    const last = sections.lastElementChild;
+    if (last && /^\s*optional\s*$/i.test(last.querySelector('[data-sname]').value)) sections.insertBefore(sec, last);
+    else sections.append(sec);
+    for (let i = 0; i < count; i += 1) addLink(sec);
+    if (focus) sec.querySelector('[data-sname]').focus();
+    return sec;
+  }
+
+  function read() {
+    const v = (n) => form.elements.namedItem(n).value;
+    return {
+      name: v('name'), site: v('site'), summary: v('summary'), details: v('details'),
+      sections: [...sections.querySelectorAll('[data-section]')].map((s) => ({
+        name: s.querySelector('[data-sname]').value,
+        links: [...s.querySelectorAll('[data-link]')].map((l) => ({
+          title: l.querySelector('[data-ltitle]').value,
+          url: l.querySelector('[data-lurl]').value,
+          note: l.querySelector('[data-lnote]').value
+        }))
+      }))
+    };
+  }
+
+  function render() {
+    const fields = read();
+    const text = buildLlms(fields);
+    out.textContent = text;
+    out.hidden = !text;
+    empty.hidden = !!text;
+    copyBtn.disabled = dlBtn.disabled = !text;
+    items.replaceChildren();
+    if (!text) { verdict.textContent = ''; verdict.dataset.tone = ''; state = ''; return; }
+    const base = siteBase(fields.site);
+    const r = checkLlms({ ok: true, status: 200, url: (base || 'https://yourdomain.com') + '/llms.txt', contentType: 'text/plain; charset=utf-8', text });
+    state = r.state;
+    const [tone, title] = VERDICT[r.state] || VERDICT.invalid;
+    verdict.textContent = title;
+    verdict.dataset.tone = tone;
+    if (fields.site.trim() && !base) {
+      const li = el('li', 'l-warn');
+      li.append(el('b', '', 'Tidy'), el('span', '', 'The website address does not look like one, so paths stay as typed. Write it like yourbusiness.com.'));
+      items.append(li);
+    }
+    for (const item of r.items) {
+      const li = el('li', 'l-' + item.level);
+      li.append(el('b', '', LEVEL[item.level] || 'Note'), el('span', '', item.text));
+      items.append(li);
+    }
+  }
+
+  form.addEventListener('input', render);
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    if (b.hasAttribute('data-add-section')) addSection('', 1, true);
+    else if (b.hasAttribute('data-add-link')) addLink(b.closest('[data-section]'), true);
+    else if (b.hasAttribute('data-remove-link')) b.closest('[data-link]').remove();
+    else if (b.hasAttribute('data-remove-section')) b.closest('[data-section]').remove();
+    else return;
+    render();
+  });
+
+  const say = (btn, text, back) => { btn.textContent = text; clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = back; }, 2200); };
+  const track = (action) => { if (typeof window.gtag === 'function') window.gtag('event', 'llms_generate', { action, result: state }); };
+  copyBtn.addEventListener('click', () => {
+    const text = out.textContent;
+    if (!text) return;
+    const select = () => { const r = document.createRange(); r.selectNodeContents(out); const s = window.getSelection(); s.removeAllRanges(); s.addRange(r); say(copyBtn, 'Selected: now copy', 'Copy'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => say(copyBtn, 'Copied', 'Copy'), select);
+    else select();
+    track('copy');
+  });
+  dlBtn.addEventListener('click', () => {
+    const text = out.textContent;
+    if (!text) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain;charset=utf-8' }));
+    a.download = 'llms.txt';
+    document.body.append(a);
+    a.click();
+    setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 0);
+    track('download');
+  });
+
+  addSection('Main pages', 3);
+  addSection('Optional', 1);
+  render();
+</script>
+
+<style>
+  .page-hero .lead { max-width: 40em; }
+  .gen { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(24px, 4vw, 48px); align-items: start; }
+  @media (max-width: 960px) { .gen { grid-template-columns: 1fr; } }
+
+  .gen-form fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .gen-form fieldset + fieldset { margin-top: 36px; }
+  .gen-form legend { font-family: var(--display); font-weight: 700; font-size: clamp(22px, 2.2vw, 28px); letter-spacing: -.02em; margin-bottom: 16px; padding: 0; }
+  .field + .field { margin-top: 18px; }
+  .field label { display: block; font-weight: 650; font-size: 15px; margin-bottom: 7px; }
+  .opt { font-weight: 500; color: var(--muted); margin-left: 6px; }
+  .hint { margin-top: 6px; font-size: 14px; color: var(--muted); }
+  fieldset > .hint { margin: -6px 0 16px; }
+  .gen-form :global(input), .gen-form :global(textarea) { display: block; width: 100%; min-width: 0; min-height: 48px; padding: 10px 14px; border: 1.5px solid #9AABBF; border-radius: 14px; background: var(--sheet); font: inherit; font-size: 16px; color: var(--ink); }
+  .gen-form :global(textarea) { resize: vertical; line-height: 1.5; }
+  .gen-form :global(input:focus-visible), .gen-form :global(textarea:focus-visible) { outline: 3px solid var(--blue); outline-offset: 1px; border-color: var(--ink); }
+  .gen-form :global(input::placeholder), .gen-form :global(textarea::placeholder) { color: #66778E; opacity: 1; }
+
+  .sections { display: grid; gap: 18px; margin-bottom: 18px; }
+  .gen-form :global(.sec) { background: var(--sheet); border-radius: 18px; padding: 16px; box-shadow: inset 0 0 0 1px var(--line); }
+  .gen-form :global(.sec-head) { display: flex; align-items: flex-end; gap: 12px; }
+  .gen-form :global(.sec-name) { flex: 1; min-width: 0; }
+  .gen-form :global(.sec-name span) { display: block; font-weight: 650; font-size: 15px; margin-bottom: 7px; }
+  .gen-form :global(.lk-cols) { display: grid; grid-template-columns: 1fr 1fr 1fr 74px; gap: 8px; margin: 14px 0 6px; font-size: 13px; font-weight: 650; color: var(--muted); }
+  .gen-form :global(.links) { list-style: none; display: grid; gap: 8px; }
+  .gen-form :global(.lk) { display: grid; grid-template-columns: 1fr 1fr 1fr 74px; gap: 8px; align-items: center; }
+  .gen-form :global(.lk label) { min-width: 0; }
+  .gen-form :global(.small-btn) { min-height: 44px; padding: 6px 10px; border-radius: 12px; font-size: 14px; font-weight: 650; color: var(--blue); background: transparent; white-space: nowrap; }
+  .gen-form :global(.small-btn:hover) { background: var(--paper); }
+  .gen-form :global(.small-btn.add) { margin-top: 8px; }
+  @media (max-width: 640px) {
+    .gen-form :global(.lk-cols) { display: none; }
+    .gen-form :global(.lk) { grid-template-columns: 1fr 1fr; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .gen-form :global(.lk label:nth-of-type(3)) { grid-column: 1 / -1; }
+    .gen-form :global(.lk label:nth-of-type(1) .sr), .gen-form :global(.lk label:nth-of-type(2) .sr), .gen-form :global(.lk label:nth-of-type(3) .sr) { position: static; width: auto; height: auto; clip: auto; display: block; font-size: 13px; font-weight: 650; color: var(--muted); margin-bottom: 4px; }
+    .gen-form :global(.lk .small-btn) { grid-column: 1 / -1; justify-self: start; }
+  }
+
+  .gen-out { min-width: 0; position: sticky; top: 92px; }
+  @media (max-width: 960px) { .gen-out { position: static; } }
+  .out-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+  .file-tab { display: inline-block; margin-left: 18px; padding: 10px 16px 11px; border-radius: 12px 12px 0 0; background: var(--ink); color: var(--paper); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; font-weight: 600; line-height: 1; }
+  .verdict { margin-bottom: 8px; font-weight: 700; font-size: 15px; padding-left: 12px; border-left: 4px solid var(--line); }
+  .verdict:empty { display: none; }
+  .verdict[data-tone='good'] { border-color: var(--live); }
+  .verdict[data-tone='fair'] { border-color: #C98A00; }
+  .verdict[data-tone='poor'] { border-color: var(--down); }
+  .file-sheet { background: var(--sheet); border-radius: 22px; padding: 22px 24px; min-height: 220px; box-shadow: inset 0 0 0 1px var(--line), 0 30px 60px -36px rgba(11, 37, 64, .45); overflow-x: auto; }
+  .file-sheet pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .out-empty { color: var(--muted); }
+  .out-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .out-actions .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .out-items { list-style: none; margin-top: 18px; border-top: 1px solid var(--line); }
+  .out-items:empty { display: none; }
+  .out-items :global(li) { display: grid; grid-template-columns: 5.2em 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; overflow-wrap: anywhere; }
+  .out-items :global(b) { font-size: 13.5px; font-weight: 700; line-height: 1.75; }
+  .out-items :global(.l-ok b) { color: #17764A; }
+  .out-items :global(.l-warn b) { color: #8A5A00; }
+  .out-items :global(.l-bad b) { color: #B1362B; }
+  .out-items :global(.l-info b) { color: var(--muted); }
+
+  .parts td code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; overflow-wrap: anywhere; }
+  .rows .block { display: block; margin-top: 4px; font-weight: 500; }
+  .after { display: grid; gap: 14px; max-width: 46em; padding-left: 22px; font-size: 17px; }
+  .after a { color: var(--blue); }
+  .read a { align-items: flex-start; }
+  .read a > span:first-child { font-size: 18px; }
+  .read .meta:not(.block) { white-space: nowrap; }
+  .band :global(.check) { margin-top: 26px; }
+</style>

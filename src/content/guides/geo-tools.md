@@ -2,8 +2,10 @@
 title: "GEO tools: 17 free and paid tools, sorted by the job they do"
 description: "GEO tools by job: free reports from Google and Bing, free checks from Semrush, Ahrefs and HubSpot, crawler tools, and trackers from $29 a month."
 date: 2026-11-25
+updated: 2026-12-02
 category: "AI search"
 tool: "ai-search-audit"
+related: ["ai-visibility-tracker", "profound-alternatives", "geo-audit", "otterly-ai-pricing"]
 readMinutes: 9
 ---
 
@@ -111,7 +113,7 @@ The [full report](/ai-visibility-report) is $29, once. It asks five searches on 
 
 ## Job 3: track the answers over time
 
-A tracker asks a fixed list of prompts every day or week and draws the trend. It is worth paying for once you are changing things often and want to see whether the changes worked. Our [comparison of AI visibility tools](/guides/profound-alternatives/) has the plans in detail; here is the short version.
+A tracker asks a fixed list of prompts every day or week and draws the trend. It is worth paying for once you are changing things often and want to see whether the changes worked. Our [comparison of AI visibility tools](/guides/profound-alternatives/) has the plans in detail, and our guide to [AI visibility trackers](/guides/ai-visibility-tracker/) shows which of them cover Google AI Mode; here is the short version.
 
 - **[Otterly.AI](https://help.otterly.ai/pricing-of-otterlyai):** the lowest monthly price. Lite is $29 a month for 16 prompts checked daily on four engines, or 21 on three. Free trial.
 - **[Peec AI](https://peec.ai/pricing):** $95 a month for 50 prompts on three models of your choice, checked daily, with unlimited users. Free trial.

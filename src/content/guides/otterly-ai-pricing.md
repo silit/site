@@ -4,6 +4,7 @@ description: "OtterlyAI's plans from $29 a month, how its credits work (Claude c
 date: 2026-11-26
 category: "AI search"
 tool: "ai-search-audit"
+related: ["peec-ai-alternatives", "profound-alternatives", "athenahq-alternatives", "ai-visibility-tracker"]
 readMinutes: 7
 ---
 

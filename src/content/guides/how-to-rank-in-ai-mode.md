@@ -1,11 +1,15 @@
 ---
 title: "How to rank in Google AI Mode: what decides the answer"
-description: "Google AI Mode has no positions, only names and links in an answer. How it builds that answer, what a page needs to be in it and how to check where you stand."
+description: "How to rank in Google AI Mode: how it builds its answer, the four settings a page needs, what gets a page picked, and how to check and track where you stand."
 date: 2026-11-23
+updated: 2026-12-02
 category: "AI search"
 tool: "ai-overview-checker"
-readMinutes: 7
+related: ["ai-visibility-tracker", "ai-search-optimization", "how-to-get-cited-by-chatgpt", "llm-visibility"]
+readMinutes: 8
 ---
+
+**The short answer:** to rank in Google AI Mode, a page has to be indexed, allowed to show a snippet and open to Googlebot. Past that, AI Mode picks pages that answer the details of a question in plain text, businesses that the other pages it reads already name, and places whose Google profiles are complete. There is no special markup or file for it.
 
 Nothing ranks in Google AI Mode the way a page ranks in search results. There is no list of ten. There is one written answer, a few businesses named in it and a handful of links beside it.
 
@@ -83,11 +87,24 @@ Clear headings, sections that each cover one thing, a page that loads quickly an
 
 **Read the answers side by side.** Our free [AI Overview checker](/tools/ai-overview-checker/) shows what Google's AI Overview says for one of your searches, from your customers' country. It does not ask AI Mode. The full report does: it puts your five most searched to AI Mode, to AI Overviews and to four chat engines.
 
+**Track it over time.** Our guide on [how to track AI visibility](/guides/ai-visibility-tracker/) covers AI Mode step by step, with the trackers that include it and what they cost.
+
+## AI Mode SEO checklist
+
+1. **The page is indexed.** Check it with URL Inspection in Search Console.
+2. **It may show a snippet.** No `nosnippet` rule and no `max-snippet` of zero on the pages you want used.
+3. **Googlebot is allowed** in robots.txt.
+4. **The site is not taken out.** Search generative AI, under Settings in Search Console, is left as it was by default.
+5. **The page answers the details** customers add to their question, in plain sentences: prices, places, times, who it suits.
+6. **It says something only you can say:** your own numbers, photos or experience.
+7. **You are on the pages AI Mode links** for your searches: the round-ups, directories and review sites.
+8. **Your Google profiles are complete,** if you serve a place or sell products: Business Profile and Merchant Center.
+
 ## Questions
 
 ### Is there a rank tracker for AI Mode?
 
-Several subscription trackers list AI Mode among the engines they cover, some as a paid extra. Our [comparison of six tools](/guides/profound-alternatives/) has their prices. What they report is how often you are named or linked, since there are no positions to track.
+Several subscription trackers list AI Mode among the engines they cover, some only on a higher plan. Our guide to [AI visibility trackers](/guides/ai-visibility-tracker/) shows which ones include it, and our [comparison of six tools](/guides/profound-alternatives/) has their prices. What they report is how often you are named or linked, since there are no positions to track.
 
 ### Can I keep my site out of AI Mode?
 

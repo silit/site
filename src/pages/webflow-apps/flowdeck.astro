@@ -16,6 +16,14 @@ const checks = [
   ['CMS limits', 'Item counts against each site plan limit.'],
   ['SEO basics', 'Missing or duplicate meta titles, missing descriptions, overlong titles and descriptions.']
 ];
+// From the app's Marketplace listing and review notes (assets/listing.md and REVIEW.md in the flowdeck repository).
+const faq = [
+  ['Does Flowdeck change my Webflow sites?', 'No. It has read-only access: it reads site settings, page SEO fields, form submission dates and CMS item counts, and checks uptime and the SSL certificate of the published site from outside. It never writes to a site.'],
+  ['How often does it check?', 'Uptime every 5 minutes. Forms, CMS and SEO data are read every 15 minutes, and Refresh data in the dashboard reads them at once.'],
+  ['What does the free plan include?', 'One site with every feature. Paid plans raise only the number of sites: up to 5 on Solo, 15 on Studio and 40 on Agency.'],
+  ['Does it read form submissions?', 'It counts submissions per form for the last 7 and 30 days. The content of a submission is never read or stored.'],
+  ['Can I send reports to clients?', 'Yes. Each site has a white-label report page with your agency name that you send as a link, and a weekly summary email goes out every Monday.']
+];
 const jsonld = [
   {
     '@type': 'SoftwareApplication',
@@ -35,6 +43,10 @@ const jsonld = [
       { '@type': 'ListItem', position: 2, name: 'Webflow apps', item: `${SITE.url}/webflow-apps/` },
       { '@type': 'ListItem', position: 3, name: 'Flowdeck', item: `${SITE.url}/webflow-apps/flowdeck/` }
     ]
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
   }
 ];
 ---
@@ -57,6 +69,7 @@ const jsonld = [
             <a class="btn quiet" href="#pricing">See pricing</a>
           </div>
           <ul class="facts"><li>Free for one site</li><li>Read-only access</li><li>Every plan has every feature</li></ul>
+          <p class="small muted status">Approved for the Webflow Marketplace in November 2026. You can start today at flowdeck.silitlabs.com.</p>
         </div>
         <div class="figure light"><img src="/images/flowdeck/dashboard.webp" width="1280" height="846" alt="Flowdeck dashboard with several Webflow sites, one marked down and one with unpublished changes" fetchpriority="high" /></div>
       </div>
@@ -113,6 +126,16 @@ const jsonld = [
     </div>
   </section>
 
+  <section class="section sheet-bg">
+    <div class="wrap">
+      <div class="section-head"><h2>Questions</h2></div>
+      <div class="faq">
+        {faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+      </div>
+      <p class="small" style="margin-top:28px">Looking after the SEO of client sites too? <a class="link" href="/webflow-apps/ai-seo-deck/">AI SEO Deck</a> shows whether AI search names them, and our <a class="link" href="/guides/webflow-aeo-checklist/">Webflow AEO checklist</a> covers what to fix.</p>
+    </div>
+  </section>
+
   <section class="band dark">
     <div class="wrap">
       <h2>Questions about Flowdeck, or need more sites for a trial?</h2>
@@ -122,6 +145,7 @@ const jsonld = [
 </Base>
 
 <style>
+  .status { margin-top: 16px; }
   .checks { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px 40px; }
   .checks > div { border-top: 2px solid var(--ink); padding-top: 18px; }
   .checks p { margin-top: 8px; }
