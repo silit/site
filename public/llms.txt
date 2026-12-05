@@ -19,7 +19,7 @@
 - [AI Visibility Report](https://silitlabs.com/ai-visibility-report): a one-time report for any website on five searches and six AI engines, with a fix kit
 - [AI SEO Deck](https://silitlabs.com/webflow-apps/ai-seo-deck/): a Webflow app that checks whether six AI engines name a brand for its keywords and writes titles, descriptions and CMS drafts, applied when the user presses Apply
 - [Flowdeck](https://silitlabs.com/webflow-apps/flowdeck/): a Webflow app that monitors every site an agency manages: uptime, SSL, forms, CMS limits and SEO basics
-- [BiyoFoto](https://biyofoto.silitlabs.com/): a Turkish tool that turns a phone photo into a biometric passport, ID card, driving licence or visa photo in the browser (the photo never leaves the device), with the digital file and a 10x15 cm print sheet
+- [Fotokimlik](https://fotokimlik.silitlabs.com/): a Turkish tool that turns a phone photo into a biometric passport, ID card, driving licence or visa photo in the browser (the photo never leaves the device), with the digital file and a 10x15 cm print sheet
 - [Clinic kits](https://silitlabs.com/clinic-kits/): patient document kits for dental, aesthetic and hair transplant clinics
 - [Booking site templates](https://silitlabs.com/booking-site-templates/): 27 booking site designs for Square and Acuity, with Instagram posts and stories
 - [Templates](https://silitlabs.com/templates/): templates for beauty pros, Airbnb hosts and cleaning businesses, a clinic lead tracker, and Webflow and Framer sites
