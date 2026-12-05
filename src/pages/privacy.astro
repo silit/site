@@ -5,7 +5,7 @@ import { GA_ID, CONSENT_DAYS } from '../data/analytics.js';
 
 // The page says what the site really does: the Analytics section appears only when Google Analytics is
 // switched on (PUBLIC_GA_ID is set). Without it the page keeps its earlier wording for that part.
-const updated = '23 November 2026';
+const updated = '5 December 2026';
 const months = Math.round(CONSENT_DAYS / 30);
 ---
 <Base title="Privacy policy" description="How Silit Labs handles personal data on silitlabs.com.">
@@ -22,7 +22,7 @@ const months = Math.round(CONSENT_DAYS / 30);
       <h2>Who we are</h2>
       <p>Silit Labs, Antalya, Turkey. Contact: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
       <h2>What this site collects</h2>
-      <p>{GA_ID ? 'This site has no accounts, no contact forms and no advertising trackers. Analytics runs only if you accept it, as described under Analytics below.' : 'This site has no accounts, no contact forms, no advertising trackers and no analytics cookies.'} Fonts, images and videos are served from this site, not from third parties. The AI Visibility Report pages work differently and have their own section below.</p>
+      <p>{GA_ID ? 'This site has no accounts, no contact forms and no advertising trackers. Analytics runs only if you accept it, as described under Analytics below.' : 'This site has no accounts, no contact forms, no advertising trackers and no analytics cookies.'} Fonts, images and videos are served from this site, not from third parties. The AI Visibility Report pages work differently and have their own section below. Visits are also counted by our own counter, without cookies, as described under Visit counter below.</p>
       <p>Our hosting provider, Vercel, processes technical request data such as IP address, browser type and the page requested, to deliver the site and keep it secure. These logs are kept for a short time and are not used to identify you.</p>{GA_ID && (
         <Fragment>
           <h2 id="analytics">Analytics</h2>
@@ -33,6 +33,9 @@ const months = Math.round(CONSENT_DAYS / 30);
           <p>You can change your mind at any time: open <button type="button" data-consent-open>Cookie settings</button>, here or at the bottom of any page. We remember your choice in your browser for {months} months and then ask again. The Analytics cookies expire {months} months after your last visit, and they are removed from this site as soon as you decline.</p>
         </Fragment>
       )}
+      <h2 id="visit-counter">Visit counter</h2>
+      <p>Our own small counter adds each page view to daily totals: the page, where the visit came from (a search engine, another site, or the utm_source of a link), the country and the device type (phone, tablet or computer). To count one person once a day, your IP address and browser details are turned into a short code with a secret key that changes every day. The code cannot be turned back into the address, the IP address itself is not stored, and the code is deleted within two days.</p>
+      <p>The counter sets no cookies. It reads one setting in your browser's storage that we use only to leave our own visits out of the count. It runs on Cloudflare, which processes the request for us, and the page-level figures are deleted after about 13 months. The legal basis is our legitimate interest in knowing which pages are read; nothing the counter keeps identifies you.</p>
       <h2 id="ai-visibility-report">AI Visibility Report</h2>
       <p>The llms.txt checker at silitlabs.com/tools/llms-txt-checker reads three public files of the website you type (llms.txt, llms-full.txt and robots.txt) and stores nothing: the result is held in memory for a few minutes so a repeated check is quick, and then it is gone. When you start that check from the form under a guide, the address you typed is kept in your browser tab only until the checker opens, and is not put into a link.</p>
         <p>The report at silitlabs.com/ai-visibility-report, and the free tools at silitlabs.com/tools that start the same check, work without an account. When you check a website we store the address you typed and what its public home page says, the business name, country, searches and questions used for the check, the answers of the AI assistants with their source links, and the findings and fixes. For a paid report we also store the Polar order and checkout IDs and your email address, which we use only to send you the link and the re-check. To limit free checks we keep a keyed hash of your IP address with the check, never the address itself.</p>
