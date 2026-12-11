@@ -1,0 +1,68 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../data/site.js';
+
+// Privacy policy of the Horlamak iPhone app. The app and App Store Connect link here, so the address stays fixed.
+// Every statement matches the app's code: on-device audio, no account, no analytics, audio excluded from backups.
+const updated = '11 Aralık 2026';
+const mail = `mailto:${SITE.email}?subject=Horlamak%20gizlilik`;
+const jsonld = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: `${SITE.url}/tr/` },
+      { '@type': 'ListItem', position: 2, name: 'Horlamak', item: `${SITE.url}/tr/horlamak/` },
+      { '@type': 'ListItem', position: 3, name: 'Gizlilik politikası', item: `${SITE.url}/tr/horlamak/gizlilik/` }
+    ]
+  }
+];
+---
+<Base
+  title="Horlamak gizlilik politikası"
+  description="Horlamak iPhone uygulaması hiçbir veri toplamaz: hesap, reklam ve analiz aracı yoktur, ses ve gece raporları yalnızca telefonunda kalır."
+  lang="tr"
+  jsonld={jsonld}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/tr/">Ana sayfa</a></li><li><a href="/tr/horlamak/">Horlamak</a></li><li aria-current="page">Gizlilik politikası</li></ol>
+      <h1>Horlamak gizlilik politikası</h1>
+      <p class="muted" style="margin-top:14px">Son güncelleme: {updated}</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap article">
+      <p>Bu politika Horlamak iPhone uygulamasını kapsar. Horlamak, Antalya'daki Silit Labs tarafından geliştirilir. silitlabs.com sitesinin kendi <a href="/privacy/">gizlilik politikası</a> ayrıdır.</p>
+
+      <h2>Topladığımız veriler</h2>
+      <p>Hiçbiri. Horlamak hesap istemez, reklam göstermez, analiz ya da izleme aracı kullanmaz. Uygulamadan bize hiçbir veri gelmez.</p>
+
+      <h2>Mikrofon ve ses kayıtları</h2>
+      <p>Mikrofon yalnızca sen bir gece kaydı başlattığında açılır ve kaydı bitirdiğinde kapanır. Ses telefonunda, cihazın kendi ses tanıma teknolojisiyle işlenir. Horlama anlarından kısa klipler ve istersen bütün gece kaydı yalnızca telefonunda saklanır. Hiçbir ses bize ya da başka birine gönderilmez.</p>
+
+      <h2>Gece raporları, etiketler ve notlar</h2>
+      <p>Yalnızca telefonunda saklanır. Ses dosyaları telefonun yedeklerine dahil edilmez. Raporlar, etiketler ve notlar telefonunun kendi yedeğine (iCloud ya da bilgisayar yedeği) girebilir; bu yedekler senin Apple Hesabında ya da bilgisayarındadır ve bize gelmez.</p>
+
+      <h2>Paylaşım</h2>
+      <p>Bir skor kartını, videoyu ya da klibi paylaşmayı yalnızca sen seçebilirsin. Dosya senin seçtiğin uygulamaya gider ve o uygulamanın kurallarına tabidir.</p>
+
+      <h2>Abonelik</h2>
+      <p>Satın alma ve abonelik işlemlerini Apple yürütür. Uygulama, aboneliğinin açık olup olmadığını Apple'ın satın alma hizmetinden öğrenir. Ödeme bilgilerini ve Apple Hesabı bilgilerini görmeyiz.</p>
+
+      <h2>Silme</h2>
+      <p>Uygulamada Ayarlar > Tüm kayıtları sil ile her şeyi istediğin an silebilirsin. Tek bir geceyi, o gecenin raporundan kayıtlarıyla birlikte silebilirsin. Uygulamayı silmek de bütün verileri siler.</p>
+
+      <h2>Çocuklar</h2>
+      <p>Horlamak çocuklara yönelik değildir ve kimseden kişisel veri toplamaz.</p>
+
+      <h2>Sağlık</h2>
+      <p>Horlamak tıbbi bir cihaz değildir ve hastalık teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali fark edersen bir doktora görün.</p>
+
+      <h2>Değişiklikler</h2>
+      <p>Uygulamanın topladığı veriler değişirse önce bu sayfayı güncelleriz ve yukarıdaki tarihi değiştiririz.</p>
+
+      <h2>İletişim</h2>
+      <p>Sorularını <a href={mail}>{SITE.email}</a> adresine yazabilirsin.</p>
+    </div>
+  </section>
+</Base>

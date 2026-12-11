@@ -1,0 +1,140 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { SITE } from '../../../data/site.js';
+
+// Product and support page of the Horlamak iPhone app. Its address is the Support URL in App Store Connect,
+// so the contact details stay near the top and the common questions are answered on the page.
+const page = `${SITE.url}/tr/horlamak/`;
+const mail = `mailto:${SITE.email}?subject=Horlamak`;
+
+const features = [
+  ['Horlama Skoru', 'Gecenin horlamasını 0 ile 100 arasında tek bir sayıyla gösterir.'],
+  ['Zaman çizelgesi', 'Hangi saatlerde ne kadar gür horladığını gösterir: Hafif, Gür, Gök gürültüsü.'],
+  ['En gür anlar', 'Gecenin en yüksek horlamalarından kısa ses klipleri saklar. Dinleyip kendin duyarsın.'],
+  ['Etiketler ve analiz', 'Gecelere alkol, yan yatış, nazal bant gibi etiketler eklersin; hangisinin horlamayı artırdığını ya da azalttığını görürsün.'],
+  ['Uyku sesleri ve nazik alarm', 'Yağmur, deniz, beyaz, pembe ve kahverengi gürültü. Sabah alarmın sesi yavaşça yükselir.'],
+  ['İpuçları', 'Horlamanın nedenleri, yatış pozisyonu ve telefonun yeri üzerine kısa rehberler.']
+];
+
+const faq = [
+  {
+    q: 'Telefonu nereye koymalıyım?',
+    a: 'Başından yaklaşık bir kol boyu uzağa, komodinin üstüne koy. Mikrofon telefonun alt kenarındadır, o kenar sana baksın. Bütün gece dinleyeceği için şarja tak. Ekranın aşağı bakması kaydı etkilemez. Yanında biri yatıyorsa telefonu kendi tarafına koy.'
+  },
+  {
+    q: 'Kayıtlarım nerede saklanıyor?',
+    a: 'Yalnızca telefonunda. Ses telefonda işlenir, hiçbir ses ya da rapor bize gönderilmez. Ayrıntılar gizlilik politikasında.'
+  },
+  {
+    q: 'Kayıtlarımı nasıl silerim?',
+    a: 'Uygulamada Ayarlar > Tüm kayıtları sil. Tek bir geceyi, o gecenin raporundaki silme düğmesiyle kayıtlarıyla birlikte silebilirsin. Uygulamayı silmek de bütün kayıtları siler.'
+  },
+  {
+    q: 'Aboneliğimi nasıl iptal ederim?',
+    a: 'iPhone\'da Ayarlar > adın > Abonelikler > Horlamak Plus. İptal ettiğinde ödediğin dönemin sonuna kadar Plus açık kalır.'
+  },
+  {
+    q: 'Yeni telefona geçtim, Plus görünmüyor.',
+    a: 'Aynı Apple Hesabıyla giriş yaptığın telefonda uygulamayı aç, Ayarlar > Satın almaları geri yükle\'ye dokun.'
+  },
+  {
+    q: 'Horlamak uyku apnesini tespit eder mi?',
+    a: 'Hayır. Horlamak tıbbi bir cihaz değildir ve hastalık teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali fark edersen bir doktora görün.'
+  }
+];
+
+const jsonld = [
+  {
+    '@type': 'SoftwareApplication',
+    name: 'Horlamak: Horlama Kaydı',
+    operatingSystem: 'iOS',
+    applicationCategory: 'HealthApplication',
+    inLanguage: 'tr',
+    url: page,
+    publisher: { '@id': `${SITE.url}/#org` }
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: `${SITE.url}/tr/` },
+      { '@type': 'ListItem', position: 2, name: 'Horlamak', item: page }
+    ]
+  }
+];
+---
+<Base
+  title="Horlamak: Horlama Kaydı, iPhone horlama takip uygulaması"
+  description="Horlamak gece boyunca seni dinler, sabah Horlama Skorunu ve gecenin en gür anlarını gösterir. Ses telefonda işlenir, hesap gerekmez. Destek, sık sorulanlar ve gizlilik."
+  lang="tr"
+  jsonld={jsonld}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/tr/">Ana sayfa</a></li><li aria-current="page">Horlamak</li></ol>
+      <div class="grid">
+        <div>
+          <span class="kicker">iPhone uygulaması</span>
+          <h1>Horlamak: Horlama Kaydı</h1>
+          <p class="lead">Horlamak gece boyunca seni dinler, sabah ne kadar horladığını gösterir. Ses telefonunda işlenir, hesap gerekmez.</p>
+          <p class="hz-soon">Çok yakında App Store'da.</p>
+          <p class="hz-contact">Destek: <a href={mail}>{SITE.email}</a></p>
+        </div>
+        <div class="hz-icon">
+          <img src="/images/horlamak/app-icon.svg" width="1024" height="1024" alt="Horlamak uygulama simgesi: gece göğünde ay" fetchpriority="high" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight sheet-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>Sabah ne görürsün</h2>
+        <p>Telefonu başucuna koyup "Uykuya başla"ya dokunman yeterli. Uygulama horlamayı telefonun kendi ses tanıma teknolojisiyle ayırt eder.</p>
+      </div>
+      <ul class="hz-features">
+        {features.map(([title, text]) => (
+          <li><h3>{title}</h3><p>{text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap article">
+      <h2>Ücretsiz ve Horlamak Plus</h2>
+      <p>Ücretsiz sürümde her gece dinleme, Horlama Skoru, son 3 gece ve her gecenin en gür klibi var. Horlamak Plus bütün geçmişi ve takvimi, gece başına 30 klibi ve istersen bütün gece kaydını, eğilimleri, etken ve önlem analizini ve paylaşım videolarını açar.</p>
+      <p>Plus yıllık ve aylık abonelik olarak sunulur; yıllık abonelikte uygun hesaplar için ilk 3 gün ücretsizdir. Ödemeyi ve aboneliği Apple yürütür. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım koşulları</a> Apple'ın standart lisans sözleşmesidir.</p>
+
+      <h2>Gizlilik</h2>
+      <p>Horlamak hiçbir veri toplamaz. Hesap, reklam ve analiz aracı yoktur. Ses ve gece raporları yalnızca telefonunda kalır. <a href="/tr/horlamak/gizlilik/">Gizlilik politikasının tamamı</a>.</p>
+
+      <h2 id="destek">Destek ve sık sorulanlar</h2>
+      <p>Bir sorun ya da önerin varsa <a href={mail}>{SITE.email}</a> adresine yaz. Telefon modelini ve iOS sürümünü eklersen daha hızlı yardımcı olabiliriz.</p>
+      {faq.map((f) => (
+        <Fragment>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </Fragment>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hz-soon { margin-top: 22px; font-weight: 600; }
+  .hz-contact { margin-top: 8px; color: var(--muted); }
+  .hz-contact a { color: var(--blue); text-underline-offset: 3px; }
+  .hz-icon { display: flex; justify-content: center; }
+  .hz-icon img { width: min(100%, 320px); height: auto; border-radius: 22.5%; box-shadow: 0 24px 60px -24px rgba(27, 33, 99, .55); }
+  .hz-features { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+  .hz-features li { background: var(--sheet); border-radius: 18px; padding: clamp(20px, 2.4vw, 28px); box-shadow: inset 0 0 0 1px var(--line); }
+  .hz-features h3 { font-size: 20px; }
+  .hz-features p { margin-top: 8px; color: var(--muted); }
+  @media (max-width: 900px) { .hz-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .hz-features { grid-template-columns: 1fr; } .hz-icon img { width: min(70%, 240px); } }
+</style>
