@@ -41,6 +41,11 @@
       "permanent": true
     },
     {
+      "source": "/images/uykulu/app-icon.svg",
+      "destination": "/images/horuldak/app-icon.svg",
+      "permanent": true
+    },
+    {
       "source": "/tr/horlamak",
       "destination": "/tr/horuldak/",
       "permanent": true

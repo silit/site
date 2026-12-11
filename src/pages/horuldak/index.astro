@@ -6,20 +6,50 @@ import { SITE } from '../../data/site.js';
 // English App Store pages, so the contact details stay near the top and the common questions are answered on the page.
 const page = `${SITE.url}/horuldak/`;
 const mail = `mailto:${SITE.email}?subject=Horuldak`;
+const description = 'Horuldak records your snoring on iPhone and shows a Snore Score each morning. Try a 7-night experiment and daily mouth and throat exercises. No account needed.';
 
-const features = [
+// The morning report first, then what people can try and keep track of. Both lists also fill featureList in the structured data.
+const morning = [
   ['Snore Score', 'One number from 0 to 100 for how much you snored through the night.'],
   ['Timeline', 'When you snored and how loudly: Light, Loud or Thunder.'],
   ['Loudest moments', 'Short clips of the loudest snoring of the night, so you can hear it for yourself.'],
-  ['Tags and analysis', 'Tag your nights with alcohol, side sleeping, a nasal strip and more, and see which habits raise or lower your snoring.'],
+  ['Full night recording', 'If you turn it on, the app records the whole night too and keeps it only on your phone.'],
+  ['Trends and calendar', 'How your snoring changes over the weeks, and a calendar with all your nights.'],
+  ['Share videos', 'A short video of a night that you can share, only if you choose to.']
+];
+
+const more = [
+  ['Tags and analysis', 'Tag what was different about a night, such as alcohol, side sleeping or a nasal strip. The factors and remedies analysis compares nights with and without each tag. It shows a link, not proof of cause.'],
+  ['7-night experiment', 'Pick one remedy and try it for 7 nights, such as side sleeping, a nasal strip, no alcohol in the evening or raising your head. The app tags those nights, compares them with your earlier nights and shows you the result.'],
+  ['Daily exercises', 'A guided routine of mouth and throat exercises that takes about 7 minutes a day, with a streak. It is based on published studies in which daily practice over weeks reduced snoring for some people.'],
+  ['Before bed', 'Quick taps for alcohol, a late meal, a stuffy nose and more. They are saved with the night, so the analysis is more accurate.'],
+  ['4-7-8 breathing', 'A short relaxation exercise before sleep: breathe in for 4 seconds, hold for 7 and breathe out for 8.'],
+  ['Bedtime regularity', 'How regular your bedtime has been over the last two weeks.'],
+  ['Bedtime reminder', 'If you turn it on, it reminds you each evening to start the recording.'],
   ['Sleep sounds and a gentle alarm', 'Rain, sea, white, pink and brown noise. In the morning the alarm rises slowly.'],
-  ['Tips', 'Short guides on why we snore, sleeping position and where to put your phone.']
+  ['Tips', 'Short guides on why we snore, sleeping position and where to put your phone, with their sources.']
 ];
 
 const faq = [
   {
+    q: 'Is Horuldak free?',
+    a: 'No. Horuldak works with a Horuldak Plus subscription, and there is no free version. The yearly plan starts with a 7-day free trial, and there is also a monthly plan. If you do not cancel at least 24 hours before the trial ends, the yearly subscription starts. Prices differ by country and are shown in the App Store.'
+  },
+  {
+    q: 'How do I cancel my subscription?',
+    a: 'In your App Store account settings: on your iPhone, go to Settings > your name > Subscriptions > Horuldak Plus. Cancel at least 24 hours before the end of the free trial or the current period, otherwise the subscription starts or renews. After you cancel, Plus stays on until the end of the period you paid for.'
+  },
+  {
     q: 'Where should I put my phone?',
     a: 'On the bedside table, about an arm\'s length from your head. The microphone is on the bottom edge of the phone, so point that edge towards you. Plug it in, as the app listens all night. The screen facing down does not affect the recording. If someone sleeps next to you, put the phone on your side.'
+  },
+  {
+    q: 'What does the 7-night experiment do?',
+    a: 'You pick one remedy and try it for 7 nights, for example side sleeping, a nasal strip, no alcohol in the evening or raising your head. The app tags those nights, compares them with your earlier nights and then shows the result. As with tags, a difference shows a link, not proof of cause.'
+  },
+  {
+    q: 'How do the daily exercises work?',
+    a: 'The app guides you through a routine of mouth and throat exercises that takes about 7 minutes, and keeps a streak of the days you did it. The routine is based on published studies in which daily practice over weeks reduced snoring for some people.'
   },
   {
     q: 'Where are my recordings kept?',
@@ -30,8 +60,8 @@ const faq = [
     a: 'In the app, go to Settings > Delete all recordings. You can delete a single night with its recordings from that night\'s report. Deleting the app also deletes everything.'
   },
   {
-    q: 'How do I cancel my subscription?',
-    a: 'On your iPhone, go to Settings > your name > Subscriptions > Horuldak Plus. After you cancel, Plus stays on until the end of the period you paid for.'
+    q: 'Which notifications does Horuldak send?',
+    a: 'None unless you turn notifications on. With them on, it can send three kinds: the bedtime reminder, a reminder 2 days before the free trial ends, and a backup notification for the wake-up alarm. All of them are local notifications that your phone schedules itself, and you can turn them off in your iPhone\'s Settings > Notifications > Horuldak.'
   },
   {
     q: 'I moved to a new phone and Plus is missing.',
@@ -39,7 +69,7 @@ const faq = [
   },
   {
     q: 'Does Horuldak detect sleep apnoea?',
-    a: 'No. Horuldak is not a medical device and does not diagnose any condition. If you notice pauses in your breathing during sleep, wake up gasping, or feel very sleepy during the day, see a doctor.'
+    a: 'No. Horuldak is not a medical device and does not diagnose sleep apnoea or any other condition. If you notice pauses in your breathing during sleep, wake up gasping, or feel very sleepy during the day, see a doctor.'
   }
 ];
 
@@ -51,6 +81,9 @@ const jsonld = [
     applicationCategory: 'HealthApplication',
     inLanguage: 'en',
     url: page,
+    description,
+    featureList: [...morning, ...more].map(([name]) => name),
+    image: `${SITE.url}/images/horuldak/app-icon.svg`,
     publisher: { '@id': `${SITE.url}/#org` }
   },
   {
@@ -67,8 +100,8 @@ const jsonld = [
 ];
 ---
 <Base
-  title="Horuldak: Snore Tracker for iPhone"
-  description="Horuldak listens through the night and shows your Snore Score and the loudest moments in the morning. Audio is processed on your phone, no account needed. Support, FAQ and privacy."
+  title="Horuldak: Snore Tracker and Snoring Exercises for iPhone"
+  description={description}
   jsonld={jsonld}
 >
   <section class="page-hero">
@@ -79,6 +112,7 @@ const jsonld = [
           <span class="kicker">iPhone app</span>
           <h1>Horuldak: Snore Tracker</h1>
           <p class="lead">Horuldak listens through the night and shows you in the morning how much you snored. Audio is processed on your phone and no account is needed.</p>
+          <ul class="facts"><li>Recordings stay on your phone</li><li>No ads</li><li>7-day free trial on the yearly plan</li></ul>
           <p class="hz-soon">Coming soon to the App Store.</p>
           <p class="hz-contact">Support: <a href={mail}>{SITE.email}</a></p>
         </div>
@@ -91,26 +125,46 @@ const jsonld = [
 
   <section class="section tight sheet-bg">
     <div class="wrap">
-      <div class="section-head">
-        <h2>What you see in the morning</h2>
-        <p>Put your phone by the bed and tap "Start sleep". The app tells snoring apart with the phone's own sound recognition.</p>
+      <div class="hz-group">
+        <div class="section-head">
+          <h2>What you see in the morning</h2>
+          <p>Put your phone by the bed and tap "Start sleep". The app tells snoring apart with the phone's own sound recognition.</p>
+        </div>
+        <ul class="hz-features">
+          {morning.map(([title, text]) => (
+            <li><h3>{title}</h3><p>{text}</p></li>
+          ))}
+        </ul>
       </div>
-      <ul class="hz-features">
-        {features.map(([title, text]) => (
-          <li><h3>{title}</h3><p>{text}</p></li>
-        ))}
-      </ul>
+      <div class="hz-group">
+        <div class="section-head">
+          <h2>What you can try</h2>
+          <p>Tag your nights, try one remedy for 7 nights, and add small routines before bed and during the day. Horuldak compares your nights, so you can see what was different on the nights you snored less.</p>
+        </div>
+        <ul class="hz-features">
+          {more.map(([title, text]) => (
+            <li><h3>{title}</h3><p>{text}</p></li>
+          ))}
+        </ul>
+        <p class="note hz-note">Horuldak is not a medical device and does not diagnose sleep apnoea or any other condition. Pauses in your breathing during sleep, waking up gasping or strong sleepiness during the day are reasons to see a doctor.</p>
+      </div>
     </div>
   </section>
 
   <section class="section tight">
     <div class="wrap article">
-      <h2>Free and Horuldak Plus</h2>
-      <p>The free version listens every night and gives you the Snore Score, the last 3 nights and the loudest clip of each night. Horuldak Plus adds your full history and calendar, 30 clips per night and an optional full night recording, trends, factors and remedies, and share videos.</p>
-      <p>Plus is offered as a yearly and a monthly subscription; eligible accounts get the first 3 days of the yearly plan free. Apple handles the payment and the subscription. The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">terms of use</a> are Apple's standard licence agreement.</p>
+      <h2 id="plus">Horuldak Plus and the free trial</h2>
+      <p>Horuldak works with a Horuldak Plus subscription, and there is no free version. You can choose a yearly or a monthly plan. Prices differ by country and are shown in the App Store.</p>
+      <ol>
+        <li>The yearly plan starts with a 7-day free trial.</li>
+        <li>If you turn on notifications, the app reminds you 2 days before the trial ends.</li>
+        <li>If you do not cancel at least 24 hours before the trial ends, the yearly subscription starts when the trial ends.</li>
+        <li>After that, the subscription renews automatically every year or every month, depending on your plan. To stop it, cancel at least 24 hours before the end of the current period.</li>
+      </ol>
+      <p>You cancel in your App Store account settings: on your iPhone, go to Settings > your name > Subscriptions > Horuldak Plus. Apple handles the payment, the free trial and the subscription. The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">terms of use</a> are Apple's standard licence agreement.</p>
 
       <h2>Privacy</h2>
-      <p>Horuldak collects no data. There is no account, no ads and no analytics. Audio and night reports stay only on your phone. <a href="/horuldak/privacy/">Read the full privacy policy</a>.</p>
+      <p>Horuldak collects no data. There is no account, no ads and no analytics. Audio, night reports and everything you add, such as tags, experiments and exercise days, stay only on your phone. <a href="/horuldak/privacy/">Read the full privacy policy</a>.</p>
 
       <h2 id="support">Support and FAQ</h2>
       <p>If you have a problem or an idea, write to <a href={mail}>{SITE.email}</a>. Adding your phone model and iOS version helps us answer faster.</p>
@@ -130,10 +184,12 @@ const jsonld = [
   .hz-contact a { color: var(--blue); text-underline-offset: 3px; }
   .hz-icon { display: flex; justify-content: center; }
   .hz-icon img { width: min(100%, 320px); height: auto; border-radius: 22.5%; box-shadow: 0 24px 60px -24px rgba(27, 33, 99, .55); }
+  .hz-group + .hz-group { margin-top: clamp(48px, 6vw, 80px); }
   .hz-features { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
   .hz-features li { background: var(--sheet); border-radius: 18px; padding: clamp(20px, 2.4vw, 28px); box-shadow: inset 0 0 0 1px var(--line); }
   .hz-features h3 { font-size: 20px; }
   .hz-features p { margin-top: 8px; color: var(--muted); }
+  .hz-note { margin-top: clamp(24px, 3vw, 32px); }
   @media (max-width: 900px) { .hz-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .hz-features { grid-template-columns: 1fr; } .hz-icon img { width: min(70%, 240px); } }
 </style>

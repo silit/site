@@ -3,7 +3,8 @@ import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../data/site.js';
 
 // Privacy policy of the Horuldak iPhone app. The app and App Store Connect link here, so the address stays fixed.
-// Every statement matches the app's code: on-device audio, no account, no analytics, audio excluded from backups.
+// Every statement matches the app's code: on-device audio, no account, no analytics, audio excluded from backups,
+// experiments and exercise days kept on the phone, local notifications only, purchases and the free trial through Apple.
 const updated = '11 Aralık 2026';
 const mail = `mailto:${SITE.email}?subject=Horuldak%20gizlilik`;
 const jsonld = [
@@ -19,7 +20,7 @@ const jsonld = [
 ---
 <Base
   title="Horuldak gizlilik politikası"
-  description="Horuldak iPhone uygulaması hiçbir veri toplamaz: hesap, reklam ve analiz aracı yoktur, ses ve gece raporları yalnızca telefonunda kalır."
+  description="Horuldak hiçbir veri toplamaz: hesap, reklam ve analiz yok. Kayıtlar, raporlar, deneyler ve egzersiz günleri telefonunda kalır. Satın almaları Apple yürütür."
   lang="tr"
   jsonld={jsonld}
 >
@@ -43,11 +44,17 @@ const jsonld = [
       <h2>Gece raporları, etiketler ve notlar</h2>
       <p>Yalnızca telefonunda saklanır. Ses dosyaları telefonun yedeklerine dahil edilmez. Raporlar, etiketler ve notlar telefonunun kendi yedeğine (iCloud ya da bilgisayar yedeği) girebilir; bu yedekler senin Apple Hesabında ya da bilgisayarındadır ve bize gelmez.</p>
 
+      <h2>Deneyler, egzersizler ve yatmadan önce listesi</h2>
+      <p>Başlattığın 7 gecelik deneyler, günlük egzersizi yaptığın günler ve yatmadan önce listesinde işaretlediklerin de yalnızca telefonunda saklanır. Yatmadan önce işaretlediklerin o geceye etiket olarak kaydedilir. Raporlar ve etiketler gibi bunlar da telefonunun kendi yedeğine girebilir; hiçbiri bize gönderilmez.</p>
+
+      <h2>Bildirimler</h2>
+      <p>Horuldak yalnızca sen açarsan bildirim gönderir: yatma hatırlatıcısı, ücretsiz deneme bitmeden 2 gün önce bir hatırlatma ve uyandırma alarmı için yedek bildirim. Bunlar yerel bildirimlerdir: telefonun onları kendisi planlar ve gösterir, arada bir sunucu yoktur. Bu yüzden bildirimlerle ilgili hiçbir bilgi bize gelmez. İstediğin an iPhone'da Ayarlar > Bildirimler > Horuldak'tan kapatabilirsin.</p>
+
       <h2>Paylaşım</h2>
       <p>Bir skor kartını, videoyu ya da klibi paylaşmayı yalnızca sen seçebilirsin. Dosya senin seçtiğin uygulamaya gider ve o uygulamanın kurallarına tabidir.</p>
 
-      <h2>Abonelik</h2>
-      <p>Satın alma ve abonelik işlemlerini Apple yürütür. Uygulama, aboneliğinin açık olup olmadığını Apple'ın satın alma hizmetinden öğrenir. Ödeme bilgilerini ve Apple Hesabı bilgilerini görmeyiz.</p>
+      <h2>Abonelik ve ücretsiz deneme</h2>
+      <p>Satın alma, abonelik ve ücretsiz deneme işlemlerini Apple yürütür. Uygulama, aboneliğinin ya da ücretsiz denemenin açık olup olmadığını ve denemenin ne zaman bittiğini Apple'ın satın alma hizmetinden öğrenir; deneme bitmeden önceki hatırlatmayı bu tarihe göre planlar. Ödeme bilgilerini ve Apple Hesabı bilgilerini görmeyiz.</p>
 
       <h2>Silme</h2>
       <p>Uygulamada Ayarlar > Tüm kayıtları sil ile her şeyi istediğin an silebilirsin. Tek bir geceyi, o gecenin raporundan kayıtlarıyla birlikte silebilirsin. Uygulamayı silmek de bütün verileri siler.</p>
@@ -56,7 +63,7 @@ const jsonld = [
       <p>Horuldak çocuklara yönelik değildir ve kimseden kişisel veri toplamaz.</p>
 
       <h2>Sağlık</h2>
-      <p>Horuldak tıbbi bir cihaz değildir ve hastalık teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali fark edersen bir doktora görün.</p>
+      <p>Horuldak tıbbi bir cihaz değildir; uyku apnesini ya da başka bir hastalığı teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali fark edersen bir doktora görün.</p>
 
       <h2>Değişiklikler</h2>
       <p>Uygulamanın topladığı veriler değişirse önce bu sayfayı güncelleriz ve yukarıdaki tarihi değiştiririz.</p>

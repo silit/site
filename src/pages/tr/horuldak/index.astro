@@ -6,20 +6,50 @@ import { SITE } from '../../../data/site.js';
 // so the contact details stay near the top and the common questions are answered on the page.
 const page = `${SITE.url}/tr/horuldak/`;
 const mail = `mailto:${SITE.email}?subject=Horuldak`;
+const description = 'Horuldak horlamanı iPhone\'da kaydeder, sabah Horlama Skorunu gösterir. 7 gecelik deney ve günlük ağız ve boğaz egzersizleri de var. Kayıtlar telefonunda kalır.';
 
-const features = [
+// The morning report first, then what people can try and keep track of. Both lists also fill featureList in the structured data.
+const morning = [
   ['Horlama Skoru', 'Gecenin horlamasını 0 ile 100 arasında tek bir sayıyla gösterir.'],
   ['Zaman çizelgesi', 'Hangi saatlerde ne kadar gür horladığını gösterir: Hafif, Gür, Gök gürültüsü.'],
   ['En gür anlar', 'Gecenin en yüksek horlamalarından kısa ses klipleri saklar. Dinleyip kendin duyarsın.'],
-  ['Etiketler ve analiz', 'Gecelere alkol, yan yatış, nazal bant gibi etiketler eklersin; hangisinin horlamayı artırdığını ya da azalttığını görürsün.'],
+  ['Bütün gece kaydı', 'İstersen uygulama bütün geceyi de kaydeder ve yalnızca telefonunda saklar.'],
+  ['Eğilimler ve takvim', 'Horlamanın haftalar içinde nasıl değiştiğini ve bütün gecelerini bir takvimde gösterir.'],
+  ['Paylaşım videoları', 'Bir gecenden kısa bir video hazırlar. Yalnızca sen seçersen paylaşılır.']
+];
+
+const more = [
+  ['Etiketler ve analiz', 'O gece neyin farklı olduğunu etiketlersin: alkol, yan yatış, nazal bant gibi. Etken ve önlem analizi, her etiketin olduğu ve olmadığı geceleri karşılaştırır. Bir ilişki gösterir, nedenin kanıtı değildir.'],
+  ['7 gecelik deney', 'Bir önlem seçip 7 gece denersin: yan yatmak, nazal bant, akşam alkol almamak ya da başını yükseltmek gibi. Uygulama bu geceleri etiketler, önceki gecelerinle karşılaştırır ve sonucu gösterir.'],
+  ['Günlük egzersiz', 'Her gün yaklaşık 7 dakika süren, rehberli bir ağız ve boğaz egzersizi rutini; kaç gün üst üste yaptığın seri olarak görünür. Rutin, haftalarca her gün yapılan egzersizin bazı kişilerde horlamayı azalttığı yayımlanmış çalışmalara dayanır.'],
+  ['Yatmadan önce', 'Alkol, geç yemek, burun tıkanıklığı gibi durumları birkaç dokunuşla işaretlersin. Bunlar o geceyle birlikte kaydedilir, böylece analiz daha doğru olur.'],
+  ['4-7-8 nefes', 'Uykudan önce kısa bir gevşeme egzersizi: 4 saniyede nefes al, 7 saniye tut, 8 saniyede ver.'],
+  ['Yatış düzeni', 'Son iki haftada yatış saatlerinin ne kadar düzenli olduğunu gösterir.'],
+  ['Yatma hatırlatıcısı', 'Açarsan her akşam kaydı başlatmanı hatırlatır.'],
   ['Uyku sesleri ve nazik alarm', 'Yağmur, deniz, beyaz, pembe ve kahverengi gürültü. Sabah alarmın sesi yavaşça yükselir.'],
-  ['İpuçları', 'Horlamanın nedenleri, yatış pozisyonu ve telefonun yeri üzerine kısa rehberler.']
+  ['İpuçları', 'Horlamanın nedenleri, yatış pozisyonu ve telefonun yeri üzerine kısa rehberler, kaynaklarıyla birlikte.']
 ];
 
 const faq = [
   {
+    q: 'Horuldak ücretsiz mi?',
+    a: 'Hayır. Horuldak, Horuldak Plus aboneliğiyle çalışır ve ücretsiz sürümü yoktur. Yıllık plan 7 günlük ücretsiz denemeyle başlar; aylık plan da var. Denemenin bitmesine en az 24 saat kala iptal etmezsen yıllık abonelik başlar. Fiyatlar ülkeye göre değişir ve App Store\'da gösterilir.'
+  },
+  {
+    q: 'Aboneliğimi nasıl iptal ederim?',
+    a: 'App Store hesap ayarlarından: iPhone\'da Ayarlar > adın > Abonelikler > Horuldak Plus. Denemenin ya da dönemin bitmesine en az 24 saat kala iptal et; yoksa abonelik başlar ya da yenilenir. İptal ettiğinde ödediğin dönemin sonuna kadar Plus açık kalır.'
+  },
+  {
     q: 'Telefonu nereye koymalıyım?',
     a: 'Başından yaklaşık bir kol boyu uzağa, komodinin üstüne koy. Mikrofon telefonun alt kenarındadır, o kenar sana baksın. Bütün gece dinleyeceği için şarja tak. Ekranın aşağı bakması kaydı etkilemez. Yanında biri yatıyorsa telefonu kendi tarafına koy.'
+  },
+  {
+    q: '7 gecelik deney ne yapar?',
+    a: 'Bir önlem seçip 7 gece denersin, örneğin yan yatmak, nazal bant, akşam alkol almamak ya da başını yükseltmek. Uygulama bu geceleri etiketler, önceki gecelerinle karşılaştırır ve sonra sonucu gösterir. Etiketlerde olduğu gibi, çıkan fark bir ilişki gösterir; nedeni kanıtlamaz.'
+  },
+  {
+    q: 'Günlük egzersizler nasıl işler?',
+    a: 'Uygulama seni yaklaşık 7 dakika süren bir ağız ve boğaz egzersizi rutininde adım adım yönlendirir ve kaç gün üst üste yaptığını seri olarak gösterir. Rutin, haftalarca her gün yapılan egzersizin bazı kişilerde horlamayı azalttığı yayımlanmış çalışmalara dayanır.'
   },
   {
     q: 'Kayıtlarım nerede saklanıyor?',
@@ -30,8 +60,8 @@ const faq = [
     a: 'Uygulamada Ayarlar > Tüm kayıtları sil. Tek bir geceyi, o gecenin raporundaki silme düğmesiyle kayıtlarıyla birlikte silebilirsin. Uygulamayı silmek de bütün kayıtları siler.'
   },
   {
-    q: 'Aboneliğimi nasıl iptal ederim?',
-    a: 'iPhone\'da Ayarlar > adın > Abonelikler > Horuldak Plus. İptal ettiğinde ödediğin dönemin sonuna kadar Plus açık kalır.'
+    q: 'Horuldak hangi bildirimleri gönderir?',
+    a: 'Bildirimleri açmadıkça hiçbir bildirim gelmez. Açarsan üç tür bildirim gelebilir: yatma hatırlatıcısı, ücretsiz deneme bitmeden 2 gün önce bir hatırlatma ve uyandırma alarmı için yedek bildirim. Hepsi telefonunun kendi planladığı yerel bildirimlerdir; iPhone\'da Ayarlar > Bildirimler > Horuldak\'tan kapatabilirsin.'
   },
   {
     q: 'Yeni telefona geçtim, Plus görünmüyor.',
@@ -39,7 +69,7 @@ const faq = [
   },
   {
     q: 'Horuldak uyku apnesini tespit eder mi?',
-    a: 'Hayır. Horuldak tıbbi bir cihaz değildir ve hastalık teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali fark edersen bir doktora görün.'
+    a: 'Hayır. Horuldak tıbbi bir cihaz değildir; uyku apnesini ya da başka bir hastalığı teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali fark edersen bir doktora görün.'
   }
 ];
 
@@ -51,6 +81,9 @@ const jsonld = [
     applicationCategory: 'HealthApplication',
     inLanguage: 'tr',
     url: page,
+    description,
+    featureList: [...morning, ...more].map(([name]) => name),
+    image: `${SITE.url}/images/horuldak/app-icon.svg`,
     publisher: { '@id': `${SITE.url}/#org` }
   },
   {
@@ -67,8 +100,8 @@ const jsonld = [
 ];
 ---
 <Base
-  title="Horuldak: Horlama ve Uyku Kaydı, iPhone horlama takip uygulaması"
-  description="Horuldak gece boyunca seni dinler, sabah Horlama Skorunu ve gecenin en gür anlarını gösterir. Ses telefonda işlenir, hesap gerekmez. Destek, sık sorulanlar ve gizlilik."
+  title="Horuldak: iPhone horlama takibi ve horlama egzersizleri"
+  description={description}
   lang="tr"
   jsonld={jsonld}
 >
@@ -80,6 +113,7 @@ const jsonld = [
           <span class="kicker">iPhone uygulaması</span>
           <h1>Horuldak: Horlama ve Uyku Kaydı</h1>
           <p class="lead">Horuldak gece boyunca seni dinler, sabah ne kadar horladığını gösterir. Ses telefonunda işlenir, hesap gerekmez.</p>
+          <ul class="facts"><li>Kayıtlar telefonunda kalır</li><li>Reklam yok</li><li>Yıllık planda 7 gün ücretsiz deneme</li></ul>
           <p class="hz-soon">Çok yakında App Store'da.</p>
           <p class="hz-contact">Destek: <a href={mail}>{SITE.email}</a></p>
         </div>
@@ -92,26 +126,46 @@ const jsonld = [
 
   <section class="section tight sheet-bg">
     <div class="wrap">
-      <div class="section-head">
-        <h2>Sabah ne görürsün</h2>
-        <p>Telefonu başucuna koyup "Uykuya başla"ya dokunman yeterli. Uygulama horlamayı telefonun kendi ses tanıma teknolojisiyle ayırt eder.</p>
+      <div class="hz-group">
+        <div class="section-head">
+          <h2>Sabah ne görürsün</h2>
+          <p>Telefonu başucuna koyup "Uykuya başla"ya dokunman yeterli. Uygulama horlamayı telefonun kendi ses tanıma teknolojisiyle ayırt eder.</p>
+        </div>
+        <ul class="hz-features">
+          {morning.map(([title, text]) => (
+            <li><h3>{title}</h3><p>{text}</p></li>
+          ))}
+        </ul>
       </div>
-      <ul class="hz-features">
-        {features.map(([title, text]) => (
-          <li><h3>{title}</h3><p>{text}</p></li>
-        ))}
-      </ul>
+      <div class="hz-group">
+        <div class="section-head">
+          <h2>Neler deneyebilirsin</h2>
+          <p>Gecelerini etiketle, bir önlemi 7 gece dene, yatmadan önce ve gün içinde küçük rutinler ekle. Horuldak gecelerini karşılaştırır; daha az horladığın gecelerde neyin farklı olduğunu görürsün.</p>
+        </div>
+        <ul class="hz-features">
+          {more.map(([title, text]) => (
+            <li><h3>{title}</h3><p>{text}</p></li>
+          ))}
+        </ul>
+        <p class="note hz-note">Horuldak tıbbi bir cihaz değildir; uyku apnesini ya da başka bir hastalığı teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali, bir doktora görünmek için nedendir.</p>
+      </div>
     </div>
   </section>
 
   <section class="section tight">
     <div class="wrap article">
-      <h2>Ücretsiz ve Horuldak Plus</h2>
-      <p>Ücretsiz sürümde her gece dinleme, Horlama Skoru, son 3 gece ve her gecenin en gür klibi var. Horuldak Plus bütün geçmişi ve takvimi, gece başına 30 klibi ve istersen bütün gece kaydını, eğilimleri, etken ve önlem analizini ve paylaşım videolarını açar.</p>
-      <p>Plus yıllık ve aylık abonelik olarak sunulur; yıllık abonelikte uygun hesaplar için ilk 3 gün ücretsizdir. Ödemeyi ve aboneliği Apple yürütür. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım koşulları</a> Apple'ın standart lisans sözleşmesidir.</p>
+      <h2 id="plus">Horuldak Plus ve ücretsiz deneme</h2>
+      <p>Horuldak, Horuldak Plus aboneliğiyle çalışır; ücretsiz sürümü yoktur. Yıllık ya da aylık plan seçebilirsin. Fiyatlar ülkeye göre değişir ve App Store'da gösterilir.</p>
+      <ol>
+        <li>Yıllık plan 7 günlük ücretsiz denemeyle başlar.</li>
+        <li>Bildirimleri açarsan uygulama, deneme bitmeden 2 gün önce seni uyarır.</li>
+        <li>Denemenin bitmesine en az 24 saat kala iptal etmezsen, deneme bitince yıllık abonelik başlar.</li>
+        <li>Sonrasında abonelik, planına göre her yıl ya da her ay kendiliğinden yenilenir. Yenilenmesini istemiyorsan dönemin bitmesine en az 24 saat kala iptal et.</li>
+      </ol>
+      <p>İptal etmek için App Store hesap ayarlarına gir: iPhone'da Ayarlar > adın > Abonelikler > Horuldak Plus. Ödemeyi, ücretsiz denemeyi ve aboneliği Apple yürütür. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım koşulları</a> Apple'ın standart lisans sözleşmesidir.</p>
 
       <h2>Gizlilik</h2>
-      <p>Horuldak hiçbir veri toplamaz. Hesap, reklam ve analiz aracı yoktur. Ses ve gece raporları yalnızca telefonunda kalır. <a href="/tr/horuldak/gizlilik/">Gizlilik politikasının tamamı</a>.</p>
+      <p>Horuldak hiçbir veri toplamaz. Hesap, reklam ve analiz aracı yoktur. Ses, gece raporları ve etiketler, deneyler, egzersiz günleri gibi eklediğin her şey yalnızca telefonunda kalır. <a href="/tr/horuldak/gizlilik/">Gizlilik politikasının tamamı</a>.</p>
 
       <h2 id="destek">Destek ve sık sorulanlar</h2>
       <p>Bir sorun ya da önerin varsa <a href={mail}>{SITE.email}</a> adresine yaz. Telefon modelini ve iOS sürümünü eklersen daha hızlı yardımcı olabiliriz.</p>
@@ -131,10 +185,12 @@ const jsonld = [
   .hz-contact a { color: var(--blue); text-underline-offset: 3px; }
   .hz-icon { display: flex; justify-content: center; }
   .hz-icon img { width: min(100%, 320px); height: auto; border-radius: 22.5%; box-shadow: 0 24px 60px -24px rgba(27, 33, 99, .55); }
+  .hz-group + .hz-group { margin-top: clamp(48px, 6vw, 80px); }
   .hz-features { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
   .hz-features li { background: var(--sheet); border-radius: 18px; padding: clamp(20px, 2.4vw, 28px); box-shadow: inset 0 0 0 1px var(--line); }
   .hz-features h3 { font-size: 20px; }
   .hz-features p { margin-top: 8px; color: var(--muted); }
+  .hz-note { margin-top: clamp(24px, 3vw, 32px); }
   @media (max-width: 900px) { .hz-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 560px) { .hz-features { grid-template-columns: 1fr; } .hz-icon img { width: min(70%, 240px); } }
 </style>

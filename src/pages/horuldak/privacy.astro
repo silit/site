@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import { SITE } from '../../data/site.js';
 
 // Privacy policy of the Horuldak iPhone app in English (Turkish: /tr/horuldak/gizlilik/). The English App Store pages link here.
-// Every statement matches the app's code: on-device audio, no account, no analytics, audio excluded from backups.
+// Every statement matches the app's code: on-device audio, no account, no analytics, audio excluded from backups,
+// experiments and exercise days kept on the phone, local notifications only, purchases and the free trial through Apple.
 const updated = '11 December 2026';
 const mail = `mailto:${SITE.email}?subject=Horuldak%20privacy`;
 const jsonld = [
@@ -19,7 +20,7 @@ const jsonld = [
 ---
 <Base
   title="Horuldak privacy policy"
-  description="The Horuldak iPhone app collects no data: there is no account, no ads and no analytics, and audio and night reports stay only on your phone."
+  description="The Horuldak iPhone app collects no data. Recordings, reports, experiments and exercise days stay on your phone. No account or ads; Apple handles purchases."
   jsonld={jsonld}
 >
   <section class="page-hero">
@@ -42,11 +43,17 @@ const jsonld = [
       <h2>Night reports, tags and notes</h2>
       <p>These are kept only on your phone. Audio files are excluded from your phone's backups. Reports, tags and notes can be part of your phone's own backup (iCloud or a computer backup); those backups are in your Apple Account or on your computer and never reach us.</p>
 
+      <h2>Experiments, exercises and the before bed checklist</h2>
+      <p>The 7-night experiments you start, the days on which you did the daily exercises and what you mark in the before bed checklist are also kept only on your phone. What you mark before bed is saved as tags with that night. Like reports and tags, this can be part of your phone's own backup, and none of it is sent to us.</p>
+
+      <h2>Notifications</h2>
+      <p>Horuldak sends notifications only if you turn them on: the bedtime reminder, a reminder 2 days before your free trial ends, and a backup notification for the wake-up alarm. They are local notifications: your phone schedules and shows them itself, with no server in between, so nothing about them reaches us. You can turn them off at any time in your iPhone's Settings > Notifications > Horuldak.</p>
+
       <h2>Sharing</h2>
       <p>Only you can choose to share a score card, a video or a clip. The file goes to the app you pick and follows that app's rules.</p>
 
-      <h2>Subscription</h2>
-      <p>Apple handles purchases and subscriptions. The app learns whether your subscription is active from Apple's purchase service. We never see your payment details or your Apple Account details.</p>
+      <h2>Subscription and free trial</h2>
+      <p>Apple handles purchases, the subscription and the free trial. The app learns from Apple's purchase service whether your subscription or free trial is active, and when the trial ends, which it uses to schedule the reminder before the trial ends. We never see your payment details or your Apple Account details.</p>
 
       <h2>Deleting your data</h2>
       <p>In the app, Settings > Delete all recordings removes everything at any time. You can delete a single night with its recordings from that night's report. Deleting the app also deletes all of its data.</p>
@@ -55,7 +62,7 @@ const jsonld = [
       <p>Horuldak is not meant for children and collects no personal data from anyone.</p>
 
       <h2>Health</h2>
-      <p>Horuldak is not a medical device and does not diagnose any condition. If you notice pauses in your breathing during sleep, wake up gasping, or feel very sleepy during the day, see a doctor.</p>
+      <p>Horuldak is not a medical device and does not diagnose sleep apnoea or any other condition. If you notice pauses in your breathing during sleep, wake up gasping, or feel very sleepy during the day, see a doctor.</p>
 
       <h2>Changes</h2>
       <p>If the data the app collects ever changes, we will update this page first and change the date above.</p>
