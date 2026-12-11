@@ -1,5 +1,9 @@
 {
   "redirects": [
+    { "source": "/tr/horlamak", "destination": "/tr/uykulu/", "permanent": true },
+    { "source": "/tr/horlamak/", "destination": "/tr/uykulu/", "permanent": true },
+    { "source": "/tr/horlamak/gizlilik", "destination": "/tr/uykulu/gizlilik/", "permanent": true },
+    { "source": "/tr/horlamak/gizlilik/", "destination": "/tr/uykulu/gizlilik/", "permanent": true },
     { "source": "/lander", "destination": "/", "permanent": true },
     { "source": "/ai-visibility-report/", "destination": "/ai-visibility-report", "permanent": true },
     { "source": "/ai-visibility-report/sample/", "destination": "/ai-visibility-report/sample", "permanent": true },

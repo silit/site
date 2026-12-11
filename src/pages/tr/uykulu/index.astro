@@ -2,10 +2,10 @@
 import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../data/site.js';
 
-// Product and support page of the Horlamak iPhone app. Its address is the Support URL in App Store Connect,
+// Product and support page of the Uykulu iPhone app (project name Horlamak). Its address is the Support URL in App Store Connect,
 // so the contact details stay near the top and the common questions are answered on the page.
-const page = `${SITE.url}/tr/horlamak/`;
-const mail = `mailto:${SITE.email}?subject=Horlamak`;
+const page = `${SITE.url}/tr/uykulu/`;
+const mail = `mailto:${SITE.email}?subject=Uykulu`;
 
 const features = [
   ['Horlama Skoru', 'Gecenin horlamasını 0 ile 100 arasında tek bir sayıyla gösterir.'],
@@ -31,22 +31,22 @@ const faq = [
   },
   {
     q: 'Aboneliğimi nasıl iptal ederim?',
-    a: 'iPhone\'da Ayarlar > adın > Abonelikler > Horlamak Plus. İptal ettiğinde ödediğin dönemin sonuna kadar Plus açık kalır.'
+    a: 'iPhone\'da Ayarlar > adın > Abonelikler > Uykulu Plus. İptal ettiğinde ödediğin dönemin sonuna kadar Plus açık kalır.'
   },
   {
     q: 'Yeni telefona geçtim, Plus görünmüyor.',
     a: 'Aynı Apple Hesabıyla giriş yaptığın telefonda uygulamayı aç, Ayarlar > Satın almaları geri yükle\'ye dokun.'
   },
   {
-    q: 'Horlamak uyku apnesini tespit eder mi?',
-    a: 'Hayır. Horlamak tıbbi bir cihaz değildir ve hastalık teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali fark edersen bir doktora görün.'
+    q: 'Uykulu uyku apnesini tespit eder mi?',
+    a: 'Hayır. Uykulu tıbbi bir cihaz değildir ve hastalık teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali fark edersen bir doktora görün.'
   }
 ];
 
 const jsonld = [
   {
     '@type': 'SoftwareApplication',
-    name: 'Horlamak: Horlama Kaydı',
+    name: 'Uykulu: Horlama ve Uyku Kaydı',
     operatingSystem: 'iOS',
     applicationCategory: 'HealthApplication',
     inLanguage: 'tr',
@@ -61,30 +61,30 @@ const jsonld = [
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Ana sayfa', item: `${SITE.url}/tr/` },
-      { '@type': 'ListItem', position: 2, name: 'Horlamak', item: page }
+      { '@type': 'ListItem', position: 2, name: 'Uykulu', item: page }
     ]
   }
 ];
 ---
 <Base
-  title="Horlamak: Horlama Kaydı, iPhone horlama takip uygulaması"
-  description="Horlamak gece boyunca seni dinler, sabah Horlama Skorunu ve gecenin en gür anlarını gösterir. Ses telefonda işlenir, hesap gerekmez. Destek, sık sorulanlar ve gizlilik."
+  title="Uykulu: Horlama ve Uyku Kaydı, iPhone horlama takip uygulaması"
+  description="Uykulu gece boyunca seni dinler, sabah Horlama Skorunu ve gecenin en gür anlarını gösterir. Ses telefonda işlenir, hesap gerekmez. Destek, sık sorulanlar ve gizlilik."
   lang="tr"
   jsonld={jsonld}
 >
   <section class="page-hero">
     <div class="wrap">
-      <ol class="crumbs"><li><a href="/tr/">Ana sayfa</a></li><li aria-current="page">Horlamak</li></ol>
+      <ol class="crumbs"><li><a href="/tr/">Ana sayfa</a></li><li aria-current="page">Uykulu</li></ol>
       <div class="grid">
         <div>
           <span class="kicker">iPhone uygulaması</span>
-          <h1>Horlamak: Horlama Kaydı</h1>
-          <p class="lead">Horlamak gece boyunca seni dinler, sabah ne kadar horladığını gösterir. Ses telefonunda işlenir, hesap gerekmez.</p>
+          <h1>Uykulu: Horlama ve Uyku Kaydı</h1>
+          <p class="lead">Uykulu gece boyunca seni dinler, sabah ne kadar horladığını gösterir. Ses telefonunda işlenir, hesap gerekmez.</p>
           <p class="hz-soon">Çok yakında App Store'da.</p>
           <p class="hz-contact">Destek: <a href={mail}>{SITE.email}</a></p>
         </div>
         <div class="hz-icon">
-          <img src="/images/horlamak/app-icon.svg" width="1024" height="1024" alt="Horlamak uygulama simgesi: gece göğünde ay" fetchpriority="high" />
+          <img src="/images/uykulu/app-icon.svg" width="1024" height="1024" alt="Uykulu uygulama simgesi: gece göğünde ay" fetchpriority="high" />
         </div>
       </div>
     </div>
@@ -106,12 +106,12 @@ const jsonld = [
 
   <section class="section tight">
     <div class="wrap article">
-      <h2>Ücretsiz ve Horlamak Plus</h2>
-      <p>Ücretsiz sürümde her gece dinleme, Horlama Skoru, son 3 gece ve her gecenin en gür klibi var. Horlamak Plus bütün geçmişi ve takvimi, gece başına 30 klibi ve istersen bütün gece kaydını, eğilimleri, etken ve önlem analizini ve paylaşım videolarını açar.</p>
+      <h2>Ücretsiz ve Uykulu Plus</h2>
+      <p>Ücretsiz sürümde her gece dinleme, Horlama Skoru, son 3 gece ve her gecenin en gür klibi var. Uykulu Plus bütün geçmişi ve takvimi, gece başına 30 klibi ve istersen bütün gece kaydını, eğilimleri, etken ve önlem analizini ve paylaşım videolarını açar.</p>
       <p>Plus yıllık ve aylık abonelik olarak sunulur; yıllık abonelikte uygun hesaplar için ilk 3 gün ücretsizdir. Ödemeyi ve aboneliği Apple yürütür. <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Kullanım koşulları</a> Apple'ın standart lisans sözleşmesidir.</p>
 
       <h2>Gizlilik</h2>
-      <p>Horlamak hiçbir veri toplamaz. Hesap, reklam ve analiz aracı yoktur. Ses ve gece raporları yalnızca telefonunda kalır. <a href="/tr/horlamak/gizlilik/">Gizlilik politikasının tamamı</a>.</p>
+      <p>Uykulu hiçbir veri toplamaz. Hesap, reklam ve analiz aracı yoktur. Ses ve gece raporları yalnızca telefonunda kalır. <a href="/tr/uykulu/gizlilik/">Gizlilik politikasının tamamı</a>.</p>
 
       <h2 id="destek">Destek ve sık sorulanlar</h2>
       <p>Bir sorun ya da önerin varsa <a href={mail}>{SITE.email}</a> adresine yaz. Telefon modelini ve iOS sürümünü eklersen daha hızlı yardımcı olabiliriz.</p>
