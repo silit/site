@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site.js';
+
+// Privacy policy of the Uykulu iPhone app in English (Turkish: /tr/uykulu/gizlilik/). The English App Store pages link here.
+// Every statement matches the app's code: on-device audio, no account, no analytics, audio excluded from backups.
+const updated = '11 December 2026';
+const mail = `mailto:${SITE.email}?subject=Uykulu%20privacy`;
+const jsonld = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Uykulu', item: `${SITE.url}/uykulu/` },
+      { '@type': 'ListItem', position: 3, name: 'Privacy policy', item: `${SITE.url}/uykulu/privacy/` }
+    ]
+  }
+];
+---
+<Base
+  title="Uykulu privacy policy"
+  description="The Uykulu iPhone app collects no data: there is no account, no ads and no analytics, and audio and night reports stay only on your phone."
+  jsonld={jsonld}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Home</a></li><li><a href="/uykulu/">Uykulu</a></li><li aria-current="page">Privacy policy</li></ol>
+      <h1>Uykulu privacy policy</h1>
+      <p class="muted" style="margin-top:14px">Last updated: {updated}</p>
+    </div>
+  </section>
+  <section class="section tight">
+    <div class="wrap article">
+      <p>This policy covers the Uykulu iPhone app, made by Silit Labs in Antalya, Turkey. The silitlabs.com website has its own <a href="/privacy/">privacy policy</a>.</p>
+
+      <h2>Data we collect</h2>
+      <p>None. Uykulu asks for no account, shows no ads and uses no analytics or tracking tools. No data from the app ever reaches us.</p>
+
+      <h2>Microphone and recordings</h2>
+      <p>The microphone is on only while a night that you started is being recorded, and it turns off when you end it. Audio is processed on your phone with the device's own sound recognition. Short clips of snoring and, if you choose, a full night recording are kept only on your phone. No audio is sent to us or to anyone else.</p>
+
+      <h2>Night reports, tags and notes</h2>
+      <p>These are kept only on your phone. Audio files are excluded from your phone's backups. Reports, tags and notes can be part of your phone's own backup (iCloud or a computer backup); those backups are in your Apple Account or on your computer and never reach us.</p>
+
+      <h2>Sharing</h2>
+      <p>Only you can choose to share a score card, a video or a clip. The file goes to the app you pick and follows that app's rules.</p>
+
+      <h2>Subscription</h2>
+      <p>Apple handles purchases and subscriptions. The app learns whether your subscription is active from Apple's purchase service. We never see your payment details or your Apple Account details.</p>
+
+      <h2>Deleting your data</h2>
+      <p>In the app, Settings > Delete all recordings removes everything at any time. You can delete a single night with its recordings from that night's report. Deleting the app also deletes all of its data.</p>
+
+      <h2>Children</h2>
+      <p>Uykulu is not meant for children and collects no personal data from anyone.</p>
+
+      <h2>Health</h2>
+      <p>Uykulu is not a medical device and does not diagnose any condition. If you notice pauses in your breathing during sleep, wake up gasping, or feel very sleepy during the day, see a doctor.</p>
+
+      <h2>Changes</h2>
+      <p>If the data the app collects ever changes, we will update this page first and change the date above.</p>
+
+      <h2>Contact</h2>
+      <p>Send your questions to <a href={mail}>{SITE.email}</a>.</p>
+    </div>
+  </section>
+</Base>

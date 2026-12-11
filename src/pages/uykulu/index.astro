@@ -1,0 +1,139 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITE } from '../../data/site.js';
+
+// Product and support page of the Uykulu iPhone app in English (Turkish: /tr/uykulu/). Its address is the Support URL of the
+// English App Store pages, so the contact details stay near the top and the common questions are answered on the page.
+const page = `${SITE.url}/uykulu/`;
+const mail = `mailto:${SITE.email}?subject=Uykulu`;
+
+const features = [
+  ['Snore Score', 'One number from 0 to 100 for how much you snored through the night.'],
+  ['Timeline', 'When you snored and how loudly: Light, Loud or Thunder.'],
+  ['Loudest moments', 'Short clips of the loudest snoring of the night, so you can hear it for yourself.'],
+  ['Tags and analysis', 'Tag your nights with alcohol, side sleeping, a nasal strip and more, and see which habits raise or lower your snoring.'],
+  ['Sleep sounds and a gentle alarm', 'Rain, sea, white, pink and brown noise. In the morning the alarm rises slowly.'],
+  ['Tips', 'Short guides on why we snore, sleeping position and where to put your phone.']
+];
+
+const faq = [
+  {
+    q: 'Where should I put my phone?',
+    a: 'On the bedside table, about an arm\'s length from your head. The microphone is on the bottom edge of the phone, so point that edge towards you. Plug it in, as the app listens all night. The screen facing down does not affect the recording. If someone sleeps next to you, put the phone on your side.'
+  },
+  {
+    q: 'Where are my recordings kept?',
+    a: 'Only on your phone. Audio is processed on the phone and no audio or report is ever sent to us. The privacy policy has the details.'
+  },
+  {
+    q: 'How do I delete my recordings?',
+    a: 'In the app, go to Settings > Delete all recordings. You can delete a single night with its recordings from that night\'s report. Deleting the app also deletes everything.'
+  },
+  {
+    q: 'How do I cancel my subscription?',
+    a: 'On your iPhone, go to Settings > your name > Subscriptions > Uykulu Plus. After you cancel, Plus stays on until the end of the period you paid for.'
+  },
+  {
+    q: 'I moved to a new phone and Plus is missing.',
+    a: 'Open the app on a phone signed in with the same Apple Account and tap Settings > Restore purchases.'
+  },
+  {
+    q: 'Does Uykulu detect sleep apnoea?',
+    a: 'No. Uykulu is not a medical device and does not diagnose any condition. If you notice pauses in your breathing during sleep, wake up gasping, or feel very sleepy during the day, see a doctor.'
+  }
+];
+
+const jsonld = [
+  {
+    '@type': 'SoftwareApplication',
+    name: 'Uykulu: Snore Tracker',
+    operatingSystem: 'iOS',
+    applicationCategory: 'HealthApplication',
+    inLanguage: 'en',
+    url: page,
+    publisher: { '@id': `${SITE.url}/#org` }
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }))
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE.url}/` },
+      { '@type': 'ListItem', position: 2, name: 'Uykulu', item: page }
+    ]
+  }
+];
+---
+<Base
+  title="Uykulu: Snore Tracker for iPhone"
+  description="Uykulu listens through the night and shows your Snore Score and the loudest moments in the morning. Audio is processed on your phone, no account needed. Support, FAQ and privacy."
+  jsonld={jsonld}
+>
+  <section class="page-hero">
+    <div class="wrap">
+      <ol class="crumbs"><li><a href="/">Home</a></li><li aria-current="page">Uykulu</li></ol>
+      <div class="grid">
+        <div>
+          <span class="kicker">iPhone app</span>
+          <h1>Uykulu: Snore Tracker</h1>
+          <p class="lead">Uykulu listens through the night and shows you in the morning how much you snored. Audio is processed on your phone and no account is needed.</p>
+          <p class="hz-soon">Coming soon to the App Store.</p>
+          <p class="hz-contact">Support: <a href={mail}>{SITE.email}</a></p>
+        </div>
+        <div class="hz-icon">
+          <img src="/images/uykulu/app-icon.svg" width="1024" height="1024" alt="Uykulu app icon: a moon in a night sky" fetchpriority="high" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight sheet-bg">
+    <div class="wrap">
+      <div class="section-head">
+        <h2>What you see in the morning</h2>
+        <p>Put your phone by the bed and tap "Start sleep". The app tells snoring apart with the phone's own sound recognition.</p>
+      </div>
+      <ul class="hz-features">
+        {features.map(([title, text]) => (
+          <li><h3>{title}</h3><p>{text}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="wrap article">
+      <h2>Free and Uykulu Plus</h2>
+      <p>The free version listens every night and gives you the Snore Score, the last 3 nights and the loudest clip of each night. Uykulu Plus adds your full history and calendar, 30 clips per night and an optional full night recording, trends, factors and remedies, and share videos.</p>
+      <p>Plus is offered as a yearly and a monthly subscription; eligible accounts get the first 3 days of the yearly plan free. Apple handles the payment and the subscription. The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">terms of use</a> are Apple's standard licence agreement.</p>
+
+      <h2>Privacy</h2>
+      <p>Uykulu collects no data. There is no account, no ads and no analytics. Audio and night reports stay only on your phone. <a href="/uykulu/privacy/">Read the full privacy policy</a>.</p>
+
+      <h2 id="support">Support and FAQ</h2>
+      <p>If you have a problem or an idea, write to <a href={mail}>{SITE.email}</a>. Adding your phone model and iOS version helps us answer faster.</p>
+      {faq.map((f) => (
+        <Fragment>
+          <h3>{f.q}</h3>
+          <p>{f.a}</p>
+        </Fragment>
+      ))}
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hz-soon { margin-top: 22px; font-weight: 600; }
+  .hz-contact { margin-top: 8px; color: var(--muted); }
+  .hz-contact a { color: var(--blue); text-underline-offset: 3px; }
+  .hz-icon { display: flex; justify-content: center; }
+  .hz-icon img { width: min(100%, 320px); height: auto; border-radius: 22.5%; box-shadow: 0 24px 60px -24px rgba(27, 33, 99, .55); }
+  .hz-features { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+  .hz-features li { background: var(--sheet); border-radius: 18px; padding: clamp(20px, 2.4vw, 28px); box-shadow: inset 0 0 0 1px var(--line); }
+  .hz-features h3 { font-size: 20px; }
+  .hz-features p { margin-top: 8px; color: var(--muted); }
+  @media (max-width: 900px) { .hz-features { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) { .hz-features { grid-template-columns: 1fr; } .hz-icon img { width: min(70%, 240px); } }
+</style>
