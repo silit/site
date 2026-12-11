@@ -1,22 +1,123 @@
 {
   "redirects": [
-    { "source": "/tr/horlamak", "destination": "/tr/uykulu/", "permanent": true },
-    { "source": "/tr/horlamak/", "destination": "/tr/uykulu/", "permanent": true },
-    { "source": "/tr/horlamak/gizlilik", "destination": "/tr/uykulu/gizlilik/", "permanent": true },
-    { "source": "/tr/horlamak/gizlilik/", "destination": "/tr/uykulu/gizlilik/", "permanent": true },
-    { "source": "/lander", "destination": "/", "permanent": true },
-    { "source": "/ai-visibility-report/", "destination": "/ai-visibility-report", "permanent": true },
-    { "source": "/ai-visibility-report/sample/", "destination": "/ai-visibility-report/sample", "permanent": true },
-    { "source": "/check", "destination": "/ai-visibility-report", "permanent": true },
-    { "source": "/check/", "destination": "/ai-visibility-report", "permanent": true }
+    {
+      "source": "/tr/uykulu",
+      "destination": "/tr/horuldak/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/uykulu/",
+      "destination": "/tr/horuldak/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/uykulu/gizlilik",
+      "destination": "/tr/horuldak/gizlilik/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/uykulu/gizlilik/",
+      "destination": "/tr/horuldak/gizlilik/",
+      "permanent": true
+    },
+    {
+      "source": "/uykulu",
+      "destination": "/horuldak/",
+      "permanent": true
+    },
+    {
+      "source": "/uykulu/",
+      "destination": "/horuldak/",
+      "permanent": true
+    },
+    {
+      "source": "/uykulu/privacy",
+      "destination": "/horuldak/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/uykulu/privacy/",
+      "destination": "/horuldak/privacy/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/horlamak",
+      "destination": "/tr/horuldak/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/horlamak/",
+      "destination": "/tr/horuldak/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/horlamak/gizlilik",
+      "destination": "/tr/horuldak/gizlilik/",
+      "permanent": true
+    },
+    {
+      "source": "/tr/horlamak/gizlilik/",
+      "destination": "/tr/horuldak/gizlilik/",
+      "permanent": true
+    },
+    {
+      "source": "/lander",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/ai-visibility-report/",
+      "destination": "/ai-visibility-report",
+      "permanent": true
+    },
+    {
+      "source": "/ai-visibility-report/sample/",
+      "destination": "/ai-visibility-report/sample",
+      "permanent": true
+    },
+    {
+      "source": "/check",
+      "destination": "/ai-visibility-report",
+      "permanent": true
+    },
+    {
+      "source": "/check/",
+      "destination": "/ai-visibility-report",
+      "permanent": true
+    }
   ],
   "rewrites": [
-    { "source": "/ai-visibility-report", "destination": "https://ai-visibility-report-wheat.vercel.app/_vr/ai-visibility-report" },
-    { "source": "/ai-visibility-report/:path*", "destination": "https://ai-visibility-report-wheat.vercel.app/_vr/ai-visibility-report/:path*" },
-    { "source": "/check/:path*", "destination": "https://ai-visibility-report-wheat.vercel.app/_vr/check/:path*" }
+    {
+      "source": "/ai-visibility-report",
+      "destination": "https://ai-visibility-report-wheat.vercel.app/_vr/ai-visibility-report"
+    },
+    {
+      "source": "/ai-visibility-report/:path*",
+      "destination": "https://ai-visibility-report-wheat.vercel.app/_vr/ai-visibility-report/:path*"
+    },
+    {
+      "source": "/check/:path*",
+      "destination": "https://ai-visibility-report-wheat.vercel.app/_vr/check/:path*"
+    }
   ],
   "headers": [
-    { "source": "/images/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] },
-    { "source": "/video/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=2592000" }] }
+    {
+      "source": "/images/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/video/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    }
   ]
 }
