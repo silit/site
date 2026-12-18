@@ -1,0 +1,24 @@
+// silitlabs.com on Cloudflare Workers (static assets + a small Worker). Built by Workers Builds from this repository:
+// build command `npm run build:cloudflare`, deploy command `npx wrangler deploy`, root directory the repository root.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "silitlabs",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // Only these reach the Worker; every other path is a static file (free, no Worker run).
+    "run_worker_first": ["/api/*", "/ai-visibility-report", "/ai-visibility-report/*", "/check", "/check/*"],
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  },
+  "vars": {
+    // Only for trying the site before the report has moved (see worker/index.js); production uses the REPORT binding.
+    "REPORT_ORIGIN": "https://ai-visibility-report-wheat.vercel.app"
+  },
+  // A test address while silitlabs.com still points to Vercel; turned off when the domain moves here.
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true }
+}

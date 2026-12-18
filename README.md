@@ -90,6 +90,16 @@ Google Analytics 4 runs on the live site, and only for visitors who accept it. O
 - **Privacy page.** `src/pages/privacy.astro` shows its Analytics section and the newer "Last updated" date only while analytics is on. If analytics goes live on a later day than the date written there, change the date.
 - **Content-Security-Policy.** The site sends none. If one is added, it has to allow the inline scripts, `script-src https://www.googletagmanager.com`, and `connect-src` plus `img-src` for `https://*.google-analytics.com`, `https://*.analytics.google.com` and `https://*.googletagmanager.com`.
 
+## Cloudflare Workers
+
+The site is moving from Vercel to Cloudflare Workers. Until the move is finished both builds work from the same code:
+
+- `npm run build:cloudflare` builds the site and writes `dist/_redirects` and `dist/_headers` from the redirects and headers of `vercel.json` (`scripts/cloudflare-files.mjs`), so `vercel.json` stays the one place those rules are written.
+- `wrangler.jsonc` serves `dist/` as static assets. Only `/api/*`, `/ai-visibility-report` and `/check` reach the Worker (`worker/index.js`); every other path is a static file.
+- `worker/llms-txt.js` is the llms.txt checker's reader for Workers. It answers exactly like `api/llms-txt.js` (the rules in `api/_lib/llms.js` are shared) and reads files with `fetch` (`worker/read-text.js`).
+- `/ai-visibility-report` and `/check` go to the AI Visibility Report under `/_vr`, through the `REPORT` service binding once the report runs on Workers too. `REPORT_ORIGIN` is only for trying the site before that: a proxy in between hides the visitor's address, which the report's limits count by.
+- `npm test` covers the Worker as well (`tests/cloudflare.test.mjs`).
+
 ## House rules for copy
 
 - Never write a capital dotted I (the Turkish capital of i). Rephrase or start the word in lowercase.
