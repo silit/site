@@ -3,9 +3,10 @@ import Base from '../../../layouts/Base.astro';
 import { SITE } from '../../../data/site.js';
 
 // Privacy policy of the Horuldak iPhone app. The app and App Store Connect link here, so the address stays fixed.
-// Every statement matches the app's code: on-device audio, no account, no analytics, audio excluded from backups,
+// Every statement matches the app's code (version 1.1): on-device audio, no account, usage and ad measurement only after a yes
+// (Telemetry.swift), crash reports and subscription status without a name, audio excluded from backups,
 // experiments and exercise days kept on the phone, local notifications only, purchases and the free trial through Apple.
-const updated = '11 Aralık 2026';
+const updated = '23 Aralık 2026';
 const mail = `mailto:${SITE.email}?subject=Horuldak%20gizlilik`;
 const jsonld = [
   {
@@ -20,7 +21,7 @@ const jsonld = [
 ---
 <Base
   title="Horuldak gizlilik politikası"
-  description="Horuldak hiçbir veri toplamaz: hesap, reklam ve analiz yok. Kayıtlar, raporlar, deneyler ve egzersiz günleri telefonunda kalır. Satın almaları Apple yürütür."
+  description="Horuldak'ta ses ve gece raporları telefonunda kalır, hesap ve reklam yoktur. Kullanım verisi yalnızca izin verirsen, ismin olmadan paylaşılır."
   lang="tr"
   jsonld={jsonld}
 >
@@ -36,7 +37,31 @@ const jsonld = [
       <p>Bu politika Horuldak iPhone uygulamasını kapsar. Horuldak, Antalya'daki Silit Labs tarafından geliştirilir. silitlabs.com sitesinin kendi <a href="/privacy/">gizlilik politikası</a> ayrıdır.</p>
 
       <h2>Topladığımız veriler</h2>
-      <p>Hiçbiri. Horuldak hesap istemez, reklam göstermez, analiz ya da izleme aracı kullanmaz. Uygulamadan bize hiçbir veri gelmez.</p>
+      <p>Horuldak hesap istemez, reklam göstermez ve ismini, e-postanı ya da telefon numaranı sormaz. Ses kayıtların, skorların, gece raporların, etiketlerin ve notların hiçbir zaman telefonundan çıkmaz. 1.0 sürümü hiçbir veri toplamaz. 1.1 sürümünden itibaren topladıklarımız şunlardır:</p>
+
+      <h3>Yalnızca izin verirsen: kullanım verisi</h3>
+      <p>Uygulama ilk açılışta sorar. Evet dersen rastgele bir kimlikle, ismin olmadan şunlar gönderilir:</p>
+      <ul>
+        <li>Tanışma sorularına verdiğin cevaplar: cinsiyet, yaş aralığı, ne sıklıkla horladığın, bunu kimin söylediği ve nasıl uyuduğun. Her soruyu geçebilirsin; yaşın yalnızca aralık olarak saklanır.</li>
+        <li>Uygulamayı nasıl kullandığın: hangi tanışma adımını gördüğün, abonelik ekranını açtığın, bir gece kaydını başlattığın ya da bitirdiğin gibi olaylar, telefon modelin, iOS sürümün, dilin ve ülken.</li>
+        <li>Uygulamayı hangi reklamdan sonra indirdiğin.</li>
+      </ul>
+      <p>Bunları Horuldak'ı geliştirmek ve reklamlarımızın işe yarayıp yaramadığını görmek için kullanırız. Hayır dersen bunların hiçbiri gönderilmez ve uygulama aynı şekilde çalışır. 18 yaşından küçük olduğunu söylersen, izin versen bile bu veriler toplanmaz. Kararını istediğin an Ayarlar > Gizlilik'ten değiştirebilirsin.</p>
+
+      <h3>Reklam ölçümü ve Apple'ın takip izni</h3>
+      <p>Kullanım verisini paylaşmayı kabul edersen, uygulamanın açıldığı, denemenin başladığı ve aboneliğin satın alındığı bilgisi Meta'ya da gönderilir. Telefonunun reklam kimliği ancak Apple'ın takip penceresinde ayrıca izin verirsen kullanılır. Tanışma cevapların, horlama bilgilerin ve skorların Meta'ya ya da başka bir reklam şirketine gönderilmez.</p>
+
+      <h3>Çökme raporları ve abonelik durumu</h3>
+      <p>Uygulama çökerse hatanın nerede olduğu, telefon modelin ve iOS sürümün gönderilir. Aboneliğinin durumunu (deneme, yenileme, iptal) rastgele bir kimlikle takip ederiz. İkisinde de ismin, cevapların ya da seslerin yer almaz; uygulamanın çalışması ve aboneliklerin doğru işlemesi için gereklidir.</p>
+
+      <h3>Kullandığımız hizmetler</h3>
+      <ul>
+        <li><a href="https://amplitude.com/privacy" rel="nofollow noopener">Amplitude</a>: kullanım verisi ve tanışma cevapları</li>
+        <li><a href="https://sentry.io/privacy/" rel="nofollow noopener">Sentry</a>: çökme raporları</li>
+        <li><a href="https://www.revenuecat.com/privacy" rel="nofollow noopener">RevenueCat</a>: abonelik durumu ve Apple reklamlarının ölçümü</li>
+        <li><a href="https://www.facebook.com/privacy/policy/" rel="nofollow noopener">Meta</a>: Meta reklamlarının ölçümü</li>
+      </ul>
+      <p>Bu şirketlerin sunucuları Türkiye dışındadır. Verileri satmayız.</p>
 
       <h2>Mikrofon ve ses kayıtları</h2>
       <p>Mikrofon yalnızca sen bir gece kaydı başlattığında açılır ve kaydı bitirdiğinde kapanır. Ses telefonunda, cihazın kendi ses tanıma teknolojisiyle işlenir. Horlama anlarından kısa klipler ve istersen bütün gece kaydı yalnızca telefonunda saklanır. Hiçbir ses bize ya da başka birine gönderilmez.</p>
@@ -57,10 +82,10 @@ const jsonld = [
       <p>Satın alma, abonelik ve ücretsiz deneme işlemlerini Apple yürütür. Uygulama, aboneliğinin ya da ücretsiz denemenin açık olup olmadığını ve denemenin ne zaman bittiğini Apple'ın satın alma hizmetinden öğrenir; deneme bitmeden önceki hatırlatmayı bu tarihe göre planlar. Ödeme bilgilerini ve Apple Hesabı bilgilerini görmeyiz.</p>
 
       <h2>Silme</h2>
-      <p>Uygulamada Ayarlar > Tüm kayıtları sil ile her şeyi istediğin an silebilirsin. Tek bir geceyi, o gecenin raporundan kayıtlarıyla birlikte silebilirsin. Uygulamayı silmek de bütün verileri siler.</p>
+      <p>Uygulamada Ayarlar > Tüm kayıtları sil ile her şeyi istediğin an silebilirsin. Tek bir geceyi, o gecenin raporundan kayıtlarıyla birlikte silebilirsin. Uygulamayı silmek de telefonundaki bütün verileri siler. Paylaştığın kullanım verisinin silinmesi için Ayarlar > Gizlilik'te görünen kimliği bize e-postayla gönder; paylaşımı kapatmadan önce kimliği kopyala, çünkü kapatınca telefondan silinir.</p>
 
       <h2>Çocuklar</h2>
-      <p>Horuldak çocuklara yönelik değildir ve kimseden kişisel veri toplamaz.</p>
+      <p>Horuldak çocuklara yönelik değildir. 18 yaşından küçük olduğunu söyleyenlerden kullanım verisi ve reklam ölçümü toplanmaz.</p>
 
       <h2>Sağlık</h2>
       <p>Horuldak tıbbi bir cihaz değildir; uyku apnesini ya da başka bir hastalığı teşhis etmez. Uykuda nefes durması, nefes nefese uyanma ya da gün içinde yoğun uyku hali fark edersen bir doktora görün.</p>
