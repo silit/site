@@ -42,7 +42,7 @@ const jsonld = [
       <h3>Yalnızca izin verirsen: kullanım verisi</h3>
       <p>Uygulama ilk açılışta sorar. Evet dersen rastgele bir kimlikle, ismin olmadan şunlar gönderilir:</p>
       <ul>
-        <li>Tanışma sorularına verdiğin cevaplar: cinsiyet, yaş aralığı, ne sıklıkla horladığın, bunu kimin söylediği ve nasıl uyuduğun. Her soruyu geçebilirsin; yaşın yalnızca aralık olarak saklanır.</li>
+        <li>Tanışma sorularına verdiğin cevaplar: cinsiyet, yaş aralığı, ne sıklıkla horladığın, bunu kimin söylediği, nasıl uyuduğun ve uygulamayı neden indirdiğin. Her soruyu geçebilirsin; yaşın yalnızca aralık olarak saklanır. Sabahları nasıl uyandığın sorusunun cevabı gönderilmez, yalnızca telefonunda kalır.</li>
         <li>Uygulamayı nasıl kullandığın: hangi tanışma adımını gördüğün, abonelik ekranını açtığın, bir gece kaydını başlattığın ya da bitirdiğin gibi olaylar, telefon modelin, iOS sürümün, dilin ve ülken.</li>
         <li>Uygulamayı hangi reklamdan sonra indirdiğin.</li>
       </ul>
@@ -52,13 +52,13 @@ const jsonld = [
       <p>Kullanım verisini paylaşmayı kabul edersen, uygulamanın açıldığı, denemenin başladığı ve aboneliğin satın alındığı bilgisi Meta'ya da gönderilir. Telefonunun reklam kimliği ancak Apple'ın takip penceresinde ayrıca izin verirsen kullanılır. Tanışma cevapların, horlama bilgilerin ve skorların Meta'ya ya da başka bir reklam şirketine gönderilmez.</p>
 
       <h3>Çökme raporları ve abonelik durumu</h3>
-      <p>Uygulama çökerse hatanın nerede olduğu, telefon modelin ve iOS sürümün gönderilir. Aboneliğinin durumunu (deneme, yenileme, iptal) rastgele bir kimlikle takip ederiz. İkisinde de ismin, cevapların ya da seslerin yer almaz; uygulamanın çalışması ve aboneliklerin doğru işlemesi için gereklidir.</p>
+      <p>Uygulama çökerse hatanın nerede olduğu, telefon modelin ve iOS sürümün gönderilir. Aboneliğinin durumunu (deneme, yenileme, iptal) ve sana hangi abonelik ekranının gösterildiğini rastgele bir kimlikle takip ederiz. Hangi ekranın gösterildiği ve ücretsiz geceni kullanıp kullanmadığın, uygulamayı silip yeniden kursan da değişmesin diye telefonunun anahtar zincirinde saklanır. İkisinde de ismin, cevapların ya da seslerin yer almaz; uygulamanın çalışması ve aboneliklerin doğru işlemesi için gereklidir.</p>
 
       <h3>Kullandığımız hizmetler</h3>
       <ul>
         <li><a href="https://amplitude.com/privacy" rel="nofollow noopener">Amplitude</a>: kullanım verisi ve tanışma cevapları</li>
         <li><a href="https://sentry.io/privacy/" rel="nofollow noopener">Sentry</a>: çökme raporları</li>
-        <li><a href="https://www.revenuecat.com/privacy" rel="nofollow noopener">RevenueCat</a>: abonelik durumu ve Apple reklamlarının ölçümü</li>
+        <li><a href="https://www.revenuecat.com/privacy" rel="nofollow noopener">RevenueCat</a>: abonelik durumu, gösterilen abonelik ekranı ve Apple reklamlarının ölçümü</li>
         <li><a href="https://www.facebook.com/privacy/policy/" rel="nofollow noopener">Meta</a>: Meta reklamlarının ölçümü</li>
       </ul>
       <p>Bu şirketlerin sunucuları Türkiye dışındadır. Verileri satmayız.</p>
@@ -73,7 +73,7 @@ const jsonld = [
       <p>Başlattığın 7 gecelik deneyler, günlük egzersizi yaptığın günler ve yatmadan önce listesinde işaretlediklerin de yalnızca telefonunda saklanır. Yatmadan önce işaretlediklerin o geceye etiket olarak kaydedilir. Raporlar ve etiketler gibi bunlar da telefonunun kendi yedeğine girebilir; hiçbiri bize gönderilmez.</p>
 
       <h2>Bildirimler</h2>
-      <p>Horuldak yalnızca sen açarsan bildirim gönderir: yatma hatırlatıcısı, ücretsiz deneme bitmeden 2 gün önce bir hatırlatma ve uyandırma alarmı için yedek bildirim. Bunlar yerel bildirimlerdir: telefonun onları kendisi planlar ve gösterir, arada bir sunucu yoktur. Bu yüzden bildirimlerle ilgili hiçbir bilgi bize gelmez. İstediğin an iPhone'da Ayarlar > Bildirimler > Horuldak'tan kapatabilirsin.</p>
+      <p>Horuldak yalnızca sen açarsan bildirim gönderir: yatma hatırlatıcısı, ücretsiz deneme bitmeden önce bir hatırlatma ve uyandırma alarmı için yedek bildirim. Bunlar yerel bildirimlerdir: telefonun onları kendisi planlar ve gösterir, arada bir sunucu yoktur. Bu yüzden bildirimlerle ilgili hiçbir bilgi bize gelmez. İstediğin an iPhone'da Ayarlar > Bildirimler > Horuldak'tan kapatabilirsin.</p>
 
       <h2>Paylaşım</h2>
       <p>Bir skor kartını, videoyu ya da klibi paylaşmayı yalnızca sen seçebilirsin. Dosya senin seçtiğin uygulamaya gider ve o uygulamanın kurallarına tabidir.</p>

@@ -41,7 +41,7 @@ const jsonld = [
       <h3>Only if you agree: usage data</h3>
       <p>The app asks when you first open it. If you say yes, this is sent under a random ID, without your name:</p>
       <ul>
-        <li>Your answers to the intro questions: gender, age range, how often you snore, who told you and how you sleep. You can skip every question, and your age is kept only as a range.</li>
+        <li>Your answers to the intro questions: gender, age range, how often you snore, who told you, how you sleep and why you downloaded the app. You can skip every question, and your age is kept only as a range. Your answer to how you wake up in the morning is not sent and stays only on your phone.</li>
         <li>How you use the app: events such as which intro step you saw, that you opened the subscription screen, or that you started or ended a night recording, plus your phone model, iOS version, language and country.</li>
         <li>Which ad you came from.</li>
       </ul>
@@ -51,13 +51,13 @@ const jsonld = [
       <p>If you agree to share usage data, Meta is also told that the app was opened, that a trial started and that a subscription was bought. Your phone's advertising ID is used only if you also allow it in Apple's tracking window. Your intro answers, snoring information and scores are never sent to Meta or any other advertising company.</p>
 
       <h3>Crash reports and subscription status</h3>
-      <p>If the app crashes, it sends where the error happened, your phone model and your iOS version. We follow the status of your subscription (trial, renewal, cancellation) under a random ID. Neither contains your name, answers or sound; both are needed for the app and its subscriptions to work properly.</p>
+      <p>If the app crashes, it sends where the error happened, your phone model and your iOS version. We follow the status of your subscription (trial, renewal, cancellation) and which subscription screen you were shown under a random ID. Which screen you get and whether you have used your free night are kept in your phone's keychain, so they stay the same if you delete the app and install it again. Neither contains your name, answers or sound; both are needed for the app and its subscriptions to work properly.</p>
 
       <h3>Services we use</h3>
       <ul>
         <li><a href="https://amplitude.com/privacy" rel="nofollow noopener">Amplitude</a>: usage data and intro answers</li>
         <li><a href="https://sentry.io/privacy/" rel="nofollow noopener">Sentry</a>: crash reports</li>
-        <li><a href="https://www.revenuecat.com/privacy" rel="nofollow noopener">RevenueCat</a>: subscription status and measurement of Apple ads</li>
+        <li><a href="https://www.revenuecat.com/privacy" rel="nofollow noopener">RevenueCat</a>: subscription status, the subscription screen shown and measurement of Apple ads</li>
         <li><a href="https://www.facebook.com/privacy/policy/" rel="nofollow noopener">Meta</a>: measurement of Meta ads</li>
       </ul>
       <p>These companies run servers outside Turkey. We do not sell data.</p>
@@ -72,7 +72,7 @@ const jsonld = [
       <p>The 7-night experiments you start, the days on which you did the daily exercises and what you mark in the before bed checklist are also kept only on your phone. What you mark before bed is saved as tags with that night. Like reports and tags, this can be part of your phone's own backup, and none of it is sent to us.</p>
 
       <h2>Notifications</h2>
-      <p>Horuldak sends notifications only if you turn them on: the bedtime reminder, a reminder 2 days before your free trial ends, and a backup notification for the wake-up alarm. They are local notifications: your phone schedules and shows them itself, with no server in between, so nothing about them reaches us. You can turn them off at any time in your iPhone's Settings > Notifications > Horuldak.</p>
+      <p>Horuldak sends notifications only if you turn them on: the bedtime reminder, a reminder before your free trial ends, and a backup notification for the wake-up alarm. They are local notifications: your phone schedules and shows them itself, with no server in between, so nothing about them reaches us. You can turn them off at any time in your iPhone's Settings > Notifications > Horuldak.</p>
 
       <h2>Sharing</h2>
       <p>Only you can choose to share a score card, a video or a clip. The file goes to the app you pick and follows that app's rules.</p>
