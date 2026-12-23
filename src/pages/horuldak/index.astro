@@ -33,7 +33,7 @@ const more = [
 const faq = [
   {
     q: 'Is Horuldak free?',
-    a: 'No. Horuldak works with a Horuldak Plus subscription, and there is no free version. The yearly plan starts with a 7-day free trial, and there is also a monthly plan. If you do not cancel at least 24 hours before the trial ends, the yearly subscription starts. Prices differ by country and are shown in the App Store.'
+    a: 'The download is free, and a Horuldak Plus subscription opens all the features. There is a yearly and a monthly plan. If a plan starts with a free trial, its length and what you pay afterwards are shown before you buy. If you do not cancel at least 24 hours before the trial ends, the subscription starts. Prices differ by country and are shown in the App Store.'
   },
   {
     q: 'How do I cancel my subscription?',
@@ -61,7 +61,7 @@ const faq = [
   },
   {
     q: 'Which notifications does Horuldak send?',
-    a: 'None unless you turn notifications on. With them on, it can send three kinds: the bedtime reminder, a reminder 2 days before the free trial ends, and a backup notification for the wake-up alarm. All of them are local notifications that your phone schedules itself, and you can turn them off in your iPhone\'s Settings > Notifications > Horuldak.'
+    a: 'None unless you turn notifications on. With them on, it can send three kinds: the bedtime reminder, a reminder before the free trial ends, and a backup notification for the wake-up alarm. All of them are local notifications that your phone schedules itself, and you can turn them off in your iPhone\'s Settings > Notifications > Horuldak.'
   },
   {
     q: 'I moved to a new phone and Plus is missing.',
@@ -112,7 +112,7 @@ const jsonld = [
           <span class="kicker">iPhone app</span>
           <h1>Horuldak: Snore Tracker</h1>
           <p class="lead">Horuldak listens through the night and shows you in the morning how much you snored. Audio is processed on your phone and no account is needed.</p>
-          <ul class="facts"><li>Recordings stay on your phone</li><li>No ads</li><li>7-day free trial on the yearly plan</li></ul>
+          <ul class="facts"><li>Recordings stay on your phone</li><li>No ads</li><li>Yearly or monthly plan</li></ul>
           <p class="hz-soon"><a class="btn" href="https://apps.apple.com/app/id6845986674">Download on the App Store</a></p>
           <p class="hz-contact">Support: <a href={mail}>{SITE.email}</a></p>
         </div>
@@ -156,15 +156,15 @@ const jsonld = [
       <h2 id="plus">Horuldak Plus and the free trial</h2>
       <p>Horuldak works with a Horuldak Plus subscription, and there is no free version. You can choose a yearly or a monthly plan. Prices differ by country and are shown in the App Store.</p>
       <ol>
-        <li>The yearly plan starts with a 7-day free trial.</li>
-        <li>If you turn on notifications, the app reminds you 2 days before the trial ends.</li>
-        <li>If you do not cancel at least 24 hours before the trial ends, the yearly subscription starts when the trial ends.</li>
+        <li>There is a yearly and a monthly plan. If there is a free trial, its length is shown on the subscription screen.</li>
+        <li>If you turn on notifications, the app reminds you before a free trial ends.</li>
+        <li>If you do not cancel at least 24 hours before the trial ends, the subscription starts when the trial ends.</li>
         <li>After that, the subscription renews automatically every year or every month, depending on your plan. To stop it, cancel at least 24 hours before the end of the current period.</li>
       </ol>
       <p>You cancel in your App Store account settings: on your iPhone, go to Settings > your name > Subscriptions > Horuldak Plus. Apple handles the payment, the free trial and the subscription. The <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">terms of use</a> are Apple's standard licence agreement.</p>
 
       <h2>Privacy</h2>
-      <p>Horuldak collects no data. There is no account, no ads and no analytics. Audio, night reports and everything you add, such as tags, experiments and exercise days, stay only on your phone. <a href="/horuldak/privacy/">Read the full privacy policy</a>.</p>
+      <p>There is no account and there are no ads. Audio, night reports and everything you add, such as tags, experiments and exercise days, stay only on your phone. Usage data and your intro answers are shared only if you agree, and without your name. <a href="/horuldak/privacy/">Read the full privacy policy</a>.</p>
 
       <h2 id="support">Support and FAQ</h2>
       <p>If you have a problem or an idea, write to <a href={mail}>{SITE.email}</a>. Adding your phone model and iOS version helps us answer faster.</p>
